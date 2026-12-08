@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import {rebuildWheelMaterial} from './wheel-materials-v07.js';
-import {installWheelVisibilityV07} from './wheel-visibility-v07.js';
+import {rebuildWheelMaterial} from './wheel-materials-v07.js?v=vehicle-startup-1';
+import {installWheelVisibilityV07} from './wheel-visibility-v07.js?v=vehicle-startup-1';
+import {readVehicleAsset} from './vehicle-asset-cache.js?v=vehicle-startup-1';
 
 // Only material-region attributes are transferred from the existing HIGH work
 // copy. The web model's position/index/custom-normal/UV arrays are immutable.
@@ -13,10 +14,8 @@ function ancestry(mesh){for(let o=mesh;o;o=o.parent)if(o.userData?.part_name)ret
 function bytesHash(a){let h=2166136261;for(const b of new Uint8Array(a.buffer,a.byteOffset,a.byteLength))h=Math.imul(h^b,16777619);return `${a.constructor.name}:${a.length}:${h>>>0}`}
 function invariant(g){return ['position','normal','uv'].map(n=>bytesHash(g.getAttribute(n).array)).concat(bytesHash(g.index.array)).join('|')}
 
-export async function prepareWheelMaterialsV09(root){
- const response=await fetch(new URL('./wheel-source-regions-v09.json',import.meta.url));
- if(!response.ok)throw Error('Visual09 true HIGH wheel material regions unavailable');
- const cache=await response.json();if(cache.version!==VERSION||cache.entries.length!==24)throw Error('Visual09 wheel region version/count mismatch');
+export async function prepareWheelMaterialsV09(root, readAsset = readVehicleAsset){
+ const cache=await readAsset('wheel-source-regions-v09.json');if(cache.version!==VERSION||cache.entries.length!==24)throw Error('Visual09 wheel region version/count mismatch');
  const parts=[];let attributeBytes=0;
  root.traverse(mesh=>{
   if(!mesh.isMesh||Array.isArray(mesh.material)||!TARGETS.has(mesh.material.name))return;

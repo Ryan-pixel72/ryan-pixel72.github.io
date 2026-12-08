@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {detailTextures} from './material-textures.js';
-import {getOriginalWheelReflectionAtlas} from './wheel-materials-v07.js';
+import {detailTextures} from './material-textures.js?v=vehicle-startup-1';
+import {getOriginalWheelReflectionAtlas} from './wheel-materials-v07.js?v=vehicle-startup-1';
 
 // New, clean molded rubber: source lettering/height stays registered to the
 // original UVs. Radial manufacturing zones live on the actual tire surface.

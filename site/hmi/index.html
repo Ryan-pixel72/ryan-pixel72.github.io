@@ -8,11 +8,23 @@
     <link rel="icon" href="/runtime/media/zy-favicon-v1-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/runtime/media/zy-favicon-v1-180.png" sizes="180x180" />
     <title>智能座舱交互原型</title>
-    <link rel="stylesheet" href="/hmi/app.css?v=sport-rush-restored" />
+    <link rel="stylesheet" href="/hmi/app.css?v=project-startup-2" />
+    <script type="importmap">{"imports":{"three":"/hmi-assets/vehicle/three.module.js","three/addons/":"/hmi-assets/vehicle/addons/"}}</script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      if (["single", "dual"].includes(params.get("mode")) && !params.has("app") && !params.has("settings")) {
+        const preview = document.createElement("link");
+        preview.rel = "preload";
+        preview.as = "image";
+        preview.type = "image/webp";
+        preview.href = "/hmi-assets/bitmaps/purple-vehicle-reference.webp";
+        preview.fetchPriority = "high";
+        document.head.append(preview);
+      }
+    </script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>
-    <script type="importmap">{"imports":{"three":"/hmi-assets/vehicle/three.module.js","three/addons/":"/hmi-assets/vehicle/addons/"}}</script>
-    <script type="module" src="/hmi/app.js?v=sport-paint-1"></script>
+    <script type="module" src="/hmi/app.js?v=project-startup-2"></script>
   </body>
 </html>

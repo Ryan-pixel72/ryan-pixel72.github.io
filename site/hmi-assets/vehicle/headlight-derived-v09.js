@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {readVehicleAsset} from './vehicle-asset-cache.js?v=vehicle-startup-1';
 
 // Independent original optical assets, omitted by the prior MEDIUM-FBX export.
 // All coordinates are the existing lamp-local coordinates. The source outer
@@ -67,11 +68,9 @@ function markOriginalIndicatorMedium(clear,matte,nominalPath){
  for(const mesh of [clear,matte])mesh.userData.v09IndicatorOptic={sourceMaterial:'Official_Indicator_AmberCrystal',sourceEvidence:'headlight_original_amber_cells.json',nominalAbsorptionPathMetres:nominalPath,linearTransmittance:indicatorOpticsV09.linearTransmittance,roughness:indicatorOpticsV09.roughness,maskMethod:'Connected original lower Clear + Matte volume, matched at shared rim vertices; upper U-guide excluded',emissionCopied:false,newGeometryImported:false};
  return {clearVertices:clearMask.reduce((a,b)=>a+b,0),matteVertices:matteMask.reduce((a,b)=>a+b,0),closedVolumes:lowerRoots.size,nominalAbsorptionPathMetres:nominalPath};
 }
-export async function prepareDerivedHeadlightV09(root){
+export async function prepareDerivedHeadlightV09(root, readAsset = readVehicleAsset){
  if(prepared.has(root))return prepared.get(root);
- const responses=await Promise.all([fetch(new URL('./headlight-existing-optics-v09.json',import.meta.url)),fetch(new URL('./headlight-original-interfaces-v09.json',import.meta.url)),fetch(new URL('./headlight-closed-pupil-v09.json',import.meta.url))]);
- if(responses.some(r=>!r.ok))throw Error('Visual09 verified optical-source data unavailable');
- const [source,interfaces,pupils]=await Promise.all(responses.map(r=>r.json()));
+ const [source,interfaces,pupils]=await Promise.all(['headlight-existing-optics-v09.json','headlight-original-interfaces-v09.json','headlight-closed-pupil-v09.json'].map(name=>readAsset(name)));
  if(source.records.filter(r=>r.role==='closed_internal_optic').length!==10||source.sourceUnchanged!==true)throw Error('Visual09 optical source inventory mismatch');
  const groups=[];root.traverse(o=>{if(/^(MEDIUM|LOW)__Headlights$/.test(o.name))groups.push(o);});
  const measured=interfaces.records.find(r=>r.group==='MEDIUM__Headlights'&&r.material==='WEB_GlassClear');

@@ -7,10 +7,12 @@ self.onmessage=async()=>{
       if(!r.ok)throw Error('无法读取 '+name);
       return r;
     };
-    const meta=await (await read('ibl.json')).json();
-    if(meta.encoding!=='rgba16-delta-planes-v1')throw Error('光照缓存版本不匹配');
     const keys=['env','base','wheel','paint'];
-    const files=await Promise.all(keys.map(async k=>(await read('ibl-'+k+'.f16.gz')).arrayBuffer()));
+    const [meta, ...files]=await Promise.all([
+      read('ibl.json').then(response=>response.json()),
+      ...keys.map(key=>read('ibl-'+key+'.f16.gz').then(response=>response.arrayBuffer()))
+    ]);
+    if(meta.encoding!=='rgba16-delta-planes-v1')throw Error('光照缓存版本不匹配');
     const arrays={};
     for(const [i,key] of keys.entries()){
       const {w,h,parent}=meta.targets[key],size=w*h;

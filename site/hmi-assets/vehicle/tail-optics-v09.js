@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import {rebuildRearOptics} from './rear-optics.js';
+import {rebuildRearOptics} from './rear-optics.js?v=vehicle-startup-1';
+import {readVehicleAsset} from './vehicle-asset-cache.js?v=vehicle-startup-1';
 
 // Only the existing tail/bumper optical solids receive new medium interfaces.
 // Source position, custom normal, UV, topology and the original LED controls stay.
@@ -12,10 +13,9 @@ async function signature(g){
  for(const a of arrays){bytes.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),at);at+=a.byteLength;}
  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
-export async function prepareTailOpticsV09(root){
+export async function prepareTailOpticsV09(root, readAsset = readVehicleAsset){
  if(prepared.has(root))return prepared.get(root);
- const response=await fetch(new URL('./tail-interfaces-v09.json',import.meta.url));if(!response.ok)throw Error('V09 original tail interface data unavailable');
- const data=await response.json();if(data.version!=='v09-closed-tail-interface-1')throw Error('V09 tail interface version mismatch');
+ const data=await readAsset('tail-interfaces-v09.json');if(data.version!=='v09-closed-tail-interface-1')throw Error('V09 tail interface version mismatch');
  const meshes=[];root.traverse(m=>{if(m.isMesh&&!Array.isArray(m.material)&&TARGETS.has(m.material.name)&&groupOf(m))meshes.push(m);});
  const audit=[];
  for(const mesh of meshes){

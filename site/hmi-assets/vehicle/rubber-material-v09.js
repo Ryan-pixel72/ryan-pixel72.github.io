@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {rebuildRubberV08} from './rubber-material-v08.js';
+import {rebuildRubberV08} from './rubber-material-v08.js?v=vehicle-startup-1';
 
 // Isolated Fresnel-endpoint repair. Retain V08's actual height maps, source UV,
 // dark albedo, manufacturing-zone roughness, rough diffuse and contact geometry.

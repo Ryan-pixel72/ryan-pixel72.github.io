@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {detailTextures} from './material-textures.js';
+import {detailTextures} from './material-textures.js?v=vehicle-startup-1';
 import {installMetricBump} from './metric-bump.js';
 
 // Original indexed lamp surfaces are the reflection scene. Nothing here moves,

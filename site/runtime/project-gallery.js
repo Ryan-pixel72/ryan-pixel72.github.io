@@ -1,2 +1,2 @@
-import { s as r } from "./ProjectGallery-BzYpFF7g.js";
+import { s as r } from "./ProjectGallery-C0qvkewk.js";
 r();

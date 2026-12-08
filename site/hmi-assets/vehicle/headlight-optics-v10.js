@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import {installGuideSection} from './headlight-guide-v10.js';
 import {installExitPupil} from './headlight-exit-pupil-v10.js';
 const referenceTrace=new URLSearchParams(location.search).has('opticalReference');
-import {prepareHeadlightOpticsV09,rebuildHeadlightV09,configureHeadlightOpticsV09,updateHeadlightOpticsV09,setHeadlightOpticsDiagnostics as diagnosticsV09} from './headlight-optics-v09.js';
+import {prepareHeadlightOpticsV09,rebuildHeadlightV09,configureHeadlightOpticsV09,updateHeadlightOpticsV09,setHeadlightOpticsDiagnostics as diagnosticsV09} from './headlight-optics-v09.js?v=vehicle-startup-1';
 import {buildLayeredLampContextV10} from './headlight-bvh-v10.js';
+import {readVehicleAsset} from './vehicle-asset-cache.js?v=vehicle-startup-1';
 
 // One current B, active on the current page. The unchanged V09 material is the A path.
 // The new path starts at the actual rasterized outer-cover entry point and
@@ -13,23 +14,20 @@ const controls={events:{value:64},enclosure:{value:1},enabled:{value:1},diagnost
 const LIMITS={steps:512,events:64,epsilonMetres:.000002,maxDistanceMetres:2.5};
 function groupOf(mesh){for(let p=mesh;p;p=p.parent)if(/^(MEDIUM|LOW)__Headlights$/.test(p.name))return p;return null;}
 
-export async function prepareHeadlightOpticsV10(root){
+export async function prepareHeadlightOpticsV10(root, readAsset = readVehicleAsset){
  if(prepared.has(root))return prepared.get(root);
- const previous=await prepareHeadlightOpticsV09(root),reports=[];
+ const previous=await prepareHeadlightOpticsV09(root, readAsset),reports=[];
  root.updateMatrixWorld(true);
  const groups=[];root.traverse(o=>{if(/^(MEDIUM|LOW)__Headlights$/.test(o.name))groups.push(o);});
  for(const group of groups){
   if(!referenceTrace){
    const lod=group.name.split('__')[0];
    try {
-    const response=await fetch(new URL('lamp-depth-'+lod+'.bin',import.meta.url));
-    if(response.ok){
-     const depths=new Float32Array(await response.arrayBuffer());
-     const cover=group.children.find(mesh=>mesh.material?.name==='WEB_GlassLights');
-     if(cover && depths.length===cover.geometry.attributes.position.count){
-      contexts.set(group,{depths});
-      continue;
-     }
+    const depths=new Float32Array(await readAsset('lamp-depth-'+lod+'.bin','arrayBuffer'));
+    const cover=group.children.find(mesh=>mesh.material?.name==='WEB_GlassLights');
+    if(cover && depths.length===cover.geometry.attributes.position.count){
+     contexts.set(group,{depths});
+     continue;
     }
    } catch { /* Reconstruct using the source geometry if the optional cache is unavailable. */ }
   }

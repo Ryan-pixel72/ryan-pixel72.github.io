@@ -1,8 +1,9 @@
 import {installHeadlightGuideV09} from './headlight-guide-v09.js';
-import {prepareDerivedHeadlightV09,finishHeadlightMediumV09,opticalIorV09} from './headlight-derived-v09.js';
+import {prepareDerivedHeadlightV09,finishHeadlightMediumV09,opticalIorV09} from './headlight-derived-v09.js?v=vehicle-startup-1';
 import * as THREE from 'three';
-import {prepareHeadlightOpticsV07,rebuildHeadlightV07,updateHeadlightOpticsV07,setHeadlightOpticsDiagnostics as setV07Diagnostics} from './headlight-optics-v07.js';
+import {prepareHeadlightOpticsV07,rebuildHeadlightV07,updateHeadlightOpticsV07,setHeadlightOpticsDiagnostics as setV07Diagnostics} from './headlight-optics-v07.js?v=vehicle-startup-1';
 import {installHeadlightPhotographyV08,headlightPhotographyV08} from './headlight-photography-v08.js';
+import {readVehicleAsset} from './vehicle-asset-cache.js?v=vehicle-startup-1';
 
 // V08 retains the complete local reflection scene. The additional correction
 // addresses direct-light visibility at the lamp's millimetre scale and the
@@ -18,9 +19,10 @@ async function signature(geometry){
  for(const a of arrays){bytes.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),offset);offset+=a.byteLength;}
  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
-export async function prepareHeadlightOpticsV09(root){
+export async function prepareHeadlightOpticsV09(root, readAsset = readVehicleAsset){
  if(prepared.has(root))return prepared.get(root);
- const response=await fetch(new URL('./headlight-thickness-v08.json',import.meta.url));if(!response.ok)throw Error('V08 lens interface cache unavailable');const data=await response.json(),evidence=[];
+ const [data,opticalData]=await Promise.all([readAsset('headlight-thickness-v08.json'),readAsset('headlight-optical-links-v08.json')]);
+ const evidence=[];
  const candidates=[];root.traverse(mesh=>{if(mesh.isMesh&&groupOf(mesh)&&mesh.material.name==='WEB_GlassLights')candidates.push(mesh);});
  for(const mesh of candidates){
   const record=data.groups.find(r=>r.name===groupOf(mesh).name);if(!record||record.sourceSignature!==await signature(mesh.geometry))throw Error('V08 original lens geometry does not match the verified opposing-interface cache');
@@ -28,7 +30,7 @@ export async function prepareHeadlightOpticsV09(root){
   mesh.geometry.setAttribute('v08ExitNormal',new THREE.Float32BufferAttribute(record.exitNormals.flat(),3));
   mesh.userData.v08CoverInterface={sourceScale:record.sourceScale,statistics:record.statistics,sourceSignature:record.sourceSignature};covers.push(mesh);evidence.push({group:record.name,...mesh.userData.v08CoverInterface});
  }
- const opticalResponse=await fetch(new URL('./headlight-optical-links-v08.json',import.meta.url));if(!opticalResponse.ok)throw Error('V08 optical interface correspondence unavailable');const opticalData=await opticalResponse.json(),opticalEvidence=[];
+ const opticalEvidence=[];
  const opticalMeshes=[];root.traverse(mesh=>{if(mesh.isMesh&&groupOf(mesh)&&['WEB_ChromeLights','WEB_GlassClear'].includes(mesh.material.name))opticalMeshes.push(mesh);});
  for(const mesh of opticalMeshes){
   const group=opticalData.groups.find(r=>r.name===groupOf(mesh).name),isChrome=mesh.material.name==='WEB_ChromeLights',record=group?.[isChrome?'chrome':'clear'];
@@ -39,7 +41,7 @@ export async function prepareHeadlightOpticsV09(root){
   mesh.userData.v08OpticalLink={...statistics,sourceScale:group.scale,method:isChrome?'source-connected lens correspondence with ordered outer-cover entry/exit interfaces':'distance to original opaque structure, used as refractive projection depth; not closed glass volume'};
   opticalEvidence.push({group:group.name,material:mesh.material.name,...mesh.userData.v08OpticalLink});
  }
- const sourceRepair=await prepareDerivedHeadlightV09(root);
+ const sourceRepair=await prepareDerivedHeadlightV09(root, readAsset);
  const baseline=await prepareHeadlightOpticsV07(root);
  const audit={sourceRepair,reflectionTransport:baseline,coverInterfaces:evidence,opticalInterfaces:opticalEvidence,localDirectLightVisibility:{method:'one directional plus one point-source 1024² original-geometry depth map per headlight; co-located ground spots share visibility; updated on vehicle/light/LOD changes, not camera motion',normalBiasMetres:0,depthBiasMetres:.00015,updates:0,projections:[]},exteriorGeometryChanged:false,internalGeometryRepaired:true};prepared.set(root,audit);return audit;
 }

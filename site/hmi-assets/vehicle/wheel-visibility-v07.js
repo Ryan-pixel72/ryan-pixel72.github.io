@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {readVehicleAsset} from './vehicle-asset-cache.js?v=vehicle-startup-1';
 
 // Geometry-derived local indirect-light visibility. The cosine hemisphere is
 // reduced to an AO value and a bent normal: this is not mirror ray tracing.
@@ -46,9 +47,9 @@ function attach(mesh,entry){
  const g=original.clone();g.setAttribute('wheelVisibility',new THREE.Float32BufferAttribute(ao,1));g.setAttribute('wheelBentNormal',new THREE.Float32BufferAttribute(bent,3));if(invariant(g)!==before)throw Error('Wheel source geometry changed');mesh.geometry=g;
  return {mesh:mesh.name,material:materialName(mesh.material),vertices:count,visibility:{min,max,mean:sum/count},sourceAttributesUnchanged:true};
 }
-export async function prepareWheelVisibilityV07(root){
+export async function prepareWheelVisibilityV07(root, readAsset = readVehicleAsset){
  const started=performance.now();root.updateWorldMatrix(true,true);
- let cache=null;try{const r=await fetch(new URL('./wheel-visibility-data-v07.json',import.meta.url),{cache:'no-cache'});if(r.ok){const c=await r.json();if(c.version===VERSION)cache=c}}catch{}
+ let cache=null;try{const data=await readAsset('wheel-visibility-data-v07.json');if(data.version===VERSION)cache=data}catch{}
  const wheels=[];root.traverse(o=>{if(/^Wheel(?:Fr|Rear)/.test(o.userData?.part_name||''))wheels.push(o)});
  const result={version:VERSION,samples:SAMPLES,maxDistance:DISTANCE,originBias:BIAS,groups:[]},reports=[];
  for(const wheel of wheels){

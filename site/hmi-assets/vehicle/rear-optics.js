@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {detailTextures} from './material-textures.js';
+import {detailTextures} from './material-textures.js?v=vehicle-startup-1';
 import {installRedReflectorDepth} from './red-reflector-v06.js';
 
 // Verified GLB primitives: TaillightsTrunk 0..8, Taillights/ChargingCover,
