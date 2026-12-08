@@ -1,39 +1,62 @@
-const f = window.location.origin, y = "/hmi/?mode=single&capture&preview&v=startup-2";
-let e, o;
-function m(t) {
-  if ((e == null ? void 0 : e.hero) === t && e.frame.isConnected) return e;
-  e == null || e.frame.remove();
-  const n = t.querySelector(".project-laser-surface"), r = document.createElement("iframe");
-  return r.title = "智能座舱 · 实时 3D 体验", r.className = "project-cockpit-frame", r.setAttribute("aria-hidden", "true"), r.inert = !0, r.src = y, e = { hero: t, screen: n, frame: r, opened: !1, ready: !1 }, n.append(r), e;
+const h = window.location.origin, y = "/hmi/?mode=single&capture&preview&v=startup-2";
+let r, s;
+const p = /* @__PURE__ */ new WeakSet();
+function d(e) {
+  if ((r == null ? void 0 : r.hero) === e && r.frame.isConnected) return r;
+  r == null || r.frame.remove();
+  const n = e.querySelector(".project-laser-surface"), t = document.createElement("iframe");
+  return t.title = "智能座舱 · 实时 3D 体验", t.className = "project-cockpit-frame", t.setAttribute("aria-hidden", "true"), t.inert = !0, t.src = y, r = { hero: e, screen: n, frame: t, opened: !1, ready: !1 }, n.append(t), r;
 }
-function p() {
-  var r, a;
-  if (!(e != null && e.opened) || !e.ready || !e.frame.isConnected) return;
-  const { frame: t, screen: n } = e;
-  t.classList.add("is-ready"), t.removeAttribute("aria-hidden"), t.inert = !1, n.removeAttribute("aria-busy"), (r = n.querySelector("img")) == null || r.setAttribute("aria-hidden", "true"), (a = t.contentWindow) == null || a.postMessage("hmi:activate-vehicle", f);
+function w() {
+  var t, o;
+  if (!(r != null && r.opened) || !r.ready || !r.frame.isConnected) return;
+  const { frame: e, screen: n } = r;
+  e.classList.add("is-ready"), e.removeAttribute("aria-hidden"), e.inert = !1, n.removeAttribute("aria-busy"), (t = n.querySelector("img")) == null || t.setAttribute("aria-hidden", "true"), (o = e.contentWindow) == null || o.postMessage("hmi:activate-vehicle", h);
 }
-window.addEventListener("message", ({ origin: t, source: n, data: r }) => {
-  t !== f || n !== (e == null ? void 0 : e.frame.contentWindow) || r !== "hmi:interface-ready" || (e.ready = !0, p());
+window.addEventListener("message", ({ origin: e, source: n, data: t }) => {
+  e !== h || n !== (r == null ? void 0 : r.frame.contentWindow) || t !== "hmi:interface-ready" || (r.ready = !0, w());
 });
-function h(t) {
-  var r, a, i;
-  const n = (a = (r = t.target).closest) == null ? void 0 : a.call(r, "[data-cockpit-start]");
-  !n || (i = navigator.connection) != null && i.saveData || t.type === "pointerover" && (t.pointerType === "touch" || n.contains(t.relatedTarget)) || (window.clearTimeout(o), o = window.setTimeout(() => {
-    n.isConnected && n.matches(":hover, :focus-within") && m(n.closest(".personal-project-hero"));
+function v(e) {
+  var t, o, i;
+  const n = (o = (t = e.target).closest) == null ? void 0 : o.call(t, "[data-cockpit-start]");
+  !n || (i = navigator.connection) != null && i.saveData || e.type === "pointerover" && (e.pointerType === "touch" || n.contains(e.relatedTarget)) || (window.clearTimeout(s), s = window.setTimeout(() => {
+    n.isConnected && n.matches(":hover, :focus-within") && d(n.closest(".personal-project-hero"));
   }, 150));
 }
-document.addEventListener("pointerover", h, { passive: !0 });
-document.addEventListener("focusin", h);
-document.addEventListener("click", (t) => {
-  var c, d, u;
-  if (t.button !== 0 || t.metaKey || t.ctrlKey || t.shiftKey || t.altKey || t.defaultPrevented) return;
-  const n = (d = (c = t.target).closest) == null ? void 0 : d.call(c, "[data-cockpit-start], [data-cockpit-close]"), r = n == null ? void 0 : n.closest(".personal-project-hero");
-  if (!r) return;
-  t.preventDefault(), window.clearTimeout(o);
-  const a = r.querySelector("[data-cockpit-start]"), i = r.querySelector("[data-cockpit-close]"), s = r.querySelector("[data-cockpit-expand]");
-  if (n === a) {
-    const l = m(r);
-    l.opened = !0, l.screen.setAttribute("aria-busy", "true"), a.hidden = !0, i.hidden = !1, s.hidden = !1, i.focus({ preventScroll: !0 }), p();
+function c() {
+  var n;
+  const e = navigator.connection;
+  if (!(!window.IntersectionObserver || e != null && e.saveData || (n = e == null ? void 0 : e.effectiveType) != null && n.endsWith("2g")))
+    for (const t of document.querySelectorAll(".personal-project-hero")) {
+      if (p.has(t)) continue;
+      p.add(t);
+      let o;
+      const i = new IntersectionObserver(([a]) => {
+        if (window.clearTimeout(o), !t.isConnected) {
+          i.disconnect();
+          return;
+        }
+        a.intersectionRatio < 0.45 || (o = window.setTimeout(() => {
+          document.hidden || (t.isConnected && d(t), i.disconnect());
+        }, 400));
+      }, { threshold: 0.45 });
+      i.observe(t.querySelector(".project-laser-surface"));
+    }
+}
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", c, { once: !0 }) : c();
+document.addEventListener("enterPlay", c, !0);
+document.addEventListener("pointerover", v, { passive: !0 });
+document.addEventListener("focusin", v);
+document.addEventListener("click", (e) => {
+  var u, l, f;
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+  const n = (l = (u = e.target).closest) == null ? void 0 : l.call(u, "[data-cockpit-start], [data-cockpit-close]"), t = n == null ? void 0 : n.closest(".personal-project-hero");
+  if (!t) return;
+  e.preventDefault(), window.clearTimeout(s);
+  const o = t.querySelector("[data-cockpit-start]"), i = t.querySelector("[data-cockpit-close]"), a = t.querySelector("[data-cockpit-expand]");
+  if (n === o) {
+    const m = d(t);
+    m.opened = !0, m.screen.setAttribute("aria-busy", "true"), o.hidden = !0, i.hidden = !1, a.hidden = !1, i.focus({ preventScroll: !0 }), w();
   } else
-    (e == null ? void 0 : e.hero) === r && ((u = e.screen.querySelector("img")) == null || u.removeAttribute("aria-hidden"), e.screen.removeAttribute("aria-busy"), e.frame.remove(), e = void 0), a.hidden = !1, i.hidden = !0, s.hidden = !0, a.focus({ preventScroll: !0 });
+    (r == null ? void 0 : r.hero) === t && ((f = r.screen.querySelector("img")) == null || f.removeAttribute("aria-hidden"), r.screen.removeAttribute("aria-busy"), r.frame.remove(), r = void 0), o.hidden = !1, i.hidden = !0, a.hidden = !0, o.focus({ preventScroll: !0 });
 });
