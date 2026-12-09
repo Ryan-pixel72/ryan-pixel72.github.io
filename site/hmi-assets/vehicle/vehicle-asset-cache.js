@@ -1,3 +1,5 @@
+import { readExactVehicleBytes } from './vehicle-download-v3.js';
+
 export async function readVehicleAsset(name, format = 'json', options) {
   const response = await fetch(new URL(name, import.meta.url), options);
   if (!response.ok) throw new Error('无法读取车辆资源 ' + name);
@@ -10,7 +12,8 @@ export function createVehicleAssetCache(signal) {
   return (name, format = 'json') => {
     const key = format + ':' + name;
     if (!pending.has(key)) {
-      pending.set(key, readVehicleAsset(name, format, { signal, priority: 'low' }));
+      pending.set(key, readExactVehicleBytes(name, signal).then(bytes =>
+        format === 'arrayBuffer' ? bytes : JSON.parse(new TextDecoder().decode(bytes))));
     }
     return pending.get(key);
   };

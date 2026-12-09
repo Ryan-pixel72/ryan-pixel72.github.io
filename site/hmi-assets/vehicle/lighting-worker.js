@@ -1,3 +1,5 @@
+import { readExactVehicleBytes } from './vehicle-download-v3.js';
+
 // Decode the original half-float texels off the interaction thread. Delta planes
 // compress the mostly identical sky and ground across the four photographic probes.
 self.onmessage=async()=>{
@@ -10,7 +12,7 @@ self.onmessage=async()=>{
     const keys=['env','base','wheel','paint'];
     const [meta, ...files]=await Promise.all([
       read('ibl.json').then(response=>response.json()),
-      ...keys.map(key=>read('ibl-'+key+'.f16.gz').then(response=>response.arrayBuffer()))
+      ...keys.map(key=>readExactVehicleBytes('ibl-'+key+'.f16.gz'))
     ]);
     if(meta.encoding!=='rgba16-delta-planes-v1')throw Error('光照缓存版本不匹配');
     const arrays={};

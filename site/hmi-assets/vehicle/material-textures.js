@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { readExactVehicleBytes } from './vehicle-download-v3.js';
 export const detailTextures={lightsBump:null,wheelBump:null};
 function configureBump(texture, name){
   Object.assign(texture, {
@@ -18,9 +19,16 @@ function configureBump(texture, name){
 export async function loadExactWheelTexture(name, signal) {
   const loader = new THREE.TextureLoader();
   async function load(filename) {
-    const response = await fetch(new URL(filename, import.meta.url), { signal, priority: 'low' });
-    if (!response.ok) throw new Error('无法读取 ' + filename);
-    const url = URL.createObjectURL(await response.blob());
+    let blob;
+    if (filename.endsWith('.webp')) {
+      const bytes = await readExactVehicleBytes(filename, signal);
+      blob = new Blob([bytes], { type: 'image/webp' });
+    } else {
+      const response = await fetch(new URL(filename, import.meta.url), { signal, priority: 'low' });
+      if (!response.ok) throw new Error('无法读取 ' + filename);
+      blob = await response.blob();
+    }
+    const url = URL.createObjectURL(blob);
     try {
       const texture = await loader.loadAsync(url);
       if (signal?.aborted) {

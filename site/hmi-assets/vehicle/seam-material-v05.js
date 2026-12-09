@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { readExactVehicleBytes } from './vehicle-download-v3.js';
 
 // Three r180 runtime seam isolation. Material isolation follows the actual folded paint lip.
 // No screen coordinates, image mask, displacement, topology or UV changes.
@@ -9,9 +10,7 @@ const FEATHER_END_METRES = .0012;
 
 // Optional lossless copies of the vertex fields produced by buildDistanceAttribute.
 export async function loadPreparedSeams(signal) {
-  const response = await fetch(new URL('./seams-v06.gz',import.meta.url), {signal});
-  if (!response.ok) throw Error('Seam cache unavailable');
-  let bytes = await response.arrayBuffer();
+  let bytes = await readExactVehicleBytes('seams-v06.gz', signal, 'auto');
   if (new Uint8Array(bytes)[0] === 0x1f && new Uint8Array(bytes)[1] === 0x8b) {
     bytes = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   }

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // Raw half-float RGBA texels from the original filtered cube-UV targets, stored losslessly.
 export async function loadPreparedLighting(signal) {
   signal.throwIfAborted();
-  const worker=new Worker(new URL('./lighting-worker.js?v=vehicle-startup-1',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./lighting-worker.js?v=vehicle-speed-3',import.meta.url),{type:'module'});
   let abort;
   const {meta,arrays}=await new Promise((resolve,reject)=>{
     abort=()=>reject(signal.reason);

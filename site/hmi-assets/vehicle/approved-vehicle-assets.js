@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from './meshopt-decoder.js';
-import { takeVehicleTransfer } from './vehicle-transfer-v1.js';
+import { takeVehicleTransfer } from './vehicle-transfer-v2.js';
+import { readExactVehicleBytes } from './vehicle-download-v3.js';
 import { createExactGeometryExtension } from './exact-geometry.js';
 
 const base = new URL('.', import.meta.url);
@@ -78,8 +79,8 @@ function skyTexture({ data, width, height, type }) {
 }
 
 async function decodeSkyImage(signal) {
-  const response = await fetchAsset('sky-rgbe-exact.webp', signal, 'low');
-  const image = await createImageBitmap(await response.blob(), {
+  const bytes = await readExactVehicleBytes('sky-rgbe-exact.webp', signal);
+  const image = await createImageBitmap(new Blob([bytes], { type: 'image/webp' }), {
     colorSpaceConversion: 'none',
     premultiplyAlpha: 'none',
   });

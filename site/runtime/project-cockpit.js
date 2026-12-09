@@ -1,68 +1,86 @@
-const d = window.location.origin, b = "/hmi/?mode=single&capture&preview&v=vehicle-speed-2";
-let t, c;
-const v = /* @__PURE__ */ new WeakSet();
-function f(r) {
-  if ((t == null ? void 0 : t.hero) === r && t.frame.isConnected) return t;
-  t == null || t.frame.remove();
-  const n = r.querySelector(".project-laser-surface"), e = document.createElement("iframe");
-  return e.title = "智能座舱 · 实时 3D 体验", e.className = "project-cockpit-frame", e.setAttribute("aria-hidden", "true"), e.inert = !0, e.src = b, t = { hero: r, screen: n, frame: e, opened: !1, runtimeReady: !1, transferReady: !1, ready: !1 }, n.append(e), t;
+const s = window.location.origin, S = "/hmi/?mode=single&capture&preview&v=vehicle-speed-3";
+let e, f, m;
+const y = /* @__PURE__ */ new WeakSet();
+function h(r) {
+  if ((e == null ? void 0 : e.hero) === r && e.frame.isConnected) return e;
+  e == null || e.frame.remove();
+  const n = r.querySelector(".project-laser-surface"), t = document.createElement("iframe");
+  return t.title = "智能座舱 · 实时 3D 体验", t.className = "project-cockpit-frame", t.setAttribute("aria-hidden", "true"), t.inert = !0, t.src = S, e = { hero: r, screen: n, frame: t, opened: !1, intending: !1, runtimeReady: !1, transferReady: !1, ready: !1 }, n.append(t), e;
 }
-function w() {
-  var e;
-  if (!(t != null && t.opened) || !t.ready || !t.frame.isConnected) return;
-  const { frame: r, screen: n } = t;
-  r.classList.add("is-ready"), r.removeAttribute("aria-hidden"), r.inert = !1, n.removeAttribute("aria-busy"), (e = n.querySelector("img")) == null || e.setAttribute("aria-hidden", "true");
+function g() {
+  var t;
+  if (!(e != null && e.opened) || !e.ready || !e.frame.isConnected) return;
+  const { frame: r, screen: n } = e;
+  r.classList.add("is-ready"), r.removeAttribute("aria-hidden"), r.inert = !1, n.removeAttribute("aria-busy"), (t = n.querySelector("img")) == null || t.setAttribute("aria-hidden", "true");
 }
-window.addEventListener("message", ({ origin: r, source: n, data: e }) => {
-  r !== d || n !== (t == null ? void 0 : t.frame.contentWindow) || (e === "hmi:runtime-ready" && (t.runtimeReady = !0, t.opened && n.postMessage("hmi:activate-vehicle", d)), e === "hmi:transfer-ready" && (t.transferReady = !0, t.opened && n.postMessage("hmi:preload-vehicle", d)), e === "hmi:interface-ready" && (t.ready = !0, w()));
+window.addEventListener("message", ({ origin: r, source: n, data: t }) => {
+  r !== s || n !== (e == null ? void 0 : e.frame.contentWindow) || (t === "hmi:runtime-ready" && (e.runtimeReady = !0, e.opened && n.postMessage("hmi:activate-vehicle", s)), t === "hmi:transfer-ready" && (e.transferReady = !0, (e.opened || e.intending) && n.postMessage("hmi:preload-vehicle", s)), t === "hmi:interface-ready" && (e.ready = !0, g()));
 });
-function g(r) {
-  var i, a, o;
-  const n = (a = (i = r.target).closest) == null ? void 0 : a.call(i, "[data-cockpit-start]"), e = navigator.connection;
-  !n || e != null && e.saveData || (o = e == null ? void 0 : e.effectiveType) != null && o.endsWith("2g") || r.type === "pointerover" && (r.pointerType === "touch" || n.contains(r.relatedTarget)) || (window.clearTimeout(c), c = window.setTimeout(() => {
-    n.isConnected && n.matches(":hover, :focus-within") && f(n.closest(".personal-project-hero"));
-  }, 100));
+function T(r) {
+  var o, a, u;
+  const n = (a = (o = r.target).closest) == null ? void 0 : a.call(o, "[data-cockpit-start]"), t = navigator.connection;
+  if (!n || t != null && t.saveData || (u = t == null ? void 0 : t.effectiveType) != null && u.endsWith("2g") || r.type === "pointerover" && (r.pointerType === "touch" || n.contains(r.relatedTarget))) return;
+  window.clearTimeout(f), window.clearTimeout(m);
+  const i = () => n.isConnected && n.matches(":hover, :focus-within");
+  f = window.setTimeout(() => {
+    i() && h(n.closest(".personal-project-hero"));
+  }, 100), m = window.setTimeout(() => {
+    var l;
+    if (!i() || document.hidden) return;
+    const d = h(n.closest(".personal-project-hero"));
+    d.intending = !0, d.transferReady && ((l = d.frame.contentWindow) == null || l.postMessage("hmi:preload-vehicle", s));
+  }, 420);
 }
-function u() {
+function b(r) {
+  var t, i;
+  const n = (i = (t = r.target).closest) == null ? void 0 : i.call(t, "[data-cockpit-start]");
+  !n || n.contains(r.relatedTarget) || queueMicrotask(() => {
+    var o;
+    n.matches(":hover, :focus-within") || e != null && e.opened || (window.clearTimeout(f), window.clearTimeout(m), !((e == null ? void 0 : e.hero) !== n.closest(".personal-project-hero") || !e.intending) && (e.intending = !1, e.transferReady && ((o = e.frame.contentWindow) == null || o.postMessage("hmi:cancel-vehicle-preload", s))));
+  });
+}
+function p() {
   var n;
   const r = navigator.connection;
   if (!(!window.IntersectionObserver || r != null && r.saveData || (n = r == null ? void 0 : r.effectiveType) != null && n.endsWith("2g")))
-    for (const e of document.querySelectorAll(".personal-project-hero")) {
-      if (v.has(e)) continue;
-      v.add(e);
+    for (const t of document.querySelectorAll(".personal-project-hero")) {
+      if (y.has(t)) continue;
+      y.add(t);
       let i;
-      const a = new IntersectionObserver(([o]) => {
-        if (window.clearTimeout(i), !e.isConnected) {
-          a.disconnect();
+      const o = new IntersectionObserver(([a]) => {
+        if (window.clearTimeout(i), !t.isConnected) {
+          o.disconnect();
           return;
         }
-        if (!o.isIntersecting) {
+        if (!a.isIntersecting) {
           i = window.setTimeout(() => {
-            (t == null ? void 0 : t.hero) !== e || t.opened || e.matches(":focus-within, :hover") || (t.frame.remove(), t = void 0);
+            (e == null ? void 0 : e.hero) !== t || e.opened || t.matches(":focus-within, :hover") || (e.frame.remove(), e = void 0);
           }, 400);
           return;
         }
         i = window.setTimeout(() => {
-          document.hidden || e.isConnected && f(e);
+          document.hidden || t.isConnected && h(t);
         }, 120);
       }, { rootMargin: "240px 0px" });
-      a.observe(e.querySelector(".project-laser-surface"));
+      o.observe(t.querySelector(".project-laser-surface"));
     }
 }
-document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", u, { once: !0 }) : u();
-document.addEventListener("enterPlay", u, !0);
-document.addEventListener("pointerover", g, { passive: !0 });
-document.addEventListener("focusin", g);
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", p, { once: !0 }) : p();
+document.addEventListener("enterPlay", p, !0);
+document.addEventListener("pointerover", T, { passive: !0 });
+document.addEventListener("focusin", T);
+document.addEventListener("pointerout", b, { passive: !0 });
+document.addEventListener("focusout", b);
 document.addEventListener("click", (r) => {
-  var l, m, h, p, y;
+  var u, d, l, w, v;
   if (r.button !== 0 || r.metaKey || r.ctrlKey || r.shiftKey || r.altKey || r.defaultPrevented) return;
-  const n = (m = (l = r.target).closest) == null ? void 0 : m.call(l, "[data-cockpit-start], [data-cockpit-close]"), e = n == null ? void 0 : n.closest(".personal-project-hero");
-  if (!e) return;
-  r.preventDefault(), window.clearTimeout(c);
-  const i = e.querySelector("[data-cockpit-start]"), a = e.querySelector("[data-cockpit-close]"), o = e.querySelector("[data-cockpit-expand]");
+  const n = (d = (u = r.target).closest) == null ? void 0 : d.call(u, "[data-cockpit-start], [data-cockpit-close]"), t = n == null ? void 0 : n.closest(".personal-project-hero");
+  if (!t) return;
+  r.preventDefault(), window.clearTimeout(f), window.clearTimeout(m);
+  const i = t.querySelector("[data-cockpit-start]"), o = t.querySelector("[data-cockpit-close]"), a = t.querySelector("[data-cockpit-expand]");
   if (n === i) {
-    const s = f(e);
-    s.opened = !0, s.transferReady && ((h = s.frame.contentWindow) == null || h.postMessage("hmi:preload-vehicle", d)), s.runtimeReady && ((p = s.frame.contentWindow) == null || p.postMessage("hmi:activate-vehicle", d)), s.screen.setAttribute("aria-busy", "true"), i.hidden = !0, a.hidden = !1, o.hidden = !1, a.focus({ preventScroll: !0 }), w();
+    const c = h(t);
+    c.opened = !0, c.transferReady && ((l = c.frame.contentWindow) == null || l.postMessage("hmi:preload-vehicle", s)), c.runtimeReady && ((w = c.frame.contentWindow) == null || w.postMessage("hmi:activate-vehicle", s)), c.screen.setAttribute("aria-busy", "true"), i.hidden = !0, o.hidden = !1, a.hidden = !1, o.focus({ preventScroll: !0 }), g();
   } else
-    (t == null ? void 0 : t.hero) === e && ((y = t.screen.querySelector("img")) == null || y.removeAttribute("aria-hidden"), t.screen.removeAttribute("aria-busy"), t.frame.remove(), t = void 0), i.hidden = !1, a.hidden = !0, o.hidden = !0, i.focus({ preventScroll: !0 });
+    (e == null ? void 0 : e.hero) === t && ((v = e.screen.querySelector("img")) == null || v.removeAttribute("aria-hidden"), e.screen.removeAttribute("aria-busy"), e.frame.remove(), e = void 0), i.hidden = !1, o.hidden = !0, a.hidden = !0, i.focus({ preventScroll: !0 });
 });
