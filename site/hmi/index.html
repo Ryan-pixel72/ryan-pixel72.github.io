@@ -5,26 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151518" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime.js?v=vehicle-startup-2" />
     <link rel="icon" href="/runtime/media/zy-favicon-v1-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/runtime/media/zy-favicon-v1-180.png" sizes="180x180" />
     <title>智能座舱交互原型</title>
-    <link rel="stylesheet" href="/hmi/app.css?v=project-startup-2" />
-    <script type="importmap">{"imports":{"three":"/hmi-assets/vehicle/three.module.js","three/addons/":"/hmi-assets/vehicle/addons/"}}</script>
+    <script type="importmap">{"imports":{"three":"/hmi-assets/vehicle/three-runtime.js","three/addons/":"/hmi-assets/vehicle/addons/"}}</script>
     <script>
       const params = new URLSearchParams(location.search);
-      if (["single", "dual"].includes(params.get("mode")) && !params.has("app") && !params.has("settings")) {
-        const preview = document.createElement("link");
-        preview.rel = "preload";
-        preview.as = "image";
-        preview.type = "image/webp";
-        preview.href = "/hmi-assets/bitmaps/purple-vehicle-reference.webp";
-        preview.fetchPriority = "high";
-        document.head.append(preview);
+      const mode = params.get("mode") || "triple";
+      const warming = params.has("preview") && window.parent !== window;
+      const connection = navigator.connection;
+      const beginsWithVehicle = mode !== "map" && mode !== "music" && !params.has("app") && !params.has("settings");
+      if (beginsWithVehicle && !(warming && (connection?.saveData || connection?.effectiveType?.endsWith("2g")))) {
+        const entry = document.querySelector('meta[name="hmi-vehicle-renderer"]').content;
+        const assetDirectory = new URL(".", new URL(entry, location.href));
+        const priority = warming ? "low" : "high";
+        function headLink(attributes) {
+          document.head.append(Object.assign(document.createElement("link"), attributes));
+        }
+        headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
+        headLink({rel: "modulepreload", href: new URL("three-runtime.js", assetDirectory).href, fetchPriority: priority});
+        for (const name of ["vehicle-startup.glb.gz", "sky-startup.hdr.gz", "ibl-startup.rgbe.gz"]) {
+          headLink({rel: "preload", as: "fetch", crossOrigin: "anonymous", href: new URL(name, assetDirectory).href, fetchPriority: priority});
+        }
+        if (mode === "single" || mode === "dual") {
+          headLink({rel: "preload", as: "image", type: "image/avif", href: "/hmi-assets/bitmaps/purple-vehicle-preview.avif", fetchPriority: "low"});
+        }
       }
     </script>
+    <link rel="stylesheet" href="/hmi/app.css?v=project-startup-3" />
+    <script type="module" src="/hmi/app.js?v=project-startup-3"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>
-    <script type="module" src="/hmi/app.js?v=project-startup-2"></script>
   </body>
 </html>

@@ -3,9 +3,9 @@ import {installGroundShadowShader} from './ground-soft-shadow.js';
 
 // Keep the near/mid-distance ground readable. Only the very distant boundary
 // joins the same horizon radiance as the sky; no screen-space fog or vignette.
-export function installGroundAtmosphere(material,hdr,rotation){
+export function installGroundAtmosphere(material,hdr,rotation,softShadows=true){
  material.onBeforeCompile=shader=>{
-  installGroundShadowShader(shader);
+  if(softShadows)installGroundShadowShader(shader);
   Object.assign(shader.uniforms,twilightUniforms(hdr,rotation));
   shader.vertexShader='varying vec3 vGroundWorld;\n'+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvGroundWorld=(modelMatrix*vec4(transformed,1.)).xyz;');

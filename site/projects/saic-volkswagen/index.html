@@ -7,266 +7,7 @@
 <meta name="description" content="上汽大众 · 智能座舱与数字仪表项目">
 <link rel="preload" as="image" type="image/avif" href="/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif" fetchpriority="high">
 <link rel="icon" type="image/png" sizes="32x32" href="/runtime/media/zy-favicon-v1-32.png">
-<style>.personal-project-detail-page:has(.project-preview) .project-detail {
-  padding-bottom: 0;
-}
-
-.project-preview {
-  --preview-columns: 4;
-  --preview-gap: clamp(8px, 1.1vw, 18px);
-  --preview-gutter: clamp(16px, 3.2vw, 54px);
-  --preview-radius: clamp(5px, .65vw, 10px);
-  width: min(100% - 2 * var(--preview-gutter), 1512px);
-  margin-inline: auto;
-  padding-bottom: clamp(60px, 8vw, 144px);
-  color: #f5f5f5;
-}
-
-.project-preview__grid {
-  display: grid;
-  gap: clamp(14px, 2vw, 28px);
-}
-
-.project-preview__group {
-  display: grid;
-  grid-template-columns: repeat(var(--preview-columns), minmax(0, 1fr));
-  align-items: start;
-  gap: var(--preview-gap);
-}
-
-.project-preview__item {
-  position: relative;
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: var(--preview-radius);
-  background-color: #111113;
-  cursor: zoom-in;
-  outline-offset: 3px;
-}
-
-.project-preview__art {
-  display: block;
-  width: 100%;
-  aspect-ratio: var(--art-ratio, 16 / 9);
-  background-image: var(--atlas-image);
-  background-size: var(--atlas-size);
-  background-position: var(--atlas-position);
-  background-repeat: no-repeat;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-@supports (background-image: image-set(url("data:,") type("image/avif"))) {
-  .project-preview__art {
-    background-image: var(--atlas-image-set, var(--atlas-image));
-  }
-}
-
-.project-preview__item:focus-visible {
-  outline: 2px solid #fff;
-}
-
-.project-preview__item:hover {
-  outline: 1px solid #fff5;
-}
-
-.project-preview__item:hover:focus-visible {
-  outline: 2px solid #fff;
-}
-
-.project-preview[data-preview-project="plane-draft"] {
-  --preview-radius: 0px;
-}
-
-.project-preview__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: clamp(14px, 2vw, 30px);
-}
-
-.project-preview__toggle {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  padding-inline: 18px;
-  border: 1px solid #fff3;
-  border-radius: 99px;
-  color: inherit;
-  background: transparent;
-  font: 500 clamp(13px, 1.05vw, 16px) / 1.4 MiSans, "PingFang SC", sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.project-preview__toggle[hidden] { display: none; }
-
-.project-preview__toggle:hover,
-.project-preview__toggle:focus-visible {
-  border-color: #fff9;
-}
-
-.project-preview:not([data-preview-project="voyah"]) {
-  width: 100%;
-}
-
-.project-preview:not([data-preview-project="voyah"]) > :is(.project-preview__controls, .project-preview__video) {
-  width: min(100% - 2 * var(--preview-gutter), 1512px);
-  margin-inline: auto;
-}
-
-.project-preview__video { display: block; }
-
-.project-preview:not([data-preview-project="voyah"]) .project-preview__grid {
-  --wall-perspective: skewY(-3.5deg);
-  --wall-drift: clamp(10px, 1.8vw, 30px);
-  gap: clamp(13px, 2vw, 28px);
-  overflow: clip;
-  padding-block: clamp(21px, 3vw, 55px);
-}
-
-.project-preview[data-preview-project="in-house"] .project-preview__grid {
-  row-gap: clamp(25px, 3.4vw, 58px);
-}
-
-.project-preview:not([data-preview-project="voyah"]) .project-preview__section {
-  padding-inline: max(calc(var(--wall-drift) + 12px), (100% - 1640px) / 2);
-}
-
-.project-preview:not([data-preview-project="voyah"]) .project-preview__group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.project-preview:not([data-preview-project="voyah"]) .project-preview__item {
-  flex: 0 0 min(570px, (100% - (var(--preview-columns) - 1) * var(--preview-gap)) / var(--preview-columns));
-  overflow: visible;
-}
-
-.project-preview:not([data-preview-project="voyah"]) .project-preview__group:not(:has(> :nth-child(3))) {
-  --preview-columns: 2;
-  max-width: min(100%, 970px);
-  margin-inline: auto;
-}
-
-.project-preview[data-preview-project="voyah"] .project-preview__grid {
-  --wall-perspective: skewY(0deg);
-  --wall-drift: min(1.4vw, 12px);
-}
-
-.project-preview[data-preview-project="voyah"] .project-preview__item:is(:hover, :focus-visible) {
-  background-color: #202122;
-}
-
-.project-preview__group {
-  transform: var(--wall-perspective);
-}
-
-@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
-  .project-preview:not([data-preview-project="voyah"]) .project-preview__group {
-    position: relative;
-  }
-
-  .project-preview:not([data-preview-project="voyah"]) .project-preview__group::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%);
-  }
-
-  .project-preview:not([data-preview-project="voyah"]) .project-preview__section:last-child > .project-preview__group::after {
-    background:
-      linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%),
-      linear-gradient(0deg, #0008, transparent 18%);
-  }
-}
-
-@keyframes project-preview-drift {
-  from { transform: translateX(calc(-1 * var(--wall-drift))) var(--wall-perspective); }
-  to { transform: translateX(var(--wall-drift)) var(--wall-perspective); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .project-preview__group {
-    animation: project-preview-drift 3.8s ease-in-out var(--motion-delay) infinite alternate both paused;
-  }
-
-  .project-preview__section:nth-child(even) .project-preview__group { animation-direction: alternate-reverse; }
-
-  .project-preview__grid:not([data-motion-paused]) .project-preview__section[data-motion-in-view] > .project-preview__group:not(:focus-within) {
-    animation-play-state: var(--motion-state, running);
-  }
-
-  .project-preview__art {
-    transition: transform .35s ease, filter .35s ease;
-  }
-
-  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:focus-visible .project-preview__art {
-    transform: translateY(-3px) scale(1.015);
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-preview__group:hover {
-    --motion-state: paused;
-  }
-
-  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover {
-    z-index: 1;
-  }
-
-  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover .project-preview__art {
-    transform: translateY(-3px) scale(1.015);
-    filter: brightness(1.12);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-preview__toggle[data-motion-toggle] { display: none; }
-  .project-preview__group { transform: none; }
-}
-
-@media (max-width: 1024px) {
-  .project-preview {
-    --preview-columns: 3;
-  }
-
-  .project-preview[data-preview-project="in-house"] { --preview-columns: 2; }
-}
-
-@media (max-width: 767px) {
-  .project-preview {
-    --preview-columns: 2;
-  }
-}
-
-@media (min-width: 1500px) {
-  .project-preview[data-preview-project="beijing-offroad"] .project-preview__grid {
-    --wall-drift: 14px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
-    padding-inline: max(27px, (100% - 1640px) / 2);
-  }
-
-  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section { padding-inline: 0; }
-  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group::after { display: none; }
-  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group { animation-delay: -.55s; }
-
-  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 2) .project-preview__group {
-    animation-direction: alternate;
-  }
-
-  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 3) .project-preview__group {
-    animation-direction: alternate-reverse;
-  }
-}
-
-@font-face {
+<style>@font-face {
   font-family: MiSans;
   src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2?v=motion") format("woff2");
   font-weight: 400;
@@ -291,8 +32,8 @@ body { margin: 0; }
 a { color: inherit; }
 
 .project-preview-site-nav {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -324,45 +65,387 @@ a { color: inherit; }
 .project-preview-site-footer a:hover { text-decoration: underline; }
 .project-preview-site-nav .project-preview__brand { font-size: 16px; font-weight: 700; }
 
-.project-preview-heading,
+.personal-project-detail-page .container {
+  padding-inline: clamp(16px, 2.3148vw, 56px);
+}
+
 .project-preview-site-footer {
   width: min(100% - 2 * clamp(16px, 3.2vw, 54px), 1512px);
   margin-inline: auto;
+  border-top: 1px solid #ffffff24;
+  padding-block: 24px 40px;
+  color: #bcbcbc;
 }
 
-.project-preview-heading { padding-block: clamp(24px, 4vw, 58px) clamp(16px, 3vw, 36px); }
-.project-preview-heading h1 {
-  margin: 0;
-  font-size: clamp(37px, 5.5vw, 92px);
-  line-height: 1.04;
-  letter-spacing: -.045em;
-  overflow-wrap: anywhere;
-}
-.project-preview-heading p { margin: 10px 0 0; font-size: clamp(13px, 1.1vw, 18px); color: #bcbcbc; }
-.project-preview-heading .project-preview__back { display: inline-block; margin-bottom: 16px; font-size: 13px; color: #c5c5c5; text-decoration: none; }
-.project-preview-title-note { display: inline-block; font-size: .5em; letter-spacing: 0; }
-.project-preview__hint { color: #a8a8a8; font-size: 13px; }
-.project-preview-site-footer { border-top: 1px solid #ffffff24; padding-block: 24px 40px; color: #bcbcbc; }
 .project-preview-site-footer a:last-child { margin-inline-start: auto; }
-.project-preview__video { width: 100%; height: auto; margin-top: 22px; }
-.project-preview__cover { max-width: 1050px; margin-bottom: clamp(16px, 3vw, 34px); }
-.project-preview__group-title { margin: 0 0 12px; font-size: clamp(15px, 1.4vw, 22px); }
-.project-preview__detail-copy { max-width: 68ch; line-height: 1.6; color: #bcbcbc; }
-.project-preview__detail-copy h2 { color: #f5f5f5; font-size: clamp(18px, 2.1vw, 34px); margin: 18px 0 8px; }
-.project-preview__detail-copy p { margin: 0 0 18px; }
-
-@media (max-width: 1024px) {
-  .project-preview[data-preview-project="voyah"] { --preview-columns: 2; }
-}
-@media (max-width: 767px) {
-  .project-preview[data-preview-project="voyah"] { --preview-columns: 1; }
-}
-
 @media (max-width: 600px) {
   .project-preview-site-nav { align-items: flex-start; flex-direction: column; gap: 0; }
   .project-preview-site-nav nav { gap: 4px 16px; }
 }
+
+.personal-project-detail-page {
+  --project-detail-line: #363636;
+  --project-detail-muted: #b8b8b8;
+  color: #f5f5f5;
+  font-family: MiSans, "PingFang SC", sans-serif;
+}
+
+body:has(.personal-project-detail-page),
+.main:has(> .personal-project-detail-page),
+.personal-project-detail-page {
+  background-color: #000;
+}
+
+.project-detail {
+  padding-block: clamp(128px, 13vw, 216px) clamp(72px, 8vw, 144px);
+}
+
+.project-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .75em;
+  min-height: 44px;
+  color: var(--project-detail-muted);
+  font-size: clamp(14px, 1vw, 17px);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.project-detail-back:hover {
+  color: #fff;
+}
+
+.project-detail-back:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.project-detail-identity {
+  display: grid;
+  align-items: center;
+  gap: clamp(20px, 4vw, 72px);
+  margin-block: clamp(28px, 5vw, 80px) clamp(28px, 4vw, 64px);
+}
+
+.project-detail-identity h1 {
+  margin: 0;
+  font-size: clamp(44px, 6.5vw, 124px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.project-detail-title-note {
+  display: inline-block;
+  font-size: .5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.project-detail-identity p {
+  margin: .85em 0 0;
+  color: var(--project-detail-muted);
+  font-size: clamp(15px, 1.4vw, 23px);
+}
+
+.project-detail-logo {
+  display: block;
+  width: clamp(128px, 16vw, 280px);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.project-detail-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 192px;
+  max-height: 660px;
+  aspect-ratio: 2 / 1;
+  border: 1px solid var(--project-detail-line);
+  color: var(--project-detail-muted);
+  font-size: clamp(14px, 1vw, 17px);
+}
+
+.project-detail-video {
+  padding-bottom: clamp(48px, 6vw, 112px);
+}
+
+.project-detail-video > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 112px;
+  object-fit: contain;
+  background: #000;
+}
+
+@media (min-width: 768px) {
+  .project-detail-identity:has(> .project-detail-logo) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-detail { padding-top: 108px; }
+  .project-detail-logo { width: 128px; }
+}
+
+.personal-project-detail-page:has(.project-gallery) .project-detail {
+  padding-bottom: 0;
+}
+
+.project-gallery {
+  padding-bottom: clamp(72px, 8vw, 164px);
+  cursor: default;
+}
+
+.project-gallery:is(
+  [data-project-gallery="gac-toyota"],
+  [data-project-gallery="beijing-offroad"],
+  [data-project-gallery="plane-draft"],
+  [data-project-gallery="xiaomi"],
+  [data-project-gallery="lingdong-robotics"],
+  [data-project-gallery="in-house"]
+) {
+  padding-bottom: clamp(48px, 5vw, 92px);
+}
+
+/* The scroll-progress ring trails the pointer. Suppress the whole cursor
+   overlay for the gallery's stationary hit area, including the card gaps. */
+body:has(.project-gallery:hover) .cursor-wrap {
+  opacity: 0;
+}
+
+.project-drift-wall {
+  --dw-base-height: calc(clamp(372px, calc(30vw + 174px), 840px) + var(--dw-extra-height, 88px));
+  --dw-layout-height: calc(var(--dw-base-height) + var(--dw-extension-height, 0px));
+  --dw-layout-center: calc(var(--dw-layout-height) / 2);
+  --dw-projection-center: calc(var(--dw-layout-center) + var(--dw-top-inset, 0px));
+  --dw-vertical-fade: calc(var(--dw-base-height) * 0.2);
+  --dw-bottom-fade-edge: calc(100% - var(--dw-bottom-fade-inset, 0px));
+  position: relative;
+  width: 100%;
+  height: var(--dw-content-height, var(--dw-layout-height));
+  overflow: hidden;
+  perspective: var(--dw-perspective, 850px);
+  perspective-origin: center var(--dw-projection-center);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 var(--dw-vertical-fade), #000 calc(var(--dw-bottom-fade-edge) - var(--dw-vertical-fade)), transparent var(--dw-bottom-fade-edge));
+  mask-composite: intersect;
+}
+
+.project-drift-wall__plane {
+  position: absolute;
+  top: calc(var(--dw-projection-center) - var(--dw-projection-rise, 0px));
+  left: 50%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.project-drift-wall__lane {
+  position: relative;
+  height: calc(var(--dw-tile-height) + var(--dw-gap));
+  transform-style: preserve-3d;
+}
+
+.project-drift-wall__track {
+  position: absolute;
+  left: calc(-1 * var(--dw-overscan));
+  display: flex;
+  width: max-content;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-drift-wall--unique .project-drift-wall__track {
+  left: 50%;
+}
+
+.project-drift-wall__tile {
+  position: relative;
+  width: calc(var(--dw-tile-width) + var(--dw-gap));
+  height: 100%;
+  flex: 0 0 auto;
+  transform-style: preserve-3d;
+}
+
+.project-drift-wall__inner {
+  position: absolute;
+  inset: calc(var(--dw-gap) / 2);
+  display: block;
+  overflow: hidden;
+  border-radius: clamp(9px, 1.25vw, 16px);
+  background: #0b0b12;
+  opacity: 0.8;
+  transform: translateZ(0);
+  pointer-events: none;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-drift-wall__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #060010;
+  opacity: 0.42;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-drift-wall__inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: saturate(0.92);
+  transition: filter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-gallery img[data-gallery-image]:not([src]) {
+  visibility: hidden;
+}
+
+.project-drift-wall__tile.is-active .project-drift-wall__inner {
+  opacity: 1;
+  transform: translateZ(60px);
+  box-shadow: 0 24px 60px -18px #000b;
+}
+
+.project-drift-wall__tile.is-active .project-drift-wall__inner::after { opacity: 0; }
+.project-drift-wall__tile.is-active img { filter: saturate(1.05); }
+
+/* Touch pointers cannot lift a tile, so show its artwork without hover dimming. */
+@media (hover: none) {
+  .project-drift-wall__inner { opacity: 1; }
+  .project-drift-wall__inner::after { opacity: 0; }
+  .project-drift-wall__inner img { filter: none; }
+}
+
+.project-gallery-static {
+  display: grid;
+  gap: 18px;
+  padding-inline: clamp(16px, 2.35vw, 44px);
+}
+
+.project-gallery-static__lane {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  border-radius: 12px;
+  scrollbar-color: #666 #151515;
+}
+
+.project-gallery-static__lane img {
+  flex: 0 0 auto;
+  display: block;
+  width: calc(clamp(152px, 23vw, 440px) * var(--dw-tile-scale));
+  height: auto;
+  border-radius: 12px;
+}
+
+.project-gallery[data-project-gallery="plane-draft"] :is(
+  .project-drift-wall__inner,
+  .project-gallery-static__lane,
+  .project-gallery-static__lane img
+) {
+  border-radius: 0;
+}
+
+.project-gallery-static__lane:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+
+.project-atlas-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--art-ratio);
+  background-image: var(--atlas-image);
+  background-size: var(--atlas-size);
+  background-position: var(--atlas-position);
+  background-repeat: no-repeat;
+}
+
+@supports (background-image: image-set(url("data:,") type("image/avif"))) {
+  .project-atlas-art { background-image: var(--atlas-image-set, var(--atlas-image)); }
+}
+
+.project-gallery[data-project-atlas-wall] .project-drift-wall__inner {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.project-drift-wall__inner .project-atlas-art {
+  width: min(100cqw, calc(100cqh * var(--art-ratio)));
+  filter: saturate(0.92);
+  transition: filter .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.project-drift-wall__tile { cursor: inherit; }
+.project-drift-wall__tile:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.project-drift-wall__tile.is-active .project-atlas-art { filter: saturate(1.05); }
+
+@media (hover: none) {
+  .project-drift-wall__inner .project-atlas-art { filter: none; }
+}
+
+.project-gallery-static__tile {
+  flex: 0 0 auto;
+  display: block;
+  width: calc(clamp(152px, 23vw, 440px) * var(--dw-tile-scale, 1.3));
+  overflow: hidden;
+  border-radius: inherit;
+  cursor: inherit;
+}
+
+.project-gallery-static__tile:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.project-gallery [hidden] { display: none; }
+
+.project-wall-motion:not(.project-wall-ready) .project-gallery-static { display: none; }
+.project-wall-motion:not(.project-wall-ready) .project-drift-wall[hidden] { display: block; }
+
+.voyah-hero__image { container-type: size; }
+
+.voyah-hero__full-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: inherit;
+}
+
+.voyah-hero__image .project-atlas-art {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: max(100cqw, calc(100cqh * var(--art-ratio)));
+  transform: translate(-50%, -58%);
+}
+
+@media (max-width: 580px) {
+  .voyah-hero__image .project-atlas-art {
+    left: 76%;
+    transform: translate(-76%, -58%);
+  }
+}
 </style>
+<script type="module" src="/runtime/project-atlas-wall.js?v=fullwidth" onerror="document.documentElement.classList.remove('project-wall-motion')"></script>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("project-wall-motion");</script>
 <meta property="og:type" content="website"><meta property="og:title" content="上汽大众 | Zhu Yan"><meta property="og:description" content="上汽大众 · 智能座舱与数字仪表项目"><meta property="og:image" content="/runtime/media/portfolio-share-cockpit.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="朱炎作品集中的智能座舱首页"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="上汽大众 | Zhu Yan"><meta name="twitter:description" content="上汽大众 · 智能座舱与数字仪表项目"><meta name="twitter:image" content="/runtime/media/portfolio-share-cockpit.jpg"><meta name="twitter:image:alt" content="朱炎作品集中的智能座舱首页"></head>
 <body id="page-top" class="personal-project-detail-page">
 <header class="project-preview-site-nav">
@@ -373,93 +456,83 @@ a { color: inherit; }
   </nav>
 </header>
 <main>
-  <header class="project-preview-heading">
-    <a class="project-preview__back" href="/insights/#hmi-projects">← 返回项目经历</a>
-    <h1>上汽大众<span class="project-preview-title-note">（未脱敏）</span></h1>
-    <p>智能座舱与数字仪表</p>
-  </header>
-  <section class="project-preview" data-preview-project="saic-volkswagen" aria-label="上汽大众作品全览">
-    <div class="project-preview__controls">
-      <span class="project-preview__hint">点击图片查看原图</span>
-      <button class="project-preview__toggle" type="button" aria-controls="project-motion-wall" data-motion-toggle hidden>暂停动效</button>
-
+  <article class="project-detail container w-container" data-section="dark" aria-labelledby="brand-project-title">
+  <header class="project-detail-hero">
+    <a class="project-detail-back" href="/insights/#hmi-projects" data-barba-prevent>
+      <span aria-hidden="true">←</span> 返回项目经历
+    </a>
+    <div class="project-detail-identity">
+      <div>
+        <h1 id="brand-project-title">上汽大众<span class="project-detail-title-note">（未脱敏）</span></h1>
+        <p>智能座舱与数字仪表</p>
+      </div>
     </div>
-
-    <div class="project-preview__grid" id="project-motion-wall" data-project-motion><section class="project-preview__section" aria-label="主页">
-
-    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/home/dashboard.webp" target="_blank" rel="noopener" aria-label="多功能卡片主页 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 0.249377%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/home/source-switch.webp" target="_blank" rel="noopener" aria-label="主页音源切换 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 0.249377%"></span></a></div>
+  </header>
+</article>
+<section class="project-gallery" data-project-gallery="saic-volkswagen" data-project-atlas-wall="{&quot;rowImageSizes&quot;:[null,null,null,null,null,null,null,null,null,null,null,null,null,null]}" aria-label="上汽大众座舱界面设计展示">
+    <div class="project-drift-wall" hidden></div>
+    <div class="project-gallery-static"><div class="project-gallery-static__lane" role="group" aria-label="主页">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/home/dashboard.webp" target="_blank" rel="noopener" aria-label="多功能卡片主页"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 0.249377%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/home/source-switch.webp" target="_blank" rel="noopener" aria-label="主页音源切换"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 0.249377%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="越野专家">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/offroad/vehicle-status.webp" target="_blank" rel="noopener" aria-label="车辆姿态与胎压总览"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 0.249377%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/offroad/gauges.webp" target="_blank" rel="noopener" aria-label="坡度与侧倾仪表"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 0.249377%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="空调">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/climate/main.webp" target="_blank" rel="noopener" aria-label="空调主界面"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 14.463840%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/climate/quick.webp" target="_blank" rel="noopener" aria-label="空调快捷调节"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 14.463840%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/climate/settings.webp" target="_blank" rel="noopener" aria-label="空调设置"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 14.463840%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="车辆设置">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/vehicle-settings/driving.webp" target="_blank" rel="noopener" aria-label="驾驶模式与转向设置"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 14.463840%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/vehicle-settings/lights.webp" target="_blank" rel="noopener" aria-label="车灯与照明设置"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 28.678304%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/vehicle-settings/comfort.webp" target="_blank" rel="noopener" aria-label="舒适与便捷设置"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 28.678304%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="手机互联">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/phone-projection/carplay.webp" target="_blank" rel="noopener" aria-label="CarPlay 投屏"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 28.678304%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/phone-projection/android-auto.webp" target="_blank" rel="noopener" aria-label="Android Auto 投屏"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 28.678304%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="下拉快捷控制">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/quick-access/split.webp" target="_blank" rel="noopener" aria-label="系统与车辆控制分区"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 42.892768%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/quick-access/tiles.webp" target="_blank" rel="noopener" aria-label="快捷控制与灯光滑动选择"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 42.892768%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="泊车雷达">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/parking-radar/active.webp" target="_blank" rel="noopener" aria-label="泊车雷达开启"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 42.892768%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/parking-radar/off.webp" target="_blank" rel="noopener" aria-label="泊车雷达关闭"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 42.892768%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="系统设置">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/system-settings/equalizer.webp" target="_blank" rel="noopener" aria-label="声音均衡器"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 57.107232%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/system-settings/bluetooth.webp" target="_blank" rel="noopener" aria-label="蓝牙设备管理"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 57.107232%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/system-settings/general.webp" target="_blank" rel="noopener" aria-label="通用设置"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 57.107232%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="蓝牙电话">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/bluetooth-phone/contacts.webp" target="_blank" rel="noopener" aria-label="联系人列表"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 57.107232%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/bluetooth-phone/incoming.webp" target="_blank" rel="noopener" aria-label="蓝牙来电"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 71.321696%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="USB 视频">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/usb-video/playback.webp" target="_blank" rel="noopener" aria-label="USB 视频播放"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 71.321696%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/usb-video/library.webp" target="_blank" rel="noopener" aria-label="全屏视频列表"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 71.321696%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="收音机">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/radio/fm.webp" target="_blank" rel="noopener" aria-label="FM 收音机"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 71.321696%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/radio/station-list.webp" target="_blank" rel="noopener" aria-label="电台搜索列表"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 85.536160%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="音乐">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/music/playback.webp" target="_blank" rel="noopener" aria-label="蓝牙音乐播放"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 85.536160%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/music/usb-library.webp" target="_blank" rel="noopener" aria-label="USB 音乐文件夹"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 85.536160%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="应用网格">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/app-grid/default.webp" target="_blank" rel="noopener" aria-label="应用网格默认状态"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 85.536160%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/app-grid/carplay-connected.webp" target="_blank" rel="noopener" aria-label="应用网格 CarPlay 已连接"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 99.750623%"></span></a>
+  </div>
+<div class="project-gallery-static__lane" role="group" aria-label="开机引导">
+    <a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/onboarding/language.webp" target="_blank" rel="noopener" aria-label="开机语言选择"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 99.750623%"></span></a>
+<a class="project-gallery-static__tile" href="/runtime/media/volkswagen-gstp-redacted/onboarding/timezone.webp" target="_blank" rel="noopener" aria-label="开机时区选择"><span class="project-atlas-art" aria-hidden="true" style="--art-ratio:1600/600;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 99.750623%"></span></a>
+  </div></div>
   </section>
-<section class="project-preview__section" aria-label="越野专家">
 
-    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/offroad/vehicle-status.webp" target="_blank" rel="noopener" aria-label="车辆姿态与胎压总览 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 0.249377%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/offroad/gauges.webp" target="_blank" rel="noopener" aria-label="坡度与侧倾仪表 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 0.249377%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="空调">
 
-    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/climate/main.webp" target="_blank" rel="noopener" aria-label="空调主界面 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 14.463840%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/climate/quick.webp" target="_blank" rel="noopener" aria-label="空调快捷调节 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 14.463840%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/climate/settings.webp" target="_blank" rel="noopener" aria-label="空调设置 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 14.463840%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="车辆设置">
-
-    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/vehicle-settings/driving.webp" target="_blank" rel="noopener" aria-label="驾驶模式与转向设置 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 14.463840%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/vehicle-settings/lights.webp" target="_blank" rel="noopener" aria-label="车灯与照明设置 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 28.678304%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/vehicle-settings/comfort.webp" target="_blank" rel="noopener" aria-label="舒适与便捷设置 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 28.678304%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="手机互联">
-
-    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/phone-projection/carplay.webp" target="_blank" rel="noopener" aria-label="CarPlay 投屏 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 28.678304%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/phone-projection/android-auto.webp" target="_blank" rel="noopener" aria-label="Android Auto 投屏 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 28.678304%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="下拉快捷控制">
-
-    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/quick-access/split.webp" target="_blank" rel="noopener" aria-label="系统与车辆控制分区 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 42.892768%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/quick-access/tiles.webp" target="_blank" rel="noopener" aria-label="快捷控制与灯光滑动选择 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 42.892768%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="泊车雷达">
-
-    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/parking-radar/active.webp" target="_blank" rel="noopener" aria-label="泊车雷达开启 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 42.892768%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/parking-radar/off.webp" target="_blank" rel="noopener" aria-label="泊车雷达关闭 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 42.892768%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="系统设置">
-
-    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/system-settings/equalizer.webp" target="_blank" rel="noopener" aria-label="声音均衡器 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 57.107232%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/system-settings/bluetooth.webp" target="_blank" rel="noopener" aria-label="蓝牙设备管理 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 57.107232%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/system-settings/general.webp" target="_blank" rel="noopener" aria-label="通用设置 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 57.107232%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="蓝牙电话">
-
-    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/bluetooth-phone/contacts.webp" target="_blank" rel="noopener" aria-label="联系人列表 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 57.107232%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/bluetooth-phone/incoming.webp" target="_blank" rel="noopener" aria-label="蓝牙来电 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 71.321696%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="USB 视频">
-
-    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/usb-video/playback.webp" target="_blank" rel="noopener" aria-label="USB 视频播放 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 71.321696%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/usb-video/library.webp" target="_blank" rel="noopener" aria-label="全屏视频列表 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 71.321696%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="收音机">
-
-    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/radio/fm.webp" target="_blank" rel="noopener" aria-label="FM 收音机 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 71.321696%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/radio/station-list.webp" target="_blank" rel="noopener" aria-label="电台搜索列表 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 85.536160%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="音乐">
-
-    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/music/playback.webp" target="_blank" rel="noopener" aria-label="蓝牙音乐播放 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 85.536160%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/music/usb-library.webp" target="_blank" rel="noopener" aria-label="USB 音乐文件夹 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 85.536160%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="应用网格">
-
-    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/app-grid/default.webp" target="_blank" rel="noopener" aria-label="应用网格默认状态 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:99.775281% 85.536160%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/app-grid/carplay-connected.webp" target="_blank" rel="noopener" aria-label="应用网格 CarPlay 已连接 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:0.224719% 99.750623%"></span></a></div>
-  </section>
-<section class="project-preview__section" aria-label="开机引导">
-
-    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/onboarding/language.webp" target="_blank" rel="noopener" aria-label="开机语言选择 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:33.408240% 99.750623%"></span></a>
-<a class="project-preview__item" href="/runtime/media/volkswagen-gstp-redacted/onboarding/timezone.webp" target="_blank" rel="noopener" aria-label="开机时区选择 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/165;--atlas-image:url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3f99e5ac89.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-volkswagen-1-3ca16863ae.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 829.090909%;--atlas-position:66.591760% 99.750623%"></span></a></div>
-  </section></div>
-
-  </section>
 </main>
 <footer class="project-preview-site-footer">
   <a href="/">首页</a><a href="/insights/">项目经历</a><a href="/careers/">工作履历</a><a href="/#page-bottom">联系我吧</a>
@@ -471,25 +544,6 @@ a { color: inherit; }
   window.addEventListener('scroll', syncBackToTop, { passive: true });
   window.addEventListener('pageshow', syncBackToTop);
   syncBackToTop();
-
-  const wall = document.querySelector('[data-project-motion]');
-  const motionToggle = document.querySelector('[data-motion-toggle]');
-  const sections = wall.querySelectorAll('.project-preview__section');
-  if ('IntersectionObserver' in window) {
-    const inView = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        target.toggleAttribute('data-motion-in-view', isIntersecting);
-      }
-    }, { rootMargin: '80px 0px' });
-    sections.forEach(section => inView.observe(section));
-  } else {
-    sections.forEach(section => section.setAttribute('data-motion-in-view', ''));
-  }
-  motionToggle.hidden = false;
-  motionToggle.addEventListener('click', () => {
-    const paused = wall.toggleAttribute('data-motion-paused');
-    motionToggle.textContent = paused ? '继续动效' : '暂停动效';
-  });
 </script>
 </body>
 </html>

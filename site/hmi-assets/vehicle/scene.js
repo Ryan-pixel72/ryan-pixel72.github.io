@@ -1,28 +1,21 @@
-import {loadPreparedSeams} from './seam-material-v05.js';
-import {loadPreparedLighting} from './prepared-lighting.js?v=vehicle-startup-1';
-import {prepareTailOpticsV09} from './tail-optics-v09.js?v=vehicle-startup-1';
-import {prepareSideWindowsV09 as prepareSideWindowsV08,finishSideWindowsV09 as finishSideWindowsV08} from './side-window-v09.js';
-import {groundVehicleV08,createGroundContactV08} from './contact-v08.js';
-import {prepareHeadlightOpticsV10 as prepareHeadlightOpticsV09,setHeadlightOpticsDiagnostics,updateHeadlightOpticsV10 as updateHeadlightOpticsV09,configureHeadlightOpticsV10 as configureHeadlightOpticsV09} from './headlight-optics-v10.js?v=vehicle-startup-1';
-import {buildMaterialRadianceV10 as buildMaterialRadiance,installMaterialProbeV10 as installMaterialProbe} from './material-radiance-v10.js?v=overhead-silver-1';
-import {createMultilayerPaintV09 as createMultilayerPaint} from './multilayer-paint-v09.js';
-import {loadWheelReflectionAtlas,prepareWheelMaterialsV07,exportWheelVisibilityV07} from './wheel-materials-v07.js?v=vehicle-startup-1';
-import {prepareWheelMaterialsV09} from './wheel-materials-v09.js?v=vehicle-startup-1';
-import {installMetricBump} from './metric-bump.js';
-import {prepareSeamMaterial} from './seam-material-v09.js';
-import {loadVehicleLightDetail,loadWheelDetailTexture} from './material-textures.js?v=vehicle-startup-1';
-import {createVehicleAssetCache} from './vehicle-asset-cache.js?v=vehicle-startup-1';
-import {materialContextKey,rebuildPartMaterial} from './part-materials.js?v=vehicle-startup-1';
-import {installWindshieldEdgeFinish} from './windshield-finish-v06.js';
-import {repairWindshieldNormals} from './windshield-normals.js';
-import {makeSurfaceAntialias} from './surface-antialias.js';
-import {tuneWheelMaterial} from './wheel-materials.js';
-import {installDusk} from './dusk-environment.js';
-import {makeGround} from './ground-material.js';
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
-import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import {installDusk} from './dusk-environment.js?v=vehicle-startup-2';
+import {makeGround} from './ground-material.js';
+import {loadVehicleRefinement,loadVehicleStartup} from './vehicle-startup.js?v=vehicle-startup-2';
+import {compactVehicleMaterial} from './fast-vehicle-material.js';
+
+function releaseTree(root) {
+  const resources=new Set();
+  root.traverse(object=>{
+    if(object.geometry)resources.add(object.geometry);
+    if(object.shadow?.map)resources.add(object.shadow.map);
+    for(const material of [].concat(object.material||[])){
+      resources.add(material);
+      for(const value of Object.values(material))if(value?.isTexture)resources.add(value);
+    }
+  });
+  for(const resource of resources)resource.dispose();
+}
 
 // World-space footprints on the overhead studio floor. Their origins come from
 // the actual left/right LED meshes; camera motion never moves the beams.
@@ -30,15 +23,15 @@ function installOverviewFloor(ground,group,finish,headlights,daylight){
   const bounds=[new THREE.Box3(),new THREE.Box3()],point=new THREE.Vector3();
   group.updateWorldMatrix(true,true);
   group.traverse(mesh=>{
-    if(!mesh.isMesh || ![].concat(mesh.material).some(m=>m.userData.web_role==='headlight_led'))return;
+    if(!mesh.isMesh || ![].concat(mesh.material).some(m=>m.userData.web_role==='headlight_led' || (m.name==='WEB_LightEmissive' && mesh.parent?.name.includes('__Headlights'))))return;
     const positions=mesh.geometry.getAttribute('position');
     for(let i=0;i<positions.count;i++){
       point.fromBufferAttribute(positions,i).applyMatrix4(mesh.matrixWorld);
       bounds[Number(point.x>0)].expandByPoint(point);
     }
   });
-  if(bounds.some(box=>box.isEmpty()))throw Error('无法定位原车左右前大灯');
-  const origins=bounds.map(box=>{
+  const origins=bounds.map((box,index)=>{
+    if(box.isEmpty())return new THREE.Vector2(index===0?-.68:.68,1.9);
     const center=box.getCenter(new THREE.Vector3());
     return new THREE.Vector2(center.x,box.max.z);
   });
@@ -84,124 +77,168 @@ function installOverviewFloor(ground,group,finish,headlights,daylight){
   mat.needsUpdate=true;
 }
 
-export async function createVehicleRenderer({canvas, invalidate, signal, createAccessMotion, onLoadStatus, onFirstFrame}) {
-  let presented=false;
-  const overheadFinish={value:0},overheadDaylight={value:0};
-  const pipelineAudit={textures:[],glassScale:[]};
-  const quality='MEDIUM',groups={},emissive=[],paints=[],glasses=[];
-  let assetInfo={},visual07Radiance=null;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true,invariantPosition:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.AgXToneMapping;renderer.toneMappingExposure=1.3;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
-renderer.reuseTransmissionColor=true;
-// V09: audited undeformed opaque geometry avoids hidden expensive optical/PBR
-// shading, with the full original geometry, 4x MSAA and all material layers.
-renderer.transmissionOpaquePrepass=true;
-renderer.transmissionExteriorOnly=true;
-renderer.finalLinearTransmissionComposite=true;
-renderer.partialTransmissionMipmaps=true;
-const surfaceAntialias=makeSurfaceAntialias(renderer);
-const scene=new THREE.Scene();const horizon=new THREE.Color('#90778f');scene.fog=new THREE.Fog(horizon,45,240);
-const camera=new THREE.PerspectiveCamera(10,1,5,10000);
-const vehicleRoot=new THREE.Group();vehicleRoot.name='VehicleRoot';scene.add(vehicleRoot);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),makeGround());ground.rotation.x=-Math.PI/2;ground.position.y=-.004;ground.receiveShadow=true;scene.add(ground);
-const sun=new THREE.DirectionalLight('#ffdfd0',1.0);sun.position.set(8,4.5,3);sun.target.position.set(0,.3,0);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:.1,far:30});sun.shadow.bias=-.00008;sun.shadow.normalBias=.015;sun.shadow.radius=2;scene.add(sun,sun.target);
-RectAreaLightUniformsLib.init();const rig=new THREE.Group();rig.name='PhotographyFill';scene.add(rig);
-function setFillPower(power){const fill=rig.getObjectByName('Fill');fill.intensity=power;fill.visible=power!==0;}
-function area(name,color,power,w,h,pos,target){const l=new THREE.RectAreaLight(color,power,w,h);l.name=name;l.visible=power!==0;l.position.fromArray(pos);l.lookAt(new THREE.Vector3(...target));rig.add(l);return l}
-area('Key','#ddd6ff',0,4,.8,[-2,7,3],[0,.7,0]);area('Fill','#ffd7e5',0,4,2,[-4,5,4],[0,.7,0]);area('Rim','#cfc4ff',0,4,.7,[-3,7,-4],[0,.7,0]);
-
-// Visual08: indexed tire placement and actual-ground contact receiver.
-let contactV08=null,contactUpdates=0;
-function updateContact(){if(contactV08?.update())contactUpdates=contactV08.updates;}
-
-async function environment(){const [hdr,cached]=await Promise.all([new HDRLoader().loadAsync(new URL('./sky.hdr',import.meta.url).href),loadPreparedLighting(signal).catch(error=>{if(signal.aborted)throw error;return null;})]);const installed=await installDusk({renderer,scene,ground,sun,hdr,rotation:0,preparedEnvironment:cached?.environment});visual07Radiance=cached||buildMaterialRadiance({renderer,scene,capture:installed.capture});installed.releaseCapture();pipelineAudit.visual07Radiance=visual07Radiance.audit;ground.material.userData.transmissionBoundsUndeformed=true;pipelineAudit.environment={diffusers:'five finite world-space radiance panels aligned to hood, windshield edges and body curvature; same visible and PMREM geometry',clouds:'world-direction thin stratus; shared art-directed HDR radiance for visible sky and PMREM',source:'qwantani_dusk_2_puresky',rotation:installed.rotation,radianceScale:installed.radianceScale,skyProfile:installed.skyProfile,keyIntensity:installed.keyIntensity,keyDirection:installed.keyDirection,keyLuminance:installed.keyLuminance,groundExtinction:installed.groundExtinction,groundKey:installed.groundKey,foregroundFill:installed.foregroundFill,shadowProfile:installed.shadowProfile};pipelineAudit.groundTextures={map:ground.material.map.colorSpace,roughnessMap:ground.material.roughnessMap.colorSpace,bumpMap:ground.material.bumpMap.colorSpace};return installed}
-function tuneMaterial(m,mesh){for(const slot of ['map','emissiveMap','normalMap','roughnessMap','metalnessMap','aoMap']){if(m[slot])pipelineAudit.textures.push({material:m.name,slot,colorSpace:m[slot].colorSpace,expected:['map','emissiveMap'].includes(slot)?'srgb':''})}
-const role=m.userData.web_role||m.name.replace('WEB_','');const rebuilt=rebuildPartMaterial(m,mesh);let n=rebuilt||m;
-if(rebuilt){}
-else if(role==='paint'||m.name==='WEB_CarPaint'){n=createMultilayerPaint(m,mesh);paints.push(n)}
-else if(role==='window'||/GlassWindsTexture|GlassClear/.test(m.name)){n=new THREE.MeshPhysicalMaterial({name:m.name,color:new THREE.Color('#ffffff'),metalness:0,roughness:.11,specularIntensity:.6,envMapIntensity:.7,transmission:1.0,ior:1.46,thickness:.006,attenuationColor:new THREE.Color('#263343'),attenuationDistance:.004,side:THREE.FrontSide});n.depthWrite=true;n.userData={...m.userData};glasses.push(n)}
-else if(role==='lamp_glass'){n.transparent=false;n.depthWrite=true;n.side=THREE.FrontSide;n.transmission=.85;n.roughness=.06}
-if(role==='emissive'||/Emissive/.test(m.name)){n.emissiveIntensity=0;emissive.push(n)}
-if(!rebuilt){installWindshieldEdgeFinish(n,mesh);tuneWheelMaterial(n);if(n.userData.precisionSurface)n.userData.transmissionBoundsUndeformed=true}else installMetricBump(n);
-finishSideWindowsV08(n,mesh);
-if(/^WEB_int/i.test(n.name)){n.envMapIntensity=.3;if(n.color)n.color.multiplyScalar(.55)}
-if(!['window','lamp_glass'].includes(role))n.side=THREE.FrontSide;
-if(n.map)n.map.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);return n}
-async function model(){
-  const t=performance.now();
-  const readAsset=createVehicleAssetCache(signal);
-  const modelDownload=loadVehicle();
-  [
-    'headlight-thickness-v08.json',
-    'headlight-optical-links-v08.json',
-    'headlight-existing-optics-v09.json',
-    'headlight-original-interfaces-v09.json',
-    'headlight-closed-pupil-v09.json',
-    'tail-interfaces-v09.json',
-    'wheel-visibility-data-v07.json',
-    'wheel-source-regions-v09.json'
-  ].forEach(name=>readAsset(name).catch(()=>{}));
-  ['lamp-depth-LOW.bin','lamp-depth-MEDIUM.bin'].forEach(name=>readAsset(name,'arrayBuffer').catch(()=>{}));
-  const [gltf,seams]=await Promise.all([
-    modelDownload,
-    loadPreparedSeams(signal).catch(()=>null),
-    loadWheelDetailTexture(),
-    loadWheelReflectionAtlas()
-  ]);
-  signal.throwIfAborted();
-  await loadVehicleLightDetail(gltf.scene);
-  const setWheelMaterials=async()=>{
-    pipelineAudit.wheelMaterialsV07=await prepareWheelMaterialsV07(gltf.scene,readAsset);
-    pipelineAudit.wheelMaterialsV09=await prepareWheelMaterialsV09(gltf.scene,readAsset);
-  };
-  const [headlights,taillights]=await Promise.all([
-    prepareHeadlightOpticsV09(gltf.scene,readAsset),
-    prepareTailOpticsV09(gltf.scene,readAsset),
-    setWheelMaterials()
-  ]);
-  signal.throwIfAborted();
-  pipelineAudit.headlightOpticsV09=headlights;
-  pipelineAudit.tailOpticsV09=taillights;
-  pipelineAudit.sideWindowsV08=prepareSideWindowsV08(gltf.scene);const materialCache=new Map();gltf.scene.traverse(o=>{if(o.name==='LOD_MEDIUM')groups.MEDIUM=o;if(o.name==='LOD_LOW')groups.LOW=o;if(o.isMesh){repairWindshieldNormals(o);const mats=Array.isArray(o.material)?o.material:[o.material];const tuned=mats.map(m=>{const key=materialContextKey(m,o);if(!materialCache.has(key))materialCache.set(key,tuneMaterial(m,o));const base=materialCache.get(key),isolated=prepareSeamMaterial(o,base,seams);if(isolated!==base)paints.push(isolated);return isolated});o.material=Array.isArray(o.material)?tuned:tuned[0];o.castShadow=!tuned.some(m=>m.transmission>.1);o.receiveShadow=true;o.frustumCulled=true;if(tuned.some(m=>m.transmission>.1)){o.updateWorldMatrix(true,false);const scale=o.getWorldScale(new THREE.Vector3());for(const mat of tuned){if(mat.userData.web_role==='window'){const metres=mat.userData.worldThicknessMetres??.006;mat.thickness=metres/Math.abs(scale.x);mat.userData.worldThicknessMetres=metres}}pipelineAudit.glassScale.push({name:o.name,scale:scale.toArray(),windowLocalThickness:tuned.filter(m=>m.userData.web_role==='window').map(m=>m.thickness)})}}});vehicleRoot.add(gltf.scene);pipelineAudit.groundingV08=groundVehicleV08(groups,ground.position.y);groups.LOW.visible=false;groups.MEDIUM.visible=true;const box=new THREE.Box3().setFromObject(groups.MEDIUM);assetInfo={loadMilliseconds:Math.round(performance.now()-t),bounds:{min:box.min.toArray(),max:box.max.toArray()},geometries:renderer.info.memory.geometries,materials:materialCache.size,animations:gltf.animations.length,qualityLevels:Object.keys(groups)};return gltf}
-
-  async function loadVehicle(){
-    const response=await fetch(new URL('./model.json',import.meta.url),{signal,priority:'high'});
-    if(!response.ok)throw new Error('车辆资源清单加载失败');
-    const {parts,bytes}=await response.json();
-    const buffer=new Uint8Array(bytes);
-    // Fetch in parallel while preserving the original byte order.
-    const chunks=await Promise.all(parts.map(async part=>{
-      const res=await fetch(new URL(part,import.meta.url),{signal,priority:'high'});
-      if(!res.ok)throw new Error('车辆模型加载失败');
-      return new Uint8Array(await res.arrayBuffer());
-    }));
-    let offset=0;
-    for(const chunk of chunks){buffer.set(chunk,offset);offset+=chunk.length;}
-    if(offset!==bytes)throw new Error('车辆资源不完整');
-    onLoadStatus?.('正在准备材质与光照…');
-    return new GLTFLoader().parseAsync(buffer.buffer,new URL('.',import.meta.url).href);
+export async function createVehicleRenderer({canvas,invalidate,signal,createAccessMotion,onFirstFrame,isDetailEnabled=()=>true}) {
+  const loading=loadVehicleStartup(signal);
+  loading.catch(()=>{});
+  let presented=false,sceneVisible=false,refinementTimer,detailTimer,requestedDetail=false,preparedDetail,detail;
+  let preview,requestedRefinement=false;
+  const connection=navigator.connection;
+  const overheadFinish={value:0},overheadDaylight={value:0},beam={value:0};
+  let paints,emissive;
+  const renderer=new THREE.WebGLRenderer({
+    canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true,invariantPosition:true
+  });
+  performance.mark('hmi-vehicle-context-ready');
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.AgXToneMapping;
+  renderer.toneMappingExposure=1.3;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate=false;
+  renderer.info.autoReset=false;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(10,1,5,10000);
+  const warmScene=new THREE.Scene();
+  warmScene.add(new THREE.Mesh(new THREE.PlaneGeometry(),compactVehicleMaterial(new THREE.MeshStandardMaterial(),null)));
+  const warming=renderer.compileAsync(warmScene,camera).catch(()=>{});
+  let warmReleased=false;
+  function releaseWarmup(){
+    if(warmReleased)return;
+    warmReleased=true;
+    warming.then(()=>releaseTree(warmScene));
   }
-  function dispose(){
-    const geometries=new Set(), materials=new Set(), textures=new Set();
-    scene.traverse(object=>{
-      if(object.geometry)geometries.add(object.geometry);
-      for(const material of [].concat(object.material||[])){
-        materials.add(material);
-        for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
-      }
-    });
-    for(const item of [...geometries,...materials,...textures])item.dispose();
-    visual07Radiance?.dispose?.();renderer.dispose();renderer.forceContextLoss();
-  }
+  const vehicleRoot=new THREE.Group();
+  vehicleRoot.name='VehicleRoot';
+  scene.add(vehicleRoot);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),makeGround());
+  ground.rotation.x=-Math.PI/2;
+  ground.position.y=-.004;
+  ground.receiveShadow=true;
+  scene.add(ground);
+  const sun=new THREE.DirectionalLight('#ffdfd0',1);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.bias=-.00008;
+  sun.shadow.normalBias=.015;
+  sun.shadow.radius=2;
+  scene.add(sun,sun.target);
+
+  let assets;
   try{
-const initialized=await Promise.allSettled([environment(),model()]);
-  for(const part of initialized)if(part.status==='rejected')throw part.reason;
-  const seenV07=new Set();vehicleRoot.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])if(!seenV07.has(m)&&(m.userData.visual07Material||m.userData.v07PartMaterial)){seenV07.add(m);installMaterialProbe(m,(m.userData.v07PartMaterial&&m.metalness===1)?visual07Radiance.wheelProbe:visual07Radiance.probe,overheadFinish)}else if(m.userData.v07Material){m.envMap=m.userData.web_role==='headlight_outer_cover'?scene.environment:visual07Radiance.texture;m.needsUpdate=true}});pipelineAudit.headlightRigV09=configureHeadlightOpticsV09({renderer,vehicle:vehicleRoot,sun,scene});contactV08=createGroundContactV08({renderer,ground,vehicle:vehicleRoot,groups,getQuality:()=>quality});updateContact();
+    assets=await loading;
     signal.throwIfAborted();
-  }catch(error){dispose();throw error;}
-  const access=createAccessMotion(groups);
-  const beam={value:0};
-  installOverviewFloor(ground,groups.MEDIUM,overheadFinish,beam,overheadDaylight);
+  }catch(error){
+    releaseWarmup();
+    releaseTree(scene);
+    renderer.dispose();
+    if(signal.aborted)renderer.forceContextLoss();
+    throw error;
+  }
+  performance.mark('hmi-vehicle-assets-decoded');
+  preview=assets;
+  ({paints,emissive}=assets);
+
+  // The compact geometry is derived from the original LOW vehicle, including all hinged parts.
+  function groundCompact(model){
+    vehicleRoot.add(model.root);
+    const box=new THREE.Box3().setFromObject(model.groups.LOW,true);
+    model.groups.LOW.position.y+=ground.position.y-box.min.y;
+  }
+  groundCompact(preview);
+  const duskBase=new Set(scene.children);
+  const dusk=await installDusk({
+    renderer,scene,ground,sun,hdr:assets.hdr,rotation:0,
+    preparedEnvironment:assets.environment,shadowScale:.25,studioShadowLights:false
+  });
+  dusk.releaseCapture();
+  const duskObjects=scene.children.filter(object=>!duskBase.has(object));
+  const access=createAccessMotion(assets.groups);
+  installOverviewFloor(ground,assets.groups.LOW,overheadFinish,beam,overheadDaylight);
+  let startupReleased=false;
+  function releaseStartup(){
+    if(startupReleased)return;
+    startupReleased=true;
+    assets.hdr.dispose();
+    assets.environment.dispose();
+  }
+
+  async function refineCompact(){
+    refinementTimer=null;
+    if(signal.aborted||requestedRefinement||detail)return;
+    if(!sceneVisible||document.hidden){scheduleDetail();return;}
+    requestedRefinement=true;
+    try{
+      const next=await loadVehicleRefinement(assets.environment,signal);
+      if(signal.aborted||detail){releaseTree(next.root);return;}
+      groundCompact(next);
+      access.setGroups(next.groups);
+      vehicleRoot.remove(preview.root);
+      releaseTree(preview.root);
+      preview=next;
+      ({paints,emissive}=next);
+      finishes=paintFinishes(paints);
+      updatePaint(overheadFinish.value,overheadDaylight.value,true);
+      renderer.shadowMap.needsUpdate=true;
+      invalidate();
+    }catch(error){
+      if(!signal.aborted)console.warn('车辆网格细节加载未完成',error);
+    }
+  }
+
+  // Reuse the renderer, camera and moving hinge state for the original pipeline.
+  // Slow or data-saving connections retain the fully interactive compact model.
+  async function startDetail(){
+    detailTimer=null;
+    if(signal.aborted||requestedDetail)return;
+    if(!sceneVisible||document.hidden){scheduleDetail();return;}
+    requestedDetail=true;
+    try{
+      const {prepareDetailedVehicle}=await import('./scene-detail.js?v=vehicle-startup-2');
+      preparedDetail=await prepareDetailedVehicle({renderer,signal});
+      if(signal.aborted){preparedDetail.dispose();return;}
+      vehicleRoot.remove(preview.root);
+      duskObjects.forEach(object=>scene.remove(object));
+      detail=await preparedDetail.visual({scene,ground,sun,vehicleRoot,overheadFinish});
+      installOverviewFloor(ground,preparedDetail.groups.MEDIUM,overheadFinish,beam,overheadDaylight);
+      access.setGroups(preparedDetail.groups);
+      ({paints,emissive}=preparedDetail);
+      finishes=paintFinishes(paints);
+      updatePaint(overheadFinish.value,overheadDaylight.value,true);
+      releaseTree(preview.root);
+      duskObjects.forEach(releaseTree);
+      releaseStartup();
+      renderer.shadowMap.needsUpdate=true;
+      invalidate();
+    }catch(error){
+      if(signal.aborted)return;
+      if(!preview.root.parent){
+        for(const branch of [...vehicleRoot.children])if(branch!==preview.root){
+          vehicleRoot.remove(branch);
+          releaseTree(branch);
+        }
+        vehicleRoot.add(preview.root);
+        duskObjects.forEach(object=>scene.add(object));
+        scene.environment=assets.environment;
+        access.setGroups(preview.groups);
+        detail=null;
+        renderer.shadowMap.needsUpdate=true;
+        invalidate();
+      }
+      console.warn('完整车辆材质加载未完成',error);
+    }
+  }
+
+  function scheduleDetail(){
+    if(!presented||!isDetailEnabled()||signal.aborted||connection?.saveData||
+      connection?.effectiveType?.endsWith('2g'))return;
+    if(!requestedRefinement&&!detail&&!refinementTimer)refinementTimer=setTimeout(refineCompact,1300);
+    if(!requestedDetail&&!detailTimer&&connection?.effectiveType!=='3g'&&
+      (!connection?.downlink||connection.downlink>=6))detailTimer=setTimeout(startDetail,6000);
+  }
+  connection?.addEventListener?.('change',scheduleDetail);
+  renderer.shadowMap.needsUpdate=true;
+  performance.mark('hmi-vehicle-scene-ready');
   let lampProgress=0,beamProgress=0,beamTarget=false,lastLampTime=performance.now();
   const fade=t=>t*t*(3-2*t);
   function advanceLamps(now){
@@ -216,11 +253,12 @@ const initialized=await Promise.allSettled([environment(),model()]);
     return lampProgress!==Number(lastLight)||beamProgress!==Number(beamTarget);
   }
   const silver=new THREE.Color('#858b94'),daylightSilver=new THREE.Color('#bcc5d2');
-  const finishes=[...new Set(paints)].map(material=>({
+  const paintFinishes=materials=>[...new Set(materials)].map(material=>({
     material,home:material.color.clone(),roughness:material.roughness,coat:material.clearcoatRoughness
   }));
-  function updatePaint(top,daylight){
-    if(overheadFinish.value===top && overheadDaylight.value===daylight)return;
+  let finishes=paintFinishes(paints);
+  function updatePaint(top,daylight,force=false){
+    if(!force && overheadFinish.value===top && overheadDaylight.value===daylight)return;
     overheadFinish.value=top;
     overheadDaylight.value=daylight;
     for(const {material,home,roughness,coat} of finishes){
@@ -251,7 +289,8 @@ const initialized=await Promise.allSettled([environment(),model()]);
       pendingYaw-=Math.PI*p.deltaX*aspect;pendingPitch-=Math.PI*p.deltaY;
     },
     render(frame){
-      if(ended||!frame.present||!frame.panes.vehicle.opacity)return;
+      sceneVisible=frame.present;
+      if(ended||!sceneVisible||!frame.panes.vehicle.opacity)return;
       const pane=frame.panes.vehicle,top=frame.camera.topWeight;
       aspect=pane.width/pane.height;topWeight=top;
       const scale=frame.display.scale;
@@ -278,19 +317,40 @@ const initialized=await Promise.allSettled([environment(),model()]);
       const motion=access.advance(performance.now());
       if(motion.changed){
         renderer.shadowMap.needsUpdate=true;
-        if(!motion.moving)contactV08.update(true);
+        if(!motion.moving)detail?.contact.update(true);
       }
       // A returning settings/app surface may expose the identical preserved buffer.
       const lampsMoving=advanceLamps(performance.now());
       const daylight=Number(frame.theme==='light' && top>0);
       const frameKey=[w,h,daylight,canvas.width,canvas.height,yaw,pitch,top,frame.weights.single,lastLight,lampProgress,beamProgress].join(',');
+      // Activation of a warmed iframe may leave the existing frame identical.
+      scheduleDetail();
       if(frameKey===lastFrameKey && !lampsMoving && !motion.changed && !motion.moving && !renderer.shadowMap.needsUpdate)return;
       lastFrameKey=frameKey;
       updatePaint(top,daylight);
-      updateHeadlightOpticsV09(camera);renderer.render(scene,camera);surfaceAntialias.render();
-      if(!presented && !renderer.getContext().isContextLost()){presented=true;onFirstFrame?.();}
+      detail?.updateHeadlights(camera);
+      renderer.render(scene,camera);
+      detail?.render();
+      if(!presented && !renderer.getContext().isContextLost()){
+        presented=true;
+        releaseWarmup();
+        onFirstFrame?.();
+        scheduleDetail();
+      }
       if(lampsMoving||motion.moving||Math.abs(pendingYaw)+Math.abs(pendingPitch)>.00008)invalidate();
     },
-    dispose(){if(!ended){ended=true;dispose();}}
+    dispose(){
+      if(ended)return;
+      ended=true;
+      clearTimeout(refinementTimer);
+      clearTimeout(detailTimer);
+      connection?.removeEventListener?.('change',scheduleDetail);
+      releaseWarmup();
+      releaseTree(scene);
+      releaseStartup();
+      preparedDetail?.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+    }
   };
 }

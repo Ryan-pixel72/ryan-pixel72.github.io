@@ -6,7 +6,7 @@ import {shadowProfile} from './ground-soft-shadow.js';
 import * as THREE from 'three';
 // One HDR radiance field drives both visible infinite sky and specular/diffuse IBL.
 // Photographed HDR sky plus a static world-space procedural cloud layer; no screen-locked highlights.
-export async function installDusk({renderer,scene,ground,sun,hdr,rotation,preparedEnvironment}){
+export async function installDusk({renderer,scene,ground,sun,hdr,rotation,preparedEnvironment,shadowScale=1,studioShadowLights=true}){
  hdr.mapping=THREE.EquirectangularReflectionMapping;
  const radianceScale=twilightProfile.radianceScale;
  const pmrem=preparedEnvironment?null:new THREE.PMREMGenerator(renderer);
@@ -16,12 +16,15 @@ export async function installDusk({renderer,scene,ground,sun,hdr,rotation,prepar
  if(!preparedEnvironment){
    cubeTarget=new THREE.WebGLCubeRenderTarget(1024,{type:THREE.HalfFloatType});cube=new THREE.CubeCamera(.1,30000,cubeTarget);cube.position.set(0,.8,0);cube.update(renderer,capture);skyEnv=pmrem.fromCubemap(cubeTarget.texture);capture.environment=skyEnv.texture;capture.environmentIntensity=1;
  }
- installGroundAtmosphere(ground.material,hdr,rotation);
+ installGroundAtmosphere(ground.material,hdr,rotation,studioShadowLights);
  // Capture the real ground hemisphere, instead of reflecting the HDR's mirrored sky below the car.
  const reflectionGround=new THREE.Mesh(ground.geometry.clone(),ground.material.clone());reflectionGround.rotation.copy(ground.rotation);reflectionGround.position.copy(ground.position);installGroundAtmosphere(reflectionGround.material,hdr,rotation);capture.add(reflectionGround);
  const groundKey=new THREE.SpotLight('#e9e5f4',320,40,.72,1,2);groundKey.name='WorldGroundPhotographyKey';groundKey.position.set(5,3.6,-12);groundKey.target.position.set(1,0,3);groundKey.castShadow=true;groundKey.shadow.mapSize.set(2048,2048);groundKey.shadow.camera.near=.5;groundKey.shadow.camera.far=40;groundKey.shadow.bias=-.0001;groundKey.shadow.radius=.72;groundKey.shadow.normalBias=.015;scene.add(groundKey,groundKey.target);
  const captureKey=groundKey.clone();captureKey.castShadow=false;captureKey.target=groundKey.target.clone();capture.add(captureKey,captureKey.target);
  const foregroundFill=new THREE.SpotLight('#e1dcf4',2500,40,.25,1,2);foregroundFill.name='WorldForegroundSoftPool';foregroundFill.position.set(5,3.6,-12);foregroundFill.target.position.set(4,0,4);foregroundFill.castShadow=true;foregroundFill.shadow.mapSize.set(1024,1024);foregroundFill.shadow.camera.near=.5;foregroundFill.shadow.camera.far=40;foregroundFill.shadow.bias=-.0001;foregroundFill.shadow.radius=.25;foregroundFill.shadow.normalBias=.015;scene.add(foregroundFill,foregroundFill.target);const captureFill=foregroundFill.clone();captureFill.castShadow=false;captureFill.target=foregroundFill.target.clone();capture.add(captureFill,captureFill.target);
+ groundKey.shadow.mapSize.multiplyScalar(shadowScale);
+ foregroundFill.shadow.mapSize.multiplyScalar(shadowScale);
+ groundKey.castShadow=foregroundFill.castShadow=studioShadowLights;
  const diffusers=makeDiffusers();capture.add(diffusers);let env={texture:preparedEnvironment};if(!preparedEnvironment){cube.update(renderer,capture);env=pmrem.fromCubemap(cubeTarget.texture);}
  scene.background=null;const visibleSky=sky.clone();visibleSky.renderOrder=-1000;scene.add(visibleSky);scene.add(diffusers.clone());scene.environment=env.texture;scene.backgroundRotation.y=rotation;scene.environmentRotation.y=0;scene.backgroundIntensity=radianceScale;scene.environmentIntensity=1;scene.backgroundBlurriness=0;scene.fog=null;
  // Read the brightest upper-hemisphere sample for an evidence-based key direction.
