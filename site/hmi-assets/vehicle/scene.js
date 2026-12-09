@@ -21,6 +21,8 @@ import {installDusk} from './dusk-environment.js';
 import {makeGround} from './ground-material.js';
 import * as THREE from 'three';
 import {loadApprovedSky,loadApprovedVehicle,loadOriginalVehicle} from './approved-vehicle-assets.js';
+import {hasCachedVehicleAssets,requireActive} from './vehicle-download-v4.js';
+import {cancelVehicleTransfer,readVehicleStartupProgress} from './vehicle-transfer-runtime-v4.js';
 import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
 
 // World-space footprints on the overhead studio floor. Their origins come from
@@ -89,6 +91,15 @@ export async function createVehicleRenderer({canvas, invalidate, signal, createA
   const pipelineAudit={textures:[],glassScale:[]};
   const quality='MEDIUM',groups={},emissive=[],paints=[],glasses=[];
   let assetInfo={},visual07Radiance=null;
+  const context = canvas.getContext('webgl2', { alpha:true, depth:true, antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance' });
+  if (!context || context.getParameter(context.MAX_TEXTURE_SIZE) < 8192 ||
+      !(context.getExtension('EXT_color_buffer_float') || context.getExtension('EXT_color_buffer_half_float'))) {
+    cancelVehicleTransfer();
+    context?.getExtension('WEBGL_lose_context')?.loseContext();
+    const error = new Error('当前浏览器设备无法运行原版实时 3D');
+    error.code = 'vehicle-gpu-unavailable';
+    throw error;
+  }
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true,invariantPosition:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.AgXToneMapping;renderer.toneMappingExposure=1.3;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
 renderer.reuseTransmissionColor=true;
@@ -114,16 +125,13 @@ let contactV08=null,contactUpdates=0;
 function updateContact(){if(contactV08?.update())contactUpdates=contactV08.updates;}
 
 async function environment() {
-  const connection = navigator.connection;
-  // The full-size probes use the same capture and filters as the offline cache.
-  // On a slow connection, computing them in parallel with the mesh saves a large transfer.
-  const useCache = !connection?.saveData && (connection?.downlink ?? 0) >= 12;
-  const prepared = useCache ? loadPreparedLighting(signal).catch(error => {
-    signal.throwIfAborted();
-    return null;
-  }) : null;
+  // Both paths use the original lighting. A cold visitor no longer has to
+  // download the optional large lighting cache before seeing the live frame.
+  const probeFiles = ['env', 'base', 'wheel', 'paint'].map(key => `ibl-${key}.f16.gz`);
+  const prepared = hasCachedVehicleAssets(probeFiles).then(cached =>
+    cached ? loadPreparedLighting(signal).catch(() => null) : null);
   const [hdr, cached] = await Promise.all([loadApprovedSky(signal), prepared]);
-  signal.throwIfAborted();
+  requireActive(signal);
   const installed = await installDusk({ renderer, scene, ground, sun, hdr, rotation: 0, preparedEnvironment: cached?.environment });
   visual07Radiance = cached ?? buildMaterialRadiance({ renderer, scene, capture: installed.capture });
   installed.releaseCapture();
@@ -179,18 +187,22 @@ async function model(){
     'wheel-source-regions-v09.json'
   ].forEach(name=>readAsset(name).catch(()=>{}));
   readAsset('lamp-depth-MEDIUM.bin','arrayBuffer').catch(()=>{});
+  const stageTexture = texture => {
+    requireActive(signal);
+    renderer.initTexture(texture);
+  };
   const [loaded,seams]=await Promise.all([
     modelDownload,
     loadPreparedSeams(signal).catch(()=>null),
-    loadWheelDetailTexture(signal),
-    loadWheelReflectionAtlas(signal)
+    loadWheelDetailTexture(signal).then(stageTexture),
+    loadWheelReflectionAtlas(signal).then(stageTexture)
   ]);
-  signal.throwIfAborted();
+  requireActive(signal);
   performance.mark('hmi-vehicle-original-model-decoded');
   try {
     return await prepareModel(loaded.gltf,seams,readAsset,t);
   } catch (error) {
-    signal.throwIfAborted();
+    requireActive(signal);
     if(!loaded.packed)throw error;
     console.warn('原版车辆准备使用备用源文件',error);
     vehicleRoot.remove(loaded.gltf.scene);
@@ -217,7 +229,7 @@ async function prepareModel(gltf,seams,readAsset,t){
     prepareTailOpticsV09(gltf.scene,readAsset),
     setWheelMaterials()
   ]);
-  signal.throwIfAborted();
+  requireActive(signal);
   for(const result of preparation)if(result.status==='rejected')throw result.reason;
   performance.mark('hmi-vehicle-original-materials-ready');
   const [headlights,taillights]=preparation.map(result=>result.value);
@@ -237,14 +249,24 @@ async function prepareModel(gltf,seams,readAsset,t){
     for(const item of [...geometries,...materials,...textures])item.dispose();
     visual07Radiance?.dispose?.();renderer.dispose();renderer.forceContextLoss();
   }
+  function reportProgress() {
+    if (signal.aborted) return;
+    const {loaded, total} = readVehicleStartupProgress();
+    onLoadStatus?.(loaded < total
+      ? `正在下载 3D ${(loaded / 1000000).toFixed(1)} / ${(total / 1000000).toFixed(1)} MB`
+      : '正在解码车模和原版灯光…');
+  }
+  reportProgress();
+  const progressTimer = setInterval(reportProgress, 500);
   try{
-    onLoadStatus?.('正在准备原版车模与灯光…');
     const initialized=await Promise.allSettled([environment(),model()]);
   for(const part of initialized)if(part.status==='rejected')throw part.reason;
+  onLoadStatus?.('正在绘制实时 3D…');
   performance.mark('hmi-vehicle-original-environment-ready');
   const seenV07=new Set();vehicleRoot.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])if(!seenV07.has(m)&&(m.userData.visual07Material||m.userData.v07PartMaterial)){seenV07.add(m);installMaterialProbe(m,(m.userData.v07PartMaterial&&m.metalness===1)?visual07Radiance.wheelProbe:visual07Radiance.probe,overheadFinish)}else if(m.userData.v07Material){m.envMap=m.userData.web_role==='headlight_outer_cover'?scene.environment:visual07Radiance.texture;m.needsUpdate=true}});pipelineAudit.headlightRigV09=configureHeadlightOpticsV09({renderer,vehicle:vehicleRoot,sun,scene});contactV08=createGroundContactV08({renderer,ground,vehicle:vehicleRoot,groups,getQuality:()=>quality});updateContact();
-    signal.throwIfAborted();
-  }catch(error){dispose();throw error;}
+    requireActive(signal);
+  }catch(error){cancelVehicleTransfer();dispose();throw error;}
+  finally{clearInterval(progressTimer);}
   const access=createAccessMotion(groups);
   const beam={value:0};
   installOverviewFloor(ground,groups.MEDIUM,overheadFinish,beam,overheadDaylight);

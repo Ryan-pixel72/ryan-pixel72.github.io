@@ -6,6 +6,7 @@ import {
 function mountAtlasWall(host) {
   const wall = host.querySelector(".project-drift-wall");
   const fallback = host.querySelector(".project-gallery-static");
+  if (!wall || !fallback) return;
   const { fitTop, fitBottom, uniqueCards, imageSize, rowImageSizes } =
     JSON.parse(host.dataset.projectAtlasWall);
   const tileAspect = (imageSize ?? clusterImageSize).height / (imageSize ?? clusterImageSize).width;
@@ -82,14 +83,18 @@ function mountAtlasWall(host) {
   }
 
   function layout() {
-    wall.hidden = motion.matches;
-    fallback.hidden = !motion.matches;
     if (motion.matches) {
+      wall.hidden = true;
+      fallback.hidden = false;
       syncAnimation();
       return;
     }
     const width = host.clientWidth;
     if (width === 0 || width === geometry?.width) {
+      if (geometry && width > 0) {
+        wall.hidden = false;
+        fallback.hidden = true;
+      }
       syncAnimation();
       return;
     }
@@ -147,6 +152,7 @@ function mountAtlasWall(host) {
       return track;
     });
     wall.replaceChildren(plane);
+    wall.hidden = false;
     paint();
 
     if (fitBottom) {
@@ -156,7 +162,20 @@ function mountAtlasWall(host) {
       if (topInset) wall.style.setProperty("--dw-top-inset", `${topInset}px`);
       wall.style.setProperty("--dw-content-height", `${Math.ceil(projected.bottom - wallTop) + topInset + 24}px`);
     }
+    fallback.hidden = true;
     syncAnimation();
+  }
+
+  function showLayout() {
+    try {
+      layout();
+    } catch (error) {
+      geometry = undefined;
+      wall.hidden = true;
+      fallback.hidden = false;
+      syncAnimation();
+      console.warn("Unable to initialize project gallery motion", error);
+    }
   }
 
   function followPointer(event) {
@@ -182,14 +201,16 @@ function mountAtlasWall(host) {
     if (event.target === activeTile) setActiveTile(undefined);
   });
   fallback.style.setProperty("--dw-tile-scale", tileScale);
-  motion.addEventListener("change", layout);
-  new ResizeObserver(layout).observe(host);
+  if (motion.addEventListener) motion.addEventListener("change", showLayout);
+  else motion.addListener(showLayout);
+  new ResizeObserver(showLayout).observe(host);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     syncAnimation();
   }).observe(wall);
-  layout();
+  showLayout();
 }
 
-document.querySelectorAll("[data-project-atlas-wall]").forEach(mountAtlasWall);
-document.documentElement.classList.add("project-wall-ready");
+if (window.ResizeObserver && window.IntersectionObserver && window.CSS?.supports("width", "1cqw")) {
+  document.querySelectorAll("[data-project-atlas-wall]").forEach(mountAtlasWall);
+}

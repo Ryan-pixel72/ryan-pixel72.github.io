@@ -1,4 +1,4 @@
-const s = window.location.origin, S = "/hmi/?mode=single&capture&preview&v=vehicle-speed-3";
+const a = window.location.origin, S = "/hmi/?mode=single&capture&preview&v=vehicle-speed-4";
 let e, f, m;
 const y = /* @__PURE__ */ new WeakSet();
 function h(r) {
@@ -14,11 +14,11 @@ function g() {
   r.classList.add("is-ready"), r.removeAttribute("aria-hidden"), r.inert = !1, n.removeAttribute("aria-busy"), (t = n.querySelector("img")) == null || t.setAttribute("aria-hidden", "true");
 }
 window.addEventListener("message", ({ origin: r, source: n, data: t }) => {
-  r !== s || n !== (e == null ? void 0 : e.frame.contentWindow) || (t === "hmi:runtime-ready" && (e.runtimeReady = !0, e.opened && n.postMessage("hmi:activate-vehicle", s)), t === "hmi:transfer-ready" && (e.transferReady = !0, (e.opened || e.intending) && n.postMessage("hmi:preload-vehicle", s)), t === "hmi:interface-ready" && (e.ready = !0, g()));
+  r !== a || n !== (e == null ? void 0 : e.frame.contentWindow) || (t === "hmi:runtime-ready" && (e.runtimeReady = !0, e.opened && n.postMessage("hmi:activate-vehicle", a)), t === "hmi:transfer-ready" && (e.transferReady = !0, e.opened ? n.postMessage("hmi:start-vehicle-download", a) : e.intending && n.postMessage("hmi:preload-vehicle", a)), t === "hmi:interface-ready" && (e.ready = !0, g()));
 });
 function T(r) {
-  var o, a, u;
-  const n = (a = (o = r.target).closest) == null ? void 0 : a.call(o, "[data-cockpit-start]"), t = navigator.connection;
+  var o, s, u;
+  const n = (s = (o = r.target).closest) == null ? void 0 : s.call(o, "[data-cockpit-start]"), t = navigator.connection;
   if (!n || t != null && t.saveData || (u = t == null ? void 0 : t.effectiveType) != null && u.endsWith("2g") || r.type === "pointerover" && (r.pointerType === "touch" || n.contains(r.relatedTarget))) return;
   window.clearTimeout(f), window.clearTimeout(m);
   const i = () => n.isConnected && n.matches(":hover, :focus-within");
@@ -28,7 +28,7 @@ function T(r) {
     var l;
     if (!i() || document.hidden) return;
     const d = h(n.closest(".personal-project-hero"));
-    d.intending = !0, d.transferReady && ((l = d.frame.contentWindow) == null || l.postMessage("hmi:preload-vehicle", s));
+    d.intending = !0, d.transferReady && ((l = d.frame.contentWindow) == null || l.postMessage("hmi:preload-vehicle", a));
   }, 420);
 }
 function b(r) {
@@ -36,7 +36,7 @@ function b(r) {
   const n = (i = (t = r.target).closest) == null ? void 0 : i.call(t, "[data-cockpit-start]");
   !n || n.contains(r.relatedTarget) || queueMicrotask(() => {
     var o;
-    n.matches(":hover, :focus-within") || e != null && e.opened || (window.clearTimeout(f), window.clearTimeout(m), !((e == null ? void 0 : e.hero) !== n.closest(".personal-project-hero") || !e.intending) && (e.intending = !1, e.transferReady && ((o = e.frame.contentWindow) == null || o.postMessage("hmi:cancel-vehicle-preload", s))));
+    n.matches(":hover, :focus-within") || e != null && e.opened || (window.clearTimeout(f), window.clearTimeout(m), !((e == null ? void 0 : e.hero) !== n.closest(".personal-project-hero") || !e.intending) && (e.intending = !1, e.transferReady && ((o = e.frame.contentWindow) == null || o.postMessage("hmi:cancel-vehicle-preload", a))));
   });
 }
 function p() {
@@ -47,12 +47,12 @@ function p() {
       if (y.has(t)) continue;
       y.add(t);
       let i;
-      const o = new IntersectionObserver(([a]) => {
+      const o = new IntersectionObserver(([s]) => {
         if (window.clearTimeout(i), !t.isConnected) {
           o.disconnect();
           return;
         }
-        if (!a.isIntersecting) {
+        if (!s.isIntersecting) {
           i = window.setTimeout(() => {
             (e == null ? void 0 : e.hero) !== t || e.opened || t.matches(":focus-within, :hover") || (e.frame.remove(), e = void 0);
           }, 400);
@@ -77,10 +77,10 @@ document.addEventListener("click", (r) => {
   const n = (d = (u = r.target).closest) == null ? void 0 : d.call(u, "[data-cockpit-start], [data-cockpit-close]"), t = n == null ? void 0 : n.closest(".personal-project-hero");
   if (!t) return;
   r.preventDefault(), window.clearTimeout(f), window.clearTimeout(m);
-  const i = t.querySelector("[data-cockpit-start]"), o = t.querySelector("[data-cockpit-close]"), a = t.querySelector("[data-cockpit-expand]");
+  const i = t.querySelector("[data-cockpit-start]"), o = t.querySelector("[data-cockpit-close]"), s = t.querySelector("[data-cockpit-expand]");
   if (n === i) {
     const c = h(t);
-    c.opened = !0, c.transferReady && ((l = c.frame.contentWindow) == null || l.postMessage("hmi:preload-vehicle", s)), c.runtimeReady && ((w = c.frame.contentWindow) == null || w.postMessage("hmi:activate-vehicle", s)), c.screen.setAttribute("aria-busy", "true"), i.hidden = !0, o.hidden = !1, a.hidden = !1, o.focus({ preventScroll: !0 }), g();
+    c.opened = !0, c.transferReady && ((l = c.frame.contentWindow) == null || l.postMessage("hmi:start-vehicle-download", a)), c.runtimeReady && ((w = c.frame.contentWindow) == null || w.postMessage("hmi:activate-vehicle", a)), c.screen.setAttribute("aria-busy", "true"), i.hidden = !0, o.hidden = !1, s.hidden = !1, o.focus({ preventScroll: !0 }), g();
   } else
-    (e == null ? void 0 : e.hero) === t && ((v = e.screen.querySelector("img")) == null || v.removeAttribute("aria-hidden"), e.screen.removeAttribute("aria-busy"), e.frame.remove(), e = void 0), i.hidden = !1, o.hidden = !0, a.hidden = !0, i.focus({ preventScroll: !0 });
+    (e == null ? void 0 : e.hero) === t && ((v = e.screen.querySelector("img")) == null || v.removeAttribute("aria-hidden"), e.screen.removeAttribute("aria-busy"), e.frame.remove(), e = void 0), i.hidden = !1, o.hidden = !0, s.hidden = !0, i.focus({ preventScroll: !0 });
 });

@@ -1,4 +1,4 @@
-import { readExactVehicleBytes } from './vehicle-download-v3.js';
+import { decodeVehicleGzip, readExactVehicleBytes } from './vehicle-download-v4.js';
 
 // Decode the original half-float texels off the interaction thread. Delta planes
 // compress the mostly identical sky and ground across the four photographic probes.
@@ -18,8 +18,8 @@ self.onmessage=async()=>{
     const arrays={};
     for(const [i,key] of keys.entries()){
       const {w,h,parent}=meta.targets[key],size=w*h;
-      const payload=files[i], stream=new Blob([payload]).stream();
-      const packed=new Uint8Array(payload.byteLength===size*8?payload:await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+      const payload=files[i];
+      const packed=new Uint8Array(payload.byteLength===size*8?payload:await decodeVehicleGzip(payload));
       if(packed.length!==size*8)throw Error('光照数据不完整');
       const dst=new Uint16Array(size*4),base=arrays[parent];
       for(let c=0;c<4;c++){

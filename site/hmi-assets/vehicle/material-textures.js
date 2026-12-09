@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { readExactVehicleBytes } from './vehicle-download-v3.js';
+import { readExactVehicleBytes, requireActive } from './vehicle-download-v4.js';
+import { decodeVehicleImage, vehicleReadbackCanvas } from './vehicle-raster-v1.js';
 export const detailTextures={lightsBump:null,wheelBump:null};
 function configureBump(texture, name){
   Object.assign(texture, {
@@ -17,6 +18,12 @@ function configureBump(texture, name){
 }
 
 export async function loadExactWheelTexture(name, signal) {
+  try {
+    return await loadWheelMask(name, signal);
+  } catch (error) {
+    requireActive(signal);
+    console.warn('改用原轮胎纹理', error);
+  }
   const loader = new THREE.TextureLoader();
   async function load(filename) {
     let blob;
@@ -33,7 +40,7 @@ export async function loadExactWheelTexture(name, signal) {
       const texture = await loader.loadAsync(url);
       if (signal?.aborted) {
         texture.dispose();
-        signal.throwIfAborted();
+        requireActive(signal);
       }
       return texture;
     } finally {
@@ -43,9 +50,56 @@ export async function loadExactWheelTexture(name, signal) {
   try {
     return await load(`${name}-exact.webp`);
   } catch (error) {
-    signal?.throwIfAborted();
+    requireActive(signal);
     return load(`${name}.png`);
   }
+}
+
+async function loadWheelMask(name, signal) {
+  const bytes = await readExactVehicleBytes(`${name}-r8-v1.bin`, signal, 'auto');
+  const tileSize = 4096;
+  const width = tileSize * 2;
+  const stripeHeight = 128;
+  const plane = new Uint8Array(width * width);
+  const canvas = vehicleReadbackCanvas(tileSize, stripeHeight);
+  const context = canvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true });
+  if (!context || bytes.byteLength <= 16) throw new Error('轮胎纹理读取失败');
+  const lengths = new DataView(bytes, 0, 16);
+  let cursor = 16;
+  try {
+    for (let tile = 0; tile < 4; tile += 1) {
+      const length = lengths.getUint32(tile * 4, true);
+      const image = await decodeVehicleImage(new Uint8Array(bytes, cursor, length));
+      cursor += length;
+      try {
+        requireActive(signal);
+        if (image.width !== tileSize || image.height !== tileSize) throw new Error('轮胎纹理尺寸无效');
+        const start = (tile % 2) * tileSize + Math.floor(tile / 2) * tileSize * width;
+        for (let y = 0; y < tileSize; y += stripeHeight) {
+          context.drawImage(image, 0, y, tileSize, stripeHeight, 0, 0, tileSize, stripeHeight);
+          const { data } = context.getImageData(0, 0, tileSize, stripeHeight);
+          for (let row = 0; row < stripeHeight; row += 1) {
+            const source = row * tileSize * 4;
+            const destination = start + (y + row) * width;
+            for (let x = 0; x < tileSize; x += 1) plane[destination + x] = data[source + x * 4];
+          }
+        }
+      } finally {
+        image.close?.();
+      }
+    }
+    if (cursor !== bytes.byteLength) throw new Error('轮胎纹理数据不完整');
+  } finally {
+    canvas.width = canvas.height = 1;
+  }
+  // Both authored shaders read only the first channel. Preserve every sample,
+  // the full 8K resolution, and the original mip filtering in a native R8 texture.
+  const texture = new THREE.DataTexture(plane, width, width, THREE.RedFormat, THREE.UnsignedByteType);
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.needsUpdate = true;
+  return texture;
 }
 
 export async function loadWheelDetailTexture(signal){
@@ -53,6 +107,7 @@ export async function loadWheelDetailTexture(signal){
     const texture = await loadExactWheelTexture('wheel-bump', signal);
     detailTextures.wheelBump = configureBump(texture, 'Original_WheelBMP_8192');
   }
+  return detailTextures.wheelBump;
 }
 
 export async function loadVehicleLightDetail(root){

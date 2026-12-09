@@ -2,7 +2,7 @@ const artworkDirectory = "/runtime/media/project-hd/";
 const artworkSelector = ".project-atlas-art:not([data-project-hd-bypass])";
 const catalogElement = document.querySelector("[data-project-hd-artwork]");
 
-if (catalogElement) {
+if (catalogElement && typeof IntersectionObserver === "function") {
   loadGalleryArtwork(JSON.parse(catalogElement.textContent));
 }
 
@@ -138,12 +138,19 @@ function loadGalleryArtwork(catalog) {
 
     const loader = new Image();
     loader.fetchPriority = speculative || !atlasReady ? "low" : "auto";
+    let ready;
+    if (typeof loader.decode !== "function") {
+      ready = new Promise((resolve, reject) => {
+        loader.onload = resolve;
+        loader.onerror = reject;
+      });
+    }
     loader.src = image.url;
     record.pending = true;
     pending += 1;
     if (speculative) approachingPending = true;
 
-    loader.decode().then(() => {
+    (ready ?? loader.decode()).then(() => {
       record.loaded = image;
       record.elements.forEach(art => display(art, image));
     }).catch(() => {

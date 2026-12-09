@@ -1,17 +1,20 @@
 import * as THREE from 'three';
+import { requireActive } from './vehicle-download-v4.js';
 
 // Raw half-float RGBA texels from the original filtered cube-UV targets, stored losslessly.
 export async function loadPreparedLighting(signal) {
-  signal.throwIfAborted();
-  const worker=new Worker(new URL('./lighting-worker.js?v=vehicle-speed-3',import.meta.url),{type:'module'});
+  requireActive(signal);
+  const worker=new Worker(new URL('./lighting-worker.js?v=vehicle-speed-4',import.meta.url),{type:'module'});
   let abort;
+  let timeout;
   const {meta,arrays}=await new Promise((resolve,reject)=>{
     abort=()=>reject(signal.reason);
     signal.addEventListener('abort',abort,{once:true});
+    timeout=setTimeout(()=>reject(Error('已有光照缓存读取超时')),3500);
     worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);
     worker.onerror=e=>reject(Error(e.message));
     worker.postMessage(null);
-  }).finally(()=>{signal.removeEventListener('abort',abort);worker.terminate();});
+  }).finally(()=>{clearTimeout(timeout);signal.removeEventListener('abort',abort);worker.terminate();});
   const textures={};
   for(const [key,spec] of Object.entries(meta.targets)){
     const texture=new THREE.DataTexture(arrays[key],spec.w,spec.h,THREE.RGBAFormat,THREE.HalfFloatType);

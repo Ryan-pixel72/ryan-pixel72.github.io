@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from './meshopt-decoder.js';
-import { takeVehicleTransfer } from './vehicle-transfer-v2.js';
-import { readExactVehicleBytes } from './vehicle-download-v3.js';
+import { takeVehicleTransfer } from './vehicle-transfer-runtime-v4.js';
+import { decodeVehicleGzip, readExactVehicleBytes, requireActive } from './vehicle-download-v4.js';
 import { createExactGeometryExtension } from './exact-geometry.js';
+import { decodeVehicleImage, vehicleReadbackCanvas } from './vehicle-raster-v1.js';
 
 const base = new URL('.', import.meta.url);
 async function fetchAsset(name, signal, priority) {
@@ -12,23 +13,18 @@ async function fetchAsset(name, signal, priority) {
   if (!response.ok) throw new Error('无法读取车辆资源 ' + name);
   return response;
 }
-async function unpack(name, signal) {
-  const payload = await (await fetchAsset(name, signal, 'low')).arrayBuffer();
-  const prefix = new Uint8Array(payload);
-  if (prefix[0] !== 31 || prefix[1] !== 139) return payload;
-  return new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
-
 export async function loadApprovedVehicle(signal) {
   const loader = new GLTFLoader();
-  if (MeshoptDecoder.supported && typeof DecompressionStream === 'function') {
+  if (MeshoptDecoder.supported) {
+    // Retry transient delivery failures within the exact transfer. Fetching the
+    // larger authoring package would discard that progress on a slow connection.
+    const buffer = await takeVehicleTransfer(signal);
     try {
-      const buffer = await takeVehicleTransfer(signal);
       const gltf = await loader.setMeshoptDecoder(MeshoptDecoder)
         .register(createExactGeometryExtension).parseAsync(buffer, base.href);
       return { gltf, packed: true };
     } catch (error) {
-      signal.throwIfAborted();
+      requireActive(signal);
       console.warn('改用车辆源文件', error);
     }
   }
@@ -54,16 +50,14 @@ export async function loadApprovedSky(signal) {
   try {
     return skyTexture(await decodeSkyImage(signal));
   } catch (error) {
-    signal.throwIfAborted();
+    requireActive(signal);
     console.warn('改用原始 HDR 编码', error);
   }
-  if (typeof DecompressionStream === 'function') {
-    try {
-      return skyTexture(loader.parse(await unpack('sky-approved.hdr.gz', signal)));
-    } catch (error) {
-      signal.throwIfAborted();
-      console.warn('改用照明源文件', error);
-    }
+  try {
+    return skyTexture(loader.parse(await decodeVehicleGzip(await readExactVehicleBytes('sky-approved.hdr.gz', signal))));
+  } catch (error) {
+    requireActive(signal);
+    console.warn('改用照明源文件', error);
   }
   return loader.loadAsync(new URL('sky.hdr', base).href);
 }
@@ -79,20 +73,17 @@ function skyTexture({ data, width, height, type }) {
 }
 
 async function decodeSkyImage(signal) {
-  const bytes = await readExactVehicleBytes('sky-rgbe-exact.webp', signal);
-  const image = await createImageBitmap(new Blob([bytes], { type: 'image/webp' }), {
-    colorSpaceConversion: 'none',
-    premultiplyAlpha: 'none',
-  });
+  const bytes = await readExactVehicleBytes('sky-rgbe-exact.webp', signal, 'auto');
+  const image = await decodeVehicleImage(bytes);
   try {
-    signal.throwIfAborted();
+    requireActive(signal);
     const { width } = image;
     const height = Math.floor(image.height * 3 / 4);
     const exponentHeight = Math.ceil(height / 3);
     if (!height || height + exponentHeight !== image.height) {
       throw new Error('RGBE 图像尺寸无效');
     }
-    const canvas = new OffscreenCanvas(width, image.height);
+    const canvas = vehicleReadbackCanvas(width, image.height);
     const context = canvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true });
     context.drawImage(image, 0, 0);
     const { data: colors } = context.getImageData(0, 0, width, height);
@@ -120,6 +111,6 @@ async function decodeSkyImage(signal) {
     }
     return { data, width, height, type: THREE.HalfFloatType };
   } finally {
-    image.close();
+    image.close?.();
   }
 }

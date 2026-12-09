@@ -1,0 +1,233 @@
+const directory = new URL('.', import.meta.url);
+const cacheName = 'portfolio-cockpit-vehicle-exact-v2';
+const interrupted = new Map();
+const active = new Map();
+const receivedByName = new Map();
+let lastNetworkProgress = 0;
+let cachePromise;
+
+async function readCacheWithinBudget(pending) {
+  let timeout;
+  try {
+    return await Promise.race([pending, new Promise(resolve => { timeout = setTimeout(() => resolve(null), 650); })]);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export function requireActive(signal) {
+  if (signal?.aborted) throw signal.reason ?? new DOMException('Request cancelled', 'AbortError');
+}
+
+export function vehicleDownloadProgress(files) {
+  let loaded = 0;
+  let total = 0;
+  for (const [name, bytes] of files) {
+    loaded += Math.min(bytes, receivedByName.get(name) ?? 0);
+    total += bytes;
+  }
+  return { loaded, total };
+}
+
+export async function hasCachedVehicleAssets(names) {
+  try {
+    const cache = await assetCache();
+    if (!cache) return false;
+    const matches = await readCacheWithinBudget(Promise.all(names.map(name => cache.match(new URL(name, directory)))));
+    return Boolean(matches?.every(Boolean));
+  } catch {
+    return false;
+  }
+}
+
+function reportBytes(url, bytes) {
+  receivedByName.set(url.slice(url.lastIndexOf('/') + 1), bytes);
+  lastNetworkProgress = performance.now();
+}
+
+export async function decodeVehicleGzip(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (bytes[0] !== 31 || bytes[1] !== 139) return buffer;
+  if (typeof DecompressionStream === 'function') {
+    try {
+      const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return await new Response(stream).arrayBuffer();
+    } catch {
+      // Older engines can expose a stream constructor with limited format support.
+    }
+  }
+  const { gunzipSync } = await import('./vehicle-inflate-v1.js');
+  const decoded = gunzipSync(bytes);
+  return decoded.buffer.slice(decoded.byteOffset, decoded.byteOffset + decoded.byteLength);
+}
+
+function assetCache() {
+  cachePromise ??= readCacheWithinBudget(Promise.resolve().then(() => globalThis.caches?.open(cacheName))).catch(() => null);
+  return cachePromise;
+}
+
+async function cachedBytes(cache, url, expectedBytes) {
+  try {
+    const response = await readCacheWithinBudget(cache?.match(url));
+    if (!response) return null;
+    const bytes = await response.arrayBuffer();
+    const required = expectedBytes ?? Number(response.headers.get('Content-Length'));
+    if (bytes.byteLength === required && required > 0) return bytes;
+    await cache.delete(url);
+  } catch {
+    // An unavailable browser cache must not prevent opening the cockpit.
+  }
+  return null;
+}
+
+function remember(cache, url, bytes) {
+  if (!cache || !bytes.byteLength) return;
+  const headers = { 'Content-Length': String(bytes.byteLength) };
+  cache.put(url, new Response(bytes, { headers })).catch(() => {});
+}
+
+function rangeMatches(response, record, expectedBytes) {
+  if (response.status !== 206) return false;
+  const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range') ?? '');
+  if (!range) return false;
+  const [, start, end, total] = range.map(Number);
+  return start === record.received && end === total - 1 && total === (expectedBytes ?? record.total) &&
+    (!record.etag || response.headers.get('ETag') === record.etag);
+}
+
+async function download(url, signal, priority, expectedBytes) {
+  const cache = await assetCache();
+  const stored = await cachedBytes(cache, url, expectedBytes);
+  requireActive(signal);
+  if (stored) {
+    reportBytes(url, stored.byteLength);
+    return stored;
+  }
+
+  const startFresh = () => ({ chunks: [], received: 0, total: expectedBytes });
+  let record = interrupted.get(url) ?? startFresh();
+  try {
+    let response;
+    if (record.received && record.total > record.received) {
+      const headers = { Range: `bytes=${record.received}-` };
+      if (record.etag && !record.etag.startsWith('W/')) headers['If-Range'] = record.etag;
+      response = await fetch(url, { headers, signal, priority, cache: 'no-store' });
+      if (!rangeMatches(response, record, expectedBytes)) {
+        record = startFresh();
+        if (response.status !== 200) {
+          response.body?.cancel().catch(() => {});
+          response = undefined;
+        }
+      }
+    }
+    response ??= await fetch(url, { signal, priority });
+    if (!response.ok) {
+      const error = new Error(`无法读取车辆资源 (${response.status})`);
+      error.retryable = [408, 425, 429].includes(response.status) || response.status >= 500;
+      throw error;
+    }
+    const encoding = response.headers.get('Content-Encoding');
+    if (!response.body || (encoding && encoding !== 'identity')) {
+      interrupted.delete(url);
+      const bytes = await response.arrayBuffer();
+      reportBytes(url, expectedBytes ?? bytes.byteLength);
+      if (expectedBytes === undefined) remember(cache, url, bytes);
+      return bytes;
+    }
+    if (!record.received) {
+      reportBytes(url, 0);
+      record.total ??= Number(response.headers.get('Content-Length')) || undefined;
+      record.etag = response.headers.get('ETag');
+    }
+
+    const reader = response.body.getReader();
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        record.chunks.push(value);
+        record.received += value.byteLength;
+        reportBytes(url, record.received);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    if (record.total !== undefined && record.received !== record.total) {
+      const error = new Error('车辆资源不完整');
+      error.retryable = true;
+      throw error;
+    }
+
+    const bytes = new Uint8Array(record.received);
+    let offset = 0;
+    for (const chunk of record.chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    interrupted.delete(url);
+    remember(cache, url, bytes);
+    return bytes.buffer;
+  } catch (error) {
+    if (record.received > 0 && record.total > record.received) interrupted.set(url, record);
+    else interrupted.delete(url);
+    throw error;
+  }
+}
+
+async function downloadWithRetry(url, signal, priority, expectedBytes) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    requireActive(signal);
+    const controller = new AbortController();
+    const abort = () => controller.abort(signal?.reason);
+    signal?.addEventListener('abort', abort, { once: true });
+    const started = performance.now();
+    let stalled = false;
+    // Avoid disrupting a healthy slow connection. Retry a stalled transfer
+    // only after all active vehicle downloads have stopped making progress.
+    const watchdog = setInterval(() => {
+      if (globalThis.document?.hidden || performance.now() - Math.max(started, lastNetworkProgress) < 12000) return;
+      stalled = true;
+      controller.abort();
+    }, 1000);
+    try {
+      return await download(url, controller.signal, attempt ? 'auto' : priority, expectedBytes);
+    } catch (error) {
+      requireActive(signal);
+      const transient = stalled || error.retryable || error.name === 'TypeError' || error.name === 'NetworkError';
+      if (!transient || attempt) {
+        if (stalled) throw new Error('3D 资源连接超时', { cause: error });
+        throw error;
+      }
+    } finally {
+      clearInterval(watchdog);
+      signal?.removeEventListener('abort', abort);
+    }
+  }
+}
+
+// Only the immutable, full-quality vehicle files go in this cache. A request
+// stopped for another cockpit module retains the bytes already received.
+export async function readExactVehicleBytes(name, signal, priority = 'low', expectedBytes) {
+  const url = new URL(name, directory).href;
+  const previous = active.get(url);
+  if (previous) {
+    try {
+      const bytes = await previous;
+      requireActive(signal);
+      return bytes;
+    } catch {
+      requireActive(signal);
+      if (active.get(url) === previous) active.delete(url);
+      return readExactVehicleBytes(name, signal, priority, expectedBytes);
+    }
+  }
+
+  requireActive(signal);
+  const pending = downloadWithRetry(url, signal, priority, expectedBytes);
+  active.set(url, pending);
+  try {
+    return await pending;
+  } finally {
+    if (active.get(url) === pending) active.delete(url);
+  }
+}

@@ -8,6 +8,7 @@ let reflectionAtlas=null;
 export function getOriginalWheelReflectionAtlas(){return reflectionAtlas;}
 export async function loadWheelReflectionAtlas(signal){
  if(!reflectionAtlas){reflectionAtlas=await loadExactWheelTexture('wheel-reflection',signal);reflectionAtlas.name='Original_WheelREFL_8192_Data';reflectionAtlas.colorSpace=THREE.NoColorSpace;reflectionAtlas.flipY=false;reflectionAtlas.anisotropy=8;reflectionAtlas.needsUpdate=true;}
+ return reflectionAtlas;
 }
 export async function prepareWheelMaterialsV07(root, readAsset){
  await loadWheelReflectionAtlas();
