@@ -14,8 +14,9 @@
 .project-preview {
   --preview-columns: 4;
   --preview-gap: clamp(8px, 1.1vw, 18px);
+  --preview-gutter: clamp(16px, 3.2vw, 54px);
   --preview-radius: clamp(5px, .65vw, 10px);
-  width: min(100% - 2 * clamp(16px, 3.2vw, 54px), 1512px);
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
   margin-inline: auto;
   padding-bottom: clamp(60px, 8vw, 144px);
   color: #f5f5f5;
@@ -52,6 +53,8 @@
   background-size: var(--atlas-size);
   background-position: var(--atlas-position);
   background-repeat: no-repeat;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 @supports (background-image: image-set(url("data:,") type("image/avif"))) {
@@ -92,24 +95,148 @@
   border: 1px solid #fff3;
   border-radius: 99px;
   color: inherit;
+  background: transparent;
   font: 500 clamp(13px, 1.05vw, 16px) / 1.4 MiSans, "PingFang SC", sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
+
+.project-preview__toggle[hidden] { display: none; }
 
 .project-preview__toggle:hover,
 .project-preview__toggle:focus-visible {
   border-color: #fff9;
 }
 
-body:has(.project-preview__grid:hover) .cursor-wrap {
-  opacity: 0;
+.project-preview:not([data-preview-project="voyah"]) {
+  width: 100%;
+}
+
+.project-preview:not([data-preview-project="voyah"]) > :is(.project-preview__controls, .project-preview__video) {
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
+  margin-inline: auto;
+}
+
+.project-preview__video { display: block; }
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__grid {
+  --wall-perspective: skewY(-3.5deg);
+  --wall-drift: clamp(10px, 1.8vw, 30px);
+  gap: clamp(13px, 2vw, 28px);
+  overflow: clip;
+  padding-block: clamp(21px, 3vw, 55px);
+}
+
+.project-preview[data-preview-project="in-house"] .project-preview__grid {
+  row-gap: clamp(25px, 3.4vw, 58px);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__section {
+  padding-inline: max(calc(var(--wall-drift) + 12px), (100% - 1640px) / 2);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__item {
+  flex: 0 0 min(570px, (100% - (var(--preview-columns) - 1) * var(--preview-gap)) / var(--preview-columns));
+  overflow: visible;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group:not(:has(> :nth-child(3))) {
+  --preview-columns: 2;
+  max-width: min(100%, 970px);
+  margin-inline: auto;
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__grid {
+  --wall-perspective: skewY(0deg);
+  --wall-drift: min(1.4vw, 12px);
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__item:is(:hover, :focus-visible) {
+  background-color: #202122;
+}
+
+.project-preview__group {
+  transform: var(--wall-perspective);
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+    position: relative;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%);
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__section:last-child > .project-preview__group::after {
+    background:
+      linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%),
+      linear-gradient(0deg, #0008, transparent 18%);
+  }
+}
+
+@keyframes project-preview-drift {
+  from { transform: translateX(calc(-1 * var(--wall-drift))) var(--wall-perspective); }
+  to { transform: translateX(var(--wall-drift)) var(--wall-perspective); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview__group {
+    animation: project-preview-drift 3.8s ease-in-out var(--motion-delay) infinite alternate both paused;
+  }
+
+  .project-preview__section:nth-child(even) .project-preview__group { animation-direction: alternate-reverse; }
+
+  .project-preview__grid:not([data-motion-paused]) .project-preview__section[data-motion-in-view] > .project-preview__group:not(:focus-within) {
+    animation-play-state: var(--motion-state, running);
+  }
+
+  .project-preview__art {
+    transition: transform .35s ease, filter .35s ease;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:focus-visible .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-preview__group:hover {
+    --motion-state: paused;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover {
+    z-index: 1;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+    filter: brightness(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview__toggle[data-motion-toggle] { display: none; }
+  .project-preview__group { transform: none; }
 }
 
 @media (max-width: 1024px) {
   .project-preview {
     --preview-columns: 3;
   }
+
+  .project-preview[data-preview-project="in-house"] { --preview-columns: 2; }
 }
 
 @media (max-width: 767px) {
@@ -118,15 +245,36 @@ body:has(.project-preview__grid:hover) .cursor-wrap {
   }
 }
 
+@media (min-width: 1500px) {
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__grid {
+    --wall-drift: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding-inline: max(27px, (100% - 1640px) / 2);
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section { padding-inline: 0; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group::after { display: none; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group { animation-delay: -.55s; }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 2) .project-preview__group {
+    animation-direction: alternate;
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 3) .project-preview__group {
+    animation-direction: alternate-reverse;
+  }
+}
+
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2?v=motion") format("woff2");
   font-weight: 400;
   font-display: optional;
 }
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2?v=motion") format("woff2");
   font-weight: 700;
   font-display: optional;
 }
@@ -233,117 +381,118 @@ a { color: inherit; }
   <section class="project-preview" data-preview-project="gac-toyota" aria-label="广汽丰田作品全览">
     <div class="project-preview__controls">
       <span class="project-preview__hint">点击图片查看原图</span>
-      <a class="project-preview__toggle" href="/projects/gac-toyota/wall/">动态图墙</a>
+      <button class="project-preview__toggle" type="button" aria-controls="project-motion-wall" data-motion-toggle hidden>暂停动效</button>
+
     </div>
 
-    <div class="project-preview__grid"><section aria-label="车辆控制／空调">
+    <div class="project-preview__grid" id="project-motion-wall" data-project-motion><section class="project-preview__section" aria-label="车辆控制／空调">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/climate/dark.webp" target="_blank" rel="noopener" aria-label="空调主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 0.117832%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/climate/dark.webp" target="_blank" rel="noopener" aria-label="空调主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 0.117832%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/climate/light.webp" target="_blank" rel="noopener" aria-label="空调主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 0.117832%"></span></a></div>
   </section>
-<section aria-label="车辆控制／座椅">
+<section class="project-preview__section" aria-label="车辆控制／座椅">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/seat/dark.webp" target="_blank" rel="noopener" aria-label="座椅概览 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 0.117832%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/seat/dark.webp" target="_blank" rel="noopener" aria-label="座椅概览 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 0.117832%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/seat/light.webp" target="_blank" rel="noopener" aria-label="座椅概览 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 0.117832%"></span></a></div>
   </section>
-<section aria-label="调音大师">
+<section class="project-preview__section" aria-label="调音大师">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/sound-tuner/dark.webp" target="_blank" rel="noopener" aria-label="调音大师播放主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 10.094266%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/sound-tuner/dark.webp" target="_blank" rel="noopener" aria-label="调音大师播放主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 10.094266%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/sound-tuner/light.webp" target="_blank" rel="noopener" aria-label="调音大师播放主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 10.094266%"></span></a></div>
   </section>
-<section aria-label="应用总览">
+<section class="project-preview__section" aria-label="应用总览">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/app-menu/dark.webp" target="_blank" rel="noopener" aria-label="应用总览主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 10.094266%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/app-menu/dark.webp" target="_blank" rel="noopener" aria-label="应用总览主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 10.094266%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/app-menu/light.webp" target="_blank" rel="noopener" aria-label="应用总览主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 10.094266%"></span></a></div>
   </section>
-<section aria-label="泊车影像与自动泊车">
+<section class="project-preview__section" aria-label="泊车影像与自动泊车">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/parking-view/dark.webp" target="_blank" rel="noopener" aria-label="智能泊车主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 20.070699%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/parking-view/dark.webp" target="_blank" rel="noopener" aria-label="智能泊车主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 20.070699%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/parking-view/light.webp" target="_blank" rel="noopener" aria-label="智能泊车主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 20.070699%"></span></a></div>
   </section>
-<section aria-label="我的车">
+<section class="project-preview__section" aria-label="我的车">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/my-car/dark.webp" target="_blank" rel="noopener" aria-label="车辆快捷控制主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 20.070699%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/my-car/dark.webp" target="_blank" rel="noopener" aria-label="车辆快捷控制主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 20.070699%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/my-car/light.webp" target="_blank" rel="noopener" aria-label="车辆快捷控制主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 20.070699%"></span></a></div>
   </section>
-<section aria-label="蓝牙电话">
+<section class="project-preview__section" aria-label="蓝牙电话">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/bluetooth-phone/dark.webp" target="_blank" rel="noopener" aria-label="蓝牙拨号主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 30.047133%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/bluetooth-phone/dark.webp" target="_blank" rel="noopener" aria-label="蓝牙拨号主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 30.047133%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/bluetooth-phone/light.webp" target="_blank" rel="noopener" aria-label="蓝牙拨号主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 30.047133%"></span></a></div>
   </section>
-<section aria-label="喜马拉雅">
+<section class="project-preview__section" aria-label="喜马拉雅">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/ximalaya/dark.webp" target="_blank" rel="noopener" aria-label="喜马拉雅分类首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 30.047133%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/ximalaya/dark.webp" target="_blank" rel="noopener" aria-label="喜马拉雅分类首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 30.047133%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/ximalaya/light.webp" target="_blank" rel="noopener" aria-label="喜马拉雅分类首页 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 30.047133%"></span></a></div>
   </section>
-<section aria-label="天气">
+<section class="project-preview__section" aria-label="天气">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/weather/dark.webp" target="_blank" rel="noopener" aria-label="天气首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 40.023566%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/weather/dark.webp" target="_blank" rel="noopener" aria-label="天气首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 40.023566%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/weather/light.webp" target="_blank" rel="noopener" aria-label="天气首页 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 40.023566%"></span></a></div>
   </section>
-<section aria-label="网易云音乐">
+<section class="project-preview__section" aria-label="网易云音乐">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/netease-music/dark.webp" target="_blank" rel="noopener" aria-label="网易云音乐全屏播放器 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 40.023566%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/netease-music/dark.webp" target="_blank" rel="noopener" aria-label="网易云音乐全屏播放器 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 40.023566%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/netease-music/light.webp" target="_blank" rel="noopener" aria-label="网易云音乐全屏播放器 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 40.023566%"></span></a></div>
   </section>
-<section aria-label="消息中心">
+<section class="project-preview__section" aria-label="消息中心">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/message-center/dark.webp" target="_blank" rel="noopener" aria-label="消息通知主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 50.000000%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/message-center/dark.webp" target="_blank" rel="noopener" aria-label="消息通知主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 50.000000%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/message-center/light.webp" target="_blank" rel="noopener" aria-label="消息通知主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 50.000000%"></span></a></div>
   </section>
-<section aria-label="桌面">
+<section class="project-preview__section" aria-label="桌面">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/home-screen/dark.webp" target="_blank" rel="noopener" aria-label="地图桌面主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 50.000000%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/home-screen/dark.webp" target="_blank" rel="noopener" aria-label="地图桌面主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 50.000000%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/home-screen/light.webp" target="_blank" rel="noopener" aria-label="地图桌面主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 50.000000%"></span></a></div>
   </section>
-<section aria-label="控制中心">
+<section class="project-preview__section" aria-label="控制中心">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/control-center/dark.webp" target="_blank" rel="noopener" aria-label="控制中心主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 59.976434%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/control-center/dark.webp" target="_blank" rel="noopener" aria-label="控制中心主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 59.976434%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/control-center/light.webp" target="_blank" rel="noopener" aria-label="控制中心主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 59.976434%"></span></a></div>
   </section>
-<section aria-label="QQ音乐">
+<section class="project-preview__section" aria-label="QQ音乐">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/qq-music/dark.webp" target="_blank" rel="noopener" aria-label="QQ音乐推荐首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 59.976434%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/qq-music/dark.webp" target="_blank" rel="noopener" aria-label="QQ音乐推荐首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 59.976434%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/qq-music/light.webp" target="_blank" rel="noopener" aria-label="QQ音乐推荐首页 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 59.976434%"></span></a></div>
   </section>
-<section aria-label="连接面板">
+<section class="project-preview__section" aria-label="连接面板">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/connection-panel/dark.webp" target="_blank" rel="noopener" aria-label="WLAN 连接主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 69.952867%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/connection-panel/dark.webp" target="_blank" rel="noopener" aria-label="WLAN 连接主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 69.952867%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/connection-panel/light.webp" target="_blank" rel="noopener" aria-label="WLAN 连接主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 69.952867%"></span></a></div>
   </section>
-<section aria-label="声音音效">
+<section class="project-preview__section" aria-label="声音音效">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/sound-effects/dark.webp" target="_blank" rel="noopener" aria-label="声场调节主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 69.952867%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/sound-effects/dark.webp" target="_blank" rel="noopener" aria-label="声场调节主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 69.952867%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/sound-effects/light.webp" target="_blank" rel="noopener" aria-label="声场调节主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 69.952867%"></span></a></div>
   </section>
-<section aria-label="智能推荐">
+<section class="project-preview__section" aria-label="智能推荐">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/smart-recommendations/dark.webp" target="_blank" rel="noopener" aria-label="周边推荐设置 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 79.929301%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/smart-recommendations/dark.webp" target="_blank" rel="noopener" aria-label="周边推荐设置 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 79.929301%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/smart-recommendations/light.webp" target="_blank" rel="noopener" aria-label="周边推荐设置 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 79.929301%"></span></a></div>
   </section>
-<section aria-label="智能辅助驾驶">
+<section class="project-preview__section" aria-label="智能辅助驾驶">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/driving-assistance/dark.webp" target="_blank" rel="noopener" aria-label="巡航辅助设置主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 79.929301%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/driving-assistance/dark.webp" target="_blank" rel="noopener" aria-label="巡航辅助设置主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 79.929301%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/driving-assistance/light.webp" target="_blank" rel="noopener" aria-label="巡航辅助设置主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 79.929301%"></span></a></div>
   </section>
-<section aria-label="智能语音">
+<section class="project-preview__section" aria-label="智能语音">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/voice-assistant/dark.webp" target="_blank" rel="noopener" aria-label="语音助手唤醒界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 89.905734%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/voice-assistant/dark.webp" target="_blank" rel="noopener" aria-label="语音助手唤醒界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 89.905734%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/voice-assistant/light.webp" target="_blank" rel="noopener" aria-label="语音助手唤醒界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 89.905734%"></span></a></div>
   </section>
-<section aria-label="广播电台">
+<section class="project-preview__section" aria-label="广播电台">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/broadcast-radio/dark.webp" target="_blank" rel="noopener" aria-label="广播电台主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 89.905734%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/broadcast-radio/dark.webp" target="_blank" rel="noopener" aria-label="广播电台主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 89.905734%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/broadcast-radio/light.webp" target="_blank" rel="noopener" aria-label="广播电台主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 89.905734%"></span></a></div>
   </section>
-<section aria-label="地图">
+<section class="project-preview__section" aria-label="地图">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/navigation-map/dark.webp" target="_blank" rel="noopener" aria-label="地图导航主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 99.882168%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/navigation-map/dark.webp" target="_blank" rel="noopener" aria-label="地图导航主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:0.224719% 99.882168%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/navigation-map/light.webp" target="_blank" rel="noopener" aria-label="地图导航主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:33.408240% 99.882168%"></span></a></div>
   </section>
-<section aria-label="场景大师">
+<section class="project-preview__section" aria-label="场景大师">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/scene-master/dark.webp" target="_blank" rel="noopener" aria-label="场景大师推荐首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 99.882168%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/toyota-ayt5/scene-master/dark.webp" target="_blank" rel="noopener" aria-label="场景大师推荐首页 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:66.591760% 99.882168%"></span></a>
 <a class="project-preview__item" href="/runtime/media/toyota-ayt5/scene-master/light.webp" target="_blank" rel="noopener" aria-label="场景大师推荐首页 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/gac-toyota-1-38529c176c.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/gac-toyota-1-f4c79ae7c2.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1126.612903%;--atlas-position:99.775281% 99.882168%"></span></a></div>
   </section></div>
 
@@ -359,6 +508,25 @@ a { color: inherit; }
   window.addEventListener('scroll', syncBackToTop, { passive: true });
   window.addEventListener('pageshow', syncBackToTop);
   syncBackToTop();
+
+  const wall = document.querySelector('[data-project-motion]');
+  const motionToggle = document.querySelector('[data-motion-toggle]');
+  const sections = wall.querySelectorAll('.project-preview__section');
+  if ('IntersectionObserver' in window) {
+    const inView = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.toggleAttribute('data-motion-in-view', isIntersecting);
+      }
+    }, { rootMargin: '80px 0px' });
+    sections.forEach(section => inView.observe(section));
+  } else {
+    sections.forEach(section => section.setAttribute('data-motion-in-view', ''));
+  }
+  motionToggle.hidden = false;
+  motionToggle.addEventListener('click', () => {
+    const paused = wall.toggleAttribute('data-motion-paused');
+    motionToggle.textContent = paused ? '继续动效' : '暂停动效';
+  });
 </script>
 </body>
 </html>

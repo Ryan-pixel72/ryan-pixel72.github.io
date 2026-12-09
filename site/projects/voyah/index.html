@@ -16,8 +16,9 @@
 .project-preview {
   --preview-columns: 4;
   --preview-gap: clamp(8px, 1.1vw, 18px);
+  --preview-gutter: clamp(16px, 3.2vw, 54px);
   --preview-radius: clamp(5px, .65vw, 10px);
-  width: min(100% - 2 * clamp(16px, 3.2vw, 54px), 1512px);
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
   margin-inline: auto;
   padding-bottom: clamp(60px, 8vw, 144px);
   color: #f5f5f5;
@@ -54,6 +55,8 @@
   background-size: var(--atlas-size);
   background-position: var(--atlas-position);
   background-repeat: no-repeat;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 @supports (background-image: image-set(url("data:,") type("image/avif"))) {
@@ -94,24 +97,148 @@
   border: 1px solid #fff3;
   border-radius: 99px;
   color: inherit;
+  background: transparent;
   font: 500 clamp(13px, 1.05vw, 16px) / 1.4 MiSans, "PingFang SC", sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
+
+.project-preview__toggle[hidden] { display: none; }
 
 .project-preview__toggle:hover,
 .project-preview__toggle:focus-visible {
   border-color: #fff9;
 }
 
-body:has(.project-preview__grid:hover) .cursor-wrap {
-  opacity: 0;
+.project-preview:not([data-preview-project="voyah"]) {
+  width: 100%;
+}
+
+.project-preview:not([data-preview-project="voyah"]) > :is(.project-preview__controls, .project-preview__video) {
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
+  margin-inline: auto;
+}
+
+.project-preview__video { display: block; }
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__grid {
+  --wall-perspective: skewY(-3.5deg);
+  --wall-drift: clamp(10px, 1.8vw, 30px);
+  gap: clamp(13px, 2vw, 28px);
+  overflow: clip;
+  padding-block: clamp(21px, 3vw, 55px);
+}
+
+.project-preview[data-preview-project="in-house"] .project-preview__grid {
+  row-gap: clamp(25px, 3.4vw, 58px);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__section {
+  padding-inline: max(calc(var(--wall-drift) + 12px), (100% - 1640px) / 2);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__item {
+  flex: 0 0 min(570px, (100% - (var(--preview-columns) - 1) * var(--preview-gap)) / var(--preview-columns));
+  overflow: visible;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group:not(:has(> :nth-child(3))) {
+  --preview-columns: 2;
+  max-width: min(100%, 970px);
+  margin-inline: auto;
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__grid {
+  --wall-perspective: skewY(0deg);
+  --wall-drift: min(1.4vw, 12px);
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__item:is(:hover, :focus-visible) {
+  background-color: #202122;
+}
+
+.project-preview__group {
+  transform: var(--wall-perspective);
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+    position: relative;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%);
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__section:last-child > .project-preview__group::after {
+    background:
+      linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%),
+      linear-gradient(0deg, #0008, transparent 18%);
+  }
+}
+
+@keyframes project-preview-drift {
+  from { transform: translateX(calc(-1 * var(--wall-drift))) var(--wall-perspective); }
+  to { transform: translateX(var(--wall-drift)) var(--wall-perspective); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview__group {
+    animation: project-preview-drift 3.8s ease-in-out var(--motion-delay) infinite alternate both paused;
+  }
+
+  .project-preview__section:nth-child(even) .project-preview__group { animation-direction: alternate-reverse; }
+
+  .project-preview__grid:not([data-motion-paused]) .project-preview__section[data-motion-in-view] > .project-preview__group:not(:focus-within) {
+    animation-play-state: var(--motion-state, running);
+  }
+
+  .project-preview__art {
+    transition: transform .35s ease, filter .35s ease;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:focus-visible .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-preview__group:hover {
+    --motion-state: paused;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover {
+    z-index: 1;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+    filter: brightness(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview__toggle[data-motion-toggle] { display: none; }
+  .project-preview__group { transform: none; }
 }
 
 @media (max-width: 1024px) {
   .project-preview {
     --preview-columns: 3;
   }
+
+  .project-preview[data-preview-project="in-house"] { --preview-columns: 2; }
 }
 
 @media (max-width: 767px) {
@@ -120,15 +247,36 @@ body:has(.project-preview__grid:hover) .cursor-wrap {
   }
 }
 
+@media (min-width: 1500px) {
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__grid {
+    --wall-drift: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding-inline: max(27px, (100% - 1640px) / 2);
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section { padding-inline: 0; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group::after { display: none; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group { animation-delay: -.55s; }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 2) .project-preview__group {
+    animation-direction: alternate;
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 3) .project-preview__group {
+    animation-direction: alternate-reverse;
+  }
+}
+
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2?v=motion") format("woff2");
   font-weight: 400;
   font-display: optional;
 }
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2?v=motion") format("woff2");
   font-weight: 700;
   font-display: optional;
 }
@@ -235,6 +383,7 @@ a { color: inherit; }
   <section class="project-preview" data-preview-project="voyah" aria-label="岚图汽车作品全览">
     <div class="project-preview__controls">
       <span class="project-preview__hint">点击图片查看原图</span>
+      <button class="project-preview__toggle" type="button" aria-controls="project-motion-wall" data-motion-toggle hidden>暂停动效</button>
       <a class="project-preview__toggle" href="/projects/voyah/wall/">完整规范布局</a>
     </div>
     <div class="project-preview__cover"><a class="project-preview__item" href="/runtime/media/voyah-design/hero.webp" target="_blank" rel="noopener" aria-label="岚图座舱设计系统主图 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/183;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-3-db1ccfa3fb.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-3-bb36a60770.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-3-db1ccfa3fb.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 306.010929%;--atlas-position:66.591760% 75.066313%"></span></a></div>
@@ -242,22 +391,22 @@ a { color: inherit; }
     <h2>统一座舱的视觉与交互</h2>
     <p>以色彩、字体、栅格和尺寸建立统一的视觉基础，明确按钮、导航、弹窗等控件在不同状态下的表现，再将系统图标与缺省图纳入共享资源库，供不同功能场景复用。</p>
   </div>
-    <div class="project-preview__grid"><section class="project-preview__section" aria-label="样式库">
+    <div class="project-preview__grid" id="project-motion-wall" data-project-motion><section class="project-preview__section" aria-label="样式库">
     <h2 class="project-preview__group-title">样式库</h2>
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/voyah-design/style-color.webp" target="_blank" rel="noopener" aria-label="岚图样式库的品牌色、状态色、文字色和中性色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:321/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:638.006231% 362.566845%;--atlas-position:0.173712% 0.152749%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/voyah-design/style-color.webp" target="_blank" rel="noopener" aria-label="岚图样式库的品牌色、状态色、文字色和中性色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:321/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:638.006231% 362.566845%;--atlas-position:0.173712% 0.152749%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/style-fonts.webp" target="_blank" rel="noopener" aria-label="岚图样式库的中英文字体、字重和字号对照表 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:321/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:638.006231% 362.566845%;--atlas-position:18.934569% 0.152749%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/style-border.webp" target="_blank" rel="noopener" aria-label="岚图样式库合并后的圆角、阴影、尺寸和间距规范 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:321/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:638.006231% 362.566845%;--atlas-position:37.695426% 0.152749%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/style-filter.webp" target="_blank" rel="noopener" aria-label="岚图样式库的滤镜规范与海面背景叠层示例 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:321/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:638.006231% 362.566845%;--atlas-position:56.456283% 0.152749%"></span></a></div>
   </section>
 <section class="project-preview__section" aria-label="组件库布局">
     <h2 class="project-preview__group-title">组件库布局</h2>
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/voyah-design/component-grid.webp" target="_blank" rel="noopener" aria-label="岚图组件库的栅格规范原画板 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/746;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 363.538874%;--atlas-position:67.350746% 38.504578%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/voyah-design/component-grid.webp" target="_blank" rel="noopener" aria-label="岚图组件库的栅格规范原画板 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/746;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 363.538874%;--atlas-position:67.350746% 38.504578%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-space.webp" target="_blank" rel="noopener" aria-label="岚图组件库的间距规范原画板 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/655;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 414.045802%;--atlas-position:94.900498% 36.801167%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-layout.webp" target="_blank" rel="noopener" aria-label="岚图组件库的常用布局原画板 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/642;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 422.429907%;--atlas-position:0.186567% 72.995169%"></span></a></div>
   </section>
 <section class="project-preview__section" aria-label="组件库控件">
     <h2 class="project-preview__group-title">组件库控件</h2>
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/voyah-design/component-controls-button.webp" target="_blank" rel="noopener" aria-label="岚图组件库控件 · 按钮 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:394/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:519.796954% 362.566845%;--atlas-position:78.536880% 0.152749%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/voyah-design/component-controls-button.webp" target="_blank" rel="noopener" aria-label="岚图组件库控件 · 按钮 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:394/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:519.796954% 362.566845%;--atlas-position:78.536880% 0.152749%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-controls-stepper.webp" target="_blank" rel="noopener" aria-label="岚图组件库控件 · 步进器 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/550;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 493.090909%;--atlas-position:55.286070% 69.888992%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-controls-input.webp" target="_blank" rel="noopener" aria-label="岚图组件库控件 · 输入框 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/550;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 493.090909%;--atlas-position:82.835821% 69.888992%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-controls-loading.webp" target="_blank" rel="noopener" aria-label="岚图组件库控件 · 加载 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/550;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 493.090909%;--atlas-position:0.186567% 99.861240%"></span></a>
@@ -278,14 +427,14 @@ a { color: inherit; }
   </section>
 <section class="project-preview__section" aria-label="组件库区块">
     <h2 class="project-preview__group-title">组件库区块</h2>
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/voyah-design/component-blocks-empty.webp" target="_blank" rel="noopener" aria-label="岚图组件库区块 · 空状态 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/614;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 441.693811%;--atlas-position:27.736318% 72.020972%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/voyah-design/component-blocks-empty.webp" target="_blank" rel="noopener" aria-label="岚图组件库区块 · 空状态 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/614;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:465.454545% 441.693811%;--atlas-position:27.736318% 72.020972%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-blocks-tabs.webp" target="_blank" rel="noopener" aria-label="岚图组件库区块 · 标签页 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/536;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 524.253731%;--atlas-position:33.408240% 49.032542%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-blocks-navigation.webp" target="_blank" rel="noopener" aria-label="岚图组件库区块 · 导航栏 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/491;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 572.301426%;--atlas-position:66.591760% 48.081069%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-blocks-card-group.webp" target="_blank" rel="noopener" aria-label="岚图组件库区块 · 卡片组合 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/491;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 572.301426%;--atlas-position:99.775281% 48.081069%"></span></a></div>
   </section>
 <section class="project-preview__section" aria-label="组件库模块">
     <h2 class="project-preview__group-title">组件库模块</h2>
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/voyah-design/component-modules-date-picker.webp" target="_blank" rel="noopener" aria-label="岚图组件库模块 · 日期选择器 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:349/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:586.819484% 362.566845%;--atlas-position:99.823426% 0.152749%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/voyah-design/component-modules-date-picker.webp" target="_blank" rel="noopener" aria-label="岚图组件库模块 · 日期选择器 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:349/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:586.819484% 362.566845%;--atlas-position:99.823426% 0.152749%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-modules-time-picker.webp" target="_blank" rel="noopener" aria-label="岚图组件库模块 · 时间选择器 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:266/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:769.924812% 362.566845%;--atlas-position:0.168350% 38.543788%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-modules-dropdown.webp" target="_blank" rel="noopener" aria-label="岚图组件库模块 · 下拉菜单 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/483;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 581.780538%;--atlas-position:33.408240% 71.809196%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-modules-popup.webp" target="_blank" rel="noopener" aria-label="岚图组件库模块 · 弹窗 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:385/748;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-1-71d177d9ba.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-1-8850466ea4.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:531.948052% 362.566845%;--atlas-position:16.355983% 38.543788%"></span></a>
@@ -295,7 +444,7 @@ a { color: inherit; }
   </section>
 <section class="project-preview__section" aria-label="组件库页面模版">
     <h2 class="project-preview__group-title">组件库页面模版</h2>
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/voyah-design/component-templates-search-01.webp" target="_blank" rel="noopener" aria-label="岚图组件库页面模版 · 搜索标准页面，第 1 个原稿示例 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/274;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1025.547445%;--atlas-position:66.591760% 85.370662%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/voyah-design/component-templates-search-01.webp" target="_blank" rel="noopener" aria-label="岚图组件库页面模版 · 搜索标准页面，第 1 个原稿示例 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/274;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1025.547445%;--atlas-position:66.591760% 85.370662%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-templates-search-02.webp" target="_blank" rel="noopener" aria-label="岚图组件库页面模版 · 搜索标准页面，第 2 个原稿示例 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/274;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1025.547445%;--atlas-position:99.775281% 85.370662%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-templates-search-03.webp" target="_blank" rel="noopener" aria-label="岚图组件库页面模版 · 搜索标准页面，第 3 个原稿示例 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/274;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1025.547445%;--atlas-position:0.224719% 99.881703%"></span></a>
 <a class="project-preview__item" href="/runtime/media/voyah-design/component-templates-search-04.webp" target="_blank" rel="noopener" aria-label="岚图组件库页面模版 · 搜索标准页面，第 4 个原稿示例 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/274;--atlas-image:url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/voyah-2-d3cab3781e.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/voyah-2-ae30989d3b.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1025.547445%;--atlas-position:33.408240% 99.881703%"></span></a>
@@ -322,6 +471,25 @@ a { color: inherit; }
   window.addEventListener('scroll', syncBackToTop, { passive: true });
   window.addEventListener('pageshow', syncBackToTop);
   syncBackToTop();
+
+  const wall = document.querySelector('[data-project-motion]');
+  const motionToggle = document.querySelector('[data-motion-toggle]');
+  const sections = wall.querySelectorAll('.project-preview__section');
+  if ('IntersectionObserver' in window) {
+    const inView = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.toggleAttribute('data-motion-in-view', isIntersecting);
+      }
+    }, { rootMargin: '80px 0px' });
+    sections.forEach(section => inView.observe(section));
+  } else {
+    sections.forEach(section => section.setAttribute('data-motion-in-view', ''));
+  }
+  motionToggle.hidden = false;
+  motionToggle.addEventListener('click', () => {
+    const paused = wall.toggleAttribute('data-motion-paused');
+    motionToggle.textContent = paused ? '继续动效' : '暂停动效';
+  });
 </script>
 </body>
 </html>

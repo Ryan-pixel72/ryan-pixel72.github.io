@@ -14,8 +14,9 @@
 .project-preview {
   --preview-columns: 4;
   --preview-gap: clamp(8px, 1.1vw, 18px);
+  --preview-gutter: clamp(16px, 3.2vw, 54px);
   --preview-radius: clamp(5px, .65vw, 10px);
-  width: min(100% - 2 * clamp(16px, 3.2vw, 54px), 1512px);
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
   margin-inline: auto;
   padding-bottom: clamp(60px, 8vw, 144px);
   color: #f5f5f5;
@@ -52,6 +53,8 @@
   background-size: var(--atlas-size);
   background-position: var(--atlas-position);
   background-repeat: no-repeat;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 @supports (background-image: image-set(url("data:,") type("image/avif"))) {
@@ -92,24 +95,148 @@
   border: 1px solid #fff3;
   border-radius: 99px;
   color: inherit;
+  background: transparent;
   font: 500 clamp(13px, 1.05vw, 16px) / 1.4 MiSans, "PingFang SC", sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
+
+.project-preview__toggle[hidden] { display: none; }
 
 .project-preview__toggle:hover,
 .project-preview__toggle:focus-visible {
   border-color: #fff9;
 }
 
-body:has(.project-preview__grid:hover) .cursor-wrap {
-  opacity: 0;
+.project-preview:not([data-preview-project="voyah"]) {
+  width: 100%;
+}
+
+.project-preview:not([data-preview-project="voyah"]) > :is(.project-preview__controls, .project-preview__video) {
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
+  margin-inline: auto;
+}
+
+.project-preview__video { display: block; }
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__grid {
+  --wall-perspective: skewY(-3.5deg);
+  --wall-drift: clamp(10px, 1.8vw, 30px);
+  gap: clamp(13px, 2vw, 28px);
+  overflow: clip;
+  padding-block: clamp(21px, 3vw, 55px);
+}
+
+.project-preview[data-preview-project="in-house"] .project-preview__grid {
+  row-gap: clamp(25px, 3.4vw, 58px);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__section {
+  padding-inline: max(calc(var(--wall-drift) + 12px), (100% - 1640px) / 2);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__item {
+  flex: 0 0 min(570px, (100% - (var(--preview-columns) - 1) * var(--preview-gap)) / var(--preview-columns));
+  overflow: visible;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group:not(:has(> :nth-child(3))) {
+  --preview-columns: 2;
+  max-width: min(100%, 970px);
+  margin-inline: auto;
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__grid {
+  --wall-perspective: skewY(0deg);
+  --wall-drift: min(1.4vw, 12px);
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__item:is(:hover, :focus-visible) {
+  background-color: #202122;
+}
+
+.project-preview__group {
+  transform: var(--wall-perspective);
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+    position: relative;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%);
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__section:last-child > .project-preview__group::after {
+    background:
+      linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%),
+      linear-gradient(0deg, #0008, transparent 18%);
+  }
+}
+
+@keyframes project-preview-drift {
+  from { transform: translateX(calc(-1 * var(--wall-drift))) var(--wall-perspective); }
+  to { transform: translateX(var(--wall-drift)) var(--wall-perspective); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview__group {
+    animation: project-preview-drift 3.8s ease-in-out var(--motion-delay) infinite alternate both paused;
+  }
+
+  .project-preview__section:nth-child(even) .project-preview__group { animation-direction: alternate-reverse; }
+
+  .project-preview__grid:not([data-motion-paused]) .project-preview__section[data-motion-in-view] > .project-preview__group:not(:focus-within) {
+    animation-play-state: var(--motion-state, running);
+  }
+
+  .project-preview__art {
+    transition: transform .35s ease, filter .35s ease;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:focus-visible .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-preview__group:hover {
+    --motion-state: paused;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover {
+    z-index: 1;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+    filter: brightness(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview__toggle[data-motion-toggle] { display: none; }
+  .project-preview__group { transform: none; }
 }
 
 @media (max-width: 1024px) {
   .project-preview {
     --preview-columns: 3;
   }
+
+  .project-preview[data-preview-project="in-house"] { --preview-columns: 2; }
 }
 
 @media (max-width: 767px) {
@@ -118,15 +245,36 @@ body:has(.project-preview__grid:hover) .cursor-wrap {
   }
 }
 
+@media (min-width: 1500px) {
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__grid {
+    --wall-drift: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding-inline: max(27px, (100% - 1640px) / 2);
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section { padding-inline: 0; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group::after { display: none; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group { animation-delay: -.55s; }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 2) .project-preview__group {
+    animation-direction: alternate;
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 3) .project-preview__group {
+    animation-direction: alternate-reverse;
+  }
+}
+
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2?v=motion") format("woff2");
   font-weight: 400;
   font-display: optional;
 }
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2?v=motion") format("woff2");
   font-weight: 700;
   font-display: optional;
 }
@@ -233,75 +381,76 @@ a { color: inherit; }
   <section class="project-preview" data-preview-project="saic-maxus" aria-label="上汽大通作品全览">
     <div class="project-preview__controls">
       <span class="project-preview__hint">点击图片查看原图</span>
-      <a class="project-preview__toggle" href="/projects/saic-maxus/wall/">动态图墙</a>
+      <button class="project-preview__toggle" type="button" aria-controls="project-motion-wall" data-motion-toggle hidden>暂停动效</button>
+
     </div>
 
-    <div class="project-preview__grid"><section aria-label="桌面">
+    <div class="project-preview__grid" id="project-motion-wall" data-project-motion><section class="project-preview__section" aria-label="桌面">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/desktop/dashboard-dark.webp" target="_blank" rel="noopener" aria-label="卡片式桌面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 0.130890%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/desktop/dashboard-dark.webp" target="_blank" rel="noopener" aria-label="卡片式桌面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 0.130890%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/desktop/dashboard-light.webp" target="_blank" rel="noopener" aria-label="卡片式桌面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 0.130890%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/desktop/immersive-dark.webp" target="_blank" rel="noopener" aria-label="沉浸式歌词桌面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 0.130890%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/desktop/immersive-light.webp" target="_blank" rel="noopener" aria-label="沉浸式歌词桌面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 0.130890%"></span></a></div>
   </section>
-<section aria-label="车辆与系统设置">
+<section class="project-preview__section" aria-label="车辆与系统设置">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/settings/driving-dark.webp" target="_blank" rel="noopener" aria-label="驾驶操控 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 11.212914%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/settings/driving-dark.webp" target="_blank" rel="noopener" aria-label="驾驶操控 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 11.212914%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/settings/driving-light.webp" target="_blank" rel="noopener" aria-label="驾驶操控 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 11.212914%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/settings/wallpaper-dark.webp" target="_blank" rel="noopener" aria-label="壁纸设置 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 11.212914%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/settings/wallpaper-light.webp" target="_blank" rel="noopener" aria-label="壁纸设置 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 11.212914%"></span></a></div>
   </section>
-<section aria-label="空调">
+<section class="project-preview__section" aria-label="空调">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/climate/seat-heating-dark.webp" target="_blank" rel="noopener" aria-label="空调与座椅加热 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 22.294939%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/climate/seat-heating-dark.webp" target="_blank" rel="noopener" aria-label="空调与座椅加热 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 22.294939%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/climate/seat-heating-light.webp" target="_blank" rel="noopener" aria-label="空调与座椅加热 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 22.294939%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/climate/quick-etc-dark.webp" target="_blank" rel="noopener" aria-label="空调快捷调温 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 22.294939%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/climate/quick-etc-light.webp" target="_blank" rel="noopener" aria-label="空调快捷调温 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 22.294939%"></span></a></div>
   </section>
-<section aria-label="音乐">
+<section class="project-preview__section" aria-label="音乐">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/music/bluetooth-dark.webp" target="_blank" rel="noopener" aria-label="蓝牙音乐播放 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 33.376963%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/music/bluetooth-dark.webp" target="_blank" rel="noopener" aria-label="蓝牙音乐播放 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 33.376963%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/music/bluetooth-light.webp" target="_blank" rel="noopener" aria-label="蓝牙音乐播放 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 33.376963%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/music/fm-dark.webp" target="_blank" rel="noopener" aria-label="FM 收音机 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 33.376963%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/music/fm-light.webp" target="_blank" rel="noopener" aria-label="FM 收音机 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 33.376963%"></span></a></div>
   </section>
-<section aria-label="蓝牙电话">
+<section class="project-preview__section" aria-label="蓝牙电话">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/phone/contacts-dark.webp" target="_blank" rel="noopener" aria-label="联系人 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 44.458988%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/phone/contacts-dark.webp" target="_blank" rel="noopener" aria-label="联系人 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 44.458988%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/phone/contacts-light.webp" target="_blank" rel="noopener" aria-label="联系人 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 44.458988%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/phone/incoming-dark.webp" target="_blank" rel="noopener" aria-label="来电界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 44.458988%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/phone/incoming-light.webp" target="_blank" rel="noopener" aria-label="来电界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 44.458988%"></span></a></div>
   </section>
-<section aria-label="手机互联">
+<section class="project-preview__section" aria-label="手机互联">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/connect/device-management-dark.webp" target="_blank" rel="noopener" aria-label="手机设备管理 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 55.541012%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/connect/device-management-dark.webp" target="_blank" rel="noopener" aria-label="手机设备管理 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 55.541012%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/connect/device-management-light.webp" target="_blank" rel="noopener" aria-label="手机设备管理 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 55.541012%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/connect/hicar-dark.webp" target="_blank" rel="noopener" aria-label="HiCar 手机桌面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 55.541012%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/connect/hicar-light.webp" target="_blank" rel="noopener" aria-label="HiCar 手机桌面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 55.541012%"></span></a></div>
   </section>
-<section aria-label="集控">
+<section class="project-preview__section" aria-label="集控">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/controls/main-dark.webp" target="_blank" rel="noopener" aria-label="集控中心 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 66.623037%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/controls/main-dark.webp" target="_blank" rel="noopener" aria-label="集控中心 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 66.623037%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/controls/main-light.webp" target="_blank" rel="noopener" aria-label="集控中心 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 66.623037%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/controls/volume-dark.webp" target="_blank" rel="noopener" aria-label="音量调节 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 66.623037%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/controls/volume-light.webp" target="_blank" rel="noopener" aria-label="音量调节 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 66.623037%"></span></a></div>
   </section>
-<section aria-label="泊车影像">
+<section class="project-preview__section" aria-label="泊车影像">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/parking/rearview-dark.webp" target="_blank" rel="noopener" aria-label="泊车影像主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 77.705061%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/parking/rearview-dark.webp" target="_blank" rel="noopener" aria-label="泊车影像主界面 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 77.705061%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/parking/rearview-light.webp" target="_blank" rel="noopener" aria-label="泊车影像主界面 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 77.705061%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/parking/rearview-settings-dark.webp" target="_blank" rel="noopener" aria-label="泊车影像设置 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 77.705061%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/parking/rearview-settings-light.webp" target="_blank" rel="noopener" aria-label="泊车影像设置 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 77.705061%"></span></a></div>
   </section>
-<section aria-label="全景影像">
+<section class="project-preview__section" aria-label="全景影像">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/surround/front-dark.webp" target="_blank" rel="noopener" aria-label="全景前视 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 88.787086%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/surround/front-dark.webp" target="_blank" rel="noopener" aria-label="全景前视 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 88.787086%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/surround/front-light.webp" target="_blank" rel="noopener" aria-label="全景前视 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 88.787086%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/surround/turn-view-dark.webp" target="_blank" rel="noopener" aria-label="转向触发全景小卡 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 88.787086%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/surround/turn-view-light.webp" target="_blank" rel="noopener" aria-label="转向触发全景小卡 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 88.787086%"></span></a></div>
   </section>
-<section aria-label="USB 视频">
+<section class="project-preview__section" aria-label="USB 视频">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/maxus-sk85/video/playback-dark.webp" target="_blank" rel="noopener" aria-label="视频播放 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 99.869110%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/maxus-sk85/video/playback-dark.webp" target="_blank" rel="noopener" aria-label="视频播放 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:0.224719% 99.869110%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/video/playback-light.webp" target="_blank" rel="noopener" aria-label="视频播放 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:33.408240% 99.869110%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/video/library-dark.webp" target="_blank" rel="noopener" aria-label="视频列表全屏 · 深色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:66.591760% 99.869110%"></span></a>
 <a class="project-preview__item" href="/runtime/media/maxus-sk85/video/library-light.webp" target="_blank" rel="noopener" aria-label="视频列表全屏 · 浅色 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:440/248;--atlas-image:url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/saic-maxus-1-a78bb03f0a.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/saic-maxus-1-cdf7e5bfab.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:403.409091% 1024.193548%;--atlas-position:99.775281% 99.869110%"></span></a></div>
@@ -319,6 +468,25 @@ a { color: inherit; }
   window.addEventListener('scroll', syncBackToTop, { passive: true });
   window.addEventListener('pageshow', syncBackToTop);
   syncBackToTop();
+
+  const wall = document.querySelector('[data-project-motion]');
+  const motionToggle = document.querySelector('[data-motion-toggle]');
+  const sections = wall.querySelectorAll('.project-preview__section');
+  if ('IntersectionObserver' in window) {
+    const inView = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.toggleAttribute('data-motion-in-view', isIntersecting);
+      }
+    }, { rootMargin: '80px 0px' });
+    sections.forEach(section => inView.observe(section));
+  } else {
+    sections.forEach(section => section.setAttribute('data-motion-in-view', ''));
+  }
+  motionToggle.hidden = false;
+  motionToggle.addEventListener('click', () => {
+    const paused = wall.toggleAttribute('data-motion-paused');
+    motionToggle.textContent = paused ? '继续动效' : '暂停动效';
+  });
 </script>
 </body>
 </html>

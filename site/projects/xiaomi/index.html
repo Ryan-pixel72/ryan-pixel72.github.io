@@ -15,8 +15,9 @@
 .project-preview {
   --preview-columns: 4;
   --preview-gap: clamp(8px, 1.1vw, 18px);
+  --preview-gutter: clamp(16px, 3.2vw, 54px);
   --preview-radius: clamp(5px, .65vw, 10px);
-  width: min(100% - 2 * clamp(16px, 3.2vw, 54px), 1512px);
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
   margin-inline: auto;
   padding-bottom: clamp(60px, 8vw, 144px);
   color: #f5f5f5;
@@ -53,6 +54,8 @@
   background-size: var(--atlas-size);
   background-position: var(--atlas-position);
   background-repeat: no-repeat;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 @supports (background-image: image-set(url("data:,") type("image/avif"))) {
@@ -93,24 +96,148 @@
   border: 1px solid #fff3;
   border-radius: 99px;
   color: inherit;
+  background: transparent;
   font: 500 clamp(13px, 1.05vw, 16px) / 1.4 MiSans, "PingFang SC", sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
+
+.project-preview__toggle[hidden] { display: none; }
 
 .project-preview__toggle:hover,
 .project-preview__toggle:focus-visible {
   border-color: #fff9;
 }
 
-body:has(.project-preview__grid:hover) .cursor-wrap {
-  opacity: 0;
+.project-preview:not([data-preview-project="voyah"]) {
+  width: 100%;
+}
+
+.project-preview:not([data-preview-project="voyah"]) > :is(.project-preview__controls, .project-preview__video) {
+  width: min(100% - 2 * var(--preview-gutter), 1512px);
+  margin-inline: auto;
+}
+
+.project-preview__video { display: block; }
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__grid {
+  --wall-perspective: skewY(-3.5deg);
+  --wall-drift: clamp(10px, 1.8vw, 30px);
+  gap: clamp(13px, 2vw, 28px);
+  overflow: clip;
+  padding-block: clamp(21px, 3vw, 55px);
+}
+
+.project-preview[data-preview-project="in-house"] .project-preview__grid {
+  row-gap: clamp(25px, 3.4vw, 58px);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__section {
+  padding-inline: max(calc(var(--wall-drift) + 12px), (100% - 1640px) / 2);
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__item {
+  flex: 0 0 min(570px, (100% - (var(--preview-columns) - 1) * var(--preview-gap)) / var(--preview-columns));
+  overflow: visible;
+}
+
+.project-preview:not([data-preview-project="voyah"]) .project-preview__group:not(:has(> :nth-child(3))) {
+  --preview-columns: 2;
+  max-width: min(100%, 970px);
+  margin-inline: auto;
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__grid {
+  --wall-perspective: skewY(0deg);
+  --wall-drift: min(1.4vw, 12px);
+}
+
+.project-preview[data-preview-project="voyah"] .project-preview__item:is(:hover, :focus-visible) {
+  background-color: #202122;
+}
+
+.project-preview__group {
+  transform: var(--wall-perspective);
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group {
+    position: relative;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__group::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%);
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__section:last-child > .project-preview__group::after {
+    background:
+      linear-gradient(90deg, #0009 0%, transparent 6%, transparent 94%, #0009 100%),
+      linear-gradient(0deg, #0008, transparent 18%);
+  }
+}
+
+@keyframes project-preview-drift {
+  from { transform: translateX(calc(-1 * var(--wall-drift))) var(--wall-perspective); }
+  to { transform: translateX(var(--wall-drift)) var(--wall-perspective); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview__group {
+    animation: project-preview-drift 3.8s ease-in-out var(--motion-delay) infinite alternate both paused;
+  }
+
+  .project-preview__section:nth-child(even) .project-preview__group { animation-direction: alternate-reverse; }
+
+  .project-preview__grid:not([data-motion-paused]) .project-preview__section[data-motion-in-view] > .project-preview__group:not(:focus-within) {
+    animation-play-state: var(--motion-state, running);
+  }
+
+  .project-preview__art {
+    transition: transform .35s ease, filter .35s ease;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:focus-visible .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-preview__group:hover {
+    --motion-state: paused;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover {
+    z-index: 1;
+  }
+
+  .project-preview:not([data-preview-project="voyah"]) .project-preview__item:hover .project-preview__art {
+    transform: translateY(-3px) scale(1.015);
+    filter: brightness(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview__toggle[data-motion-toggle] { display: none; }
+  .project-preview__group { transform: none; }
 }
 
 @media (max-width: 1024px) {
   .project-preview {
     --preview-columns: 3;
   }
+
+  .project-preview[data-preview-project="in-house"] { --preview-columns: 2; }
 }
 
 @media (max-width: 767px) {
@@ -119,15 +246,36 @@ body:has(.project-preview__grid:hover) .cursor-wrap {
   }
 }
 
+@media (min-width: 1500px) {
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__grid {
+    --wall-drift: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding-inline: max(27px, (100% - 1640px) / 2);
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section { padding-inline: 0; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group::after { display: none; }
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__group { animation-delay: -.55s; }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 2) .project-preview__group {
+    animation-direction: alternate;
+  }
+
+  .project-preview[data-preview-project="beijing-offroad"] .project-preview__section:nth-child(4n + 3) .project-preview__group {
+    animation-direction: alternate-reverse;
+  }
+}
+
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Regular-project-preview.woff2?v=motion") format("woff2");
   font-weight: 400;
   font-display: optional;
 }
 @font-face {
   font-family: MiSans;
-  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2") format("woff2");
+  src: url("/runtime/fonts/MiSans-Bold-project-preview.woff2?v=motion") format("woff2");
   font-weight: 700;
   font-display: optional;
 }
@@ -234,12 +382,13 @@ a { color: inherit; }
   <section class="project-preview" data-preview-project="xiaomi" aria-label="小米作品全览">
     <div class="project-preview__controls">
       <span class="project-preview__hint">点击图片查看原图</span>
-      <a class="project-preview__toggle" href="/projects/xiaomi/wall/">动态图墙</a>
+      <button class="project-preview__toggle" type="button" aria-controls="project-motion-wall" data-motion-toggle hidden>暂停动效</button>
+
     </div>
 
-    <div class="project-preview__grid"><section aria-label="插画与趣味">
+    <div class="project-preview__grid" id="project-motion-wall" data-project-motion><section class="project-preview__section" aria-label="插画与趣味">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-01.webp" target="_blank" rel="noopener" aria-label="徒步者 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:0.192184% 0.130095%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-01.webp" target="_blank" rel="noopener" aria-label="徒步者 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:0.192184% 0.130095%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-02.webp" target="_blank" rel="noopener" aria-label="台球大师 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 0.130095%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-03.webp" target="_blank" rel="noopener" aria-label="每天经过 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 0.130095%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-04.webp" target="_blank" rel="noopener" aria-label="有橘猫漏 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:59.961563% 0.130095%"></span></a>
@@ -247,27 +396,27 @@ a { color: inherit; }
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-06.webp" target="_blank" rel="noopener" aria-label="星球狂想曲 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:99.807816% 0.130095%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-07.webp" target="_blank" rel="noopener" aria-label="无尽追逐 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:0.192184% 20.078057%"></span></a></div>
   </section>
-<section aria-label="潮流与文字">
+<section class="project-preview__section" aria-label="潮流与文字">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-08.webp" target="_blank" rel="noopener" aria-label="今日好运 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 20.078057%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-08.webp" target="_blank" rel="noopener" aria-label="今日好运 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 20.078057%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-09.webp" target="_blank" rel="noopener" aria-label="涂鸦文字 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 20.078057%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-10.webp" target="_blank" rel="noopener" aria-label="鱼眼时刻 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:59.961563% 20.078057%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-11.webp" target="_blank" rel="noopener" aria-label="港风招牌 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:79.884689% 20.078057%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-12.webp" target="_blank" rel="noopener" aria-label="涂鸦数字 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:99.807816% 20.078057%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-13.webp" target="_blank" rel="noopener" aria-label="学会拒绝 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:0.192184% 40.026019%"></span></a></div>
   </section>
-<section aria-label="自然与色彩">
+<section class="project-preview__section" aria-label="自然与色彩">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-14.webp" target="_blank" rel="noopener" aria-label="郁堇花语 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 40.026019%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-14.webp" target="_blank" rel="noopener" aria-label="郁堇花语 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 40.026019%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-15.webp" target="_blank" rel="noopener" aria-label="侘寂 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 40.026019%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-16.webp" target="_blank" rel="noopener" aria-label="自然肌理 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:59.961563% 40.026019%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-17.webp" target="_blank" rel="noopener" aria-label="潜翼 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:79.884689% 40.026019%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-18.webp" target="_blank" rel="noopener" aria-label="菱形时间 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:99.807816% 40.026019%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-19.webp" target="_blank" rel="noopener" aria-label="光照 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:0.192184% 59.973981%"></span></a></div>
   </section>
-<section aria-label="经典与机械">
+<section class="project-preview__section" aria-label="经典与机械">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-20.webp" target="_blank" rel="noopener" aria-label="雕琢 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 59.973981%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.76s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-20.webp" target="_blank" rel="noopener" aria-label="雕琢 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 59.973981%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-21.webp" target="_blank" rel="noopener" aria-label="时光隽永 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 59.973981%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-22.webp" target="_blank" rel="noopener" aria-label="暗影之诗 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:59.961563% 59.973981%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-23.webp" target="_blank" rel="noopener" aria-label="机械核心 EVO · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:79.884689% 59.973981%"></span></a>
@@ -275,36 +424,36 @@ a { color: inherit; }
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-25.webp" target="_blank" rel="noopener" aria-label="巴洛克华章 R · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:0.192184% 79.921943%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-26.webp" target="_blank" rel="noopener" aria-label="地平线指针 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 79.921943%"></span></a></div>
   </section>
-<section aria-label="运动与仪表">
+<section class="project-preview__section" aria-label="运动与仪表">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-27.webp" target="_blank" rel="noopener" aria-label="X - 赛道 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 79.921943%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-2.22s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-27.webp" target="_blank" rel="noopener" aria-label="X - 赛道 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 79.921943%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-28.webp" target="_blank" rel="noopener" aria-label="多元弧度 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:59.961563% 79.921943%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-29.webp" target="_blank" rel="noopener" aria-label="旋转轨道 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:79.884689% 79.921943%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-30.webp" target="_blank" rel="noopener" aria-label="竞速之跃 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:99.807816% 79.921943%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-31.webp" target="_blank" rel="noopener" aria-label="天气数据 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:0.192184% 99.869905%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-32.webp" target="_blank" rel="noopener" aria-label="彩色转盘 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:20.115311% 99.869905%"></span></a></div>
   </section>
-<section aria-label="光效与星际">
+<section class="project-preview__section" aria-label="光效与星际">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-33.webp" target="_blank" rel="noopener" aria-label="荧光派对 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 99.869905%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.38s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-33.webp" target="_blank" rel="noopener" aria-label="荧光派对 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:40.038437% 99.869905%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-34.webp" target="_blank" rel="noopener" aria-label="星际银河 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:59.961563% 99.869905%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-35.webp" target="_blank" rel="noopener" aria-label="多重宇宙 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:79.884689% 99.869905%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-36.webp" target="_blank" rel="noopener" aria-label="星际漫步 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-1-30a1f68467.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-1-f178991878.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 607.929515%;--atlas-position:99.807816% 99.869905%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-37.webp" target="_blank" rel="noopener" aria-label="日食 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:0.192184% 0.323974%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-38.webp" target="_blank" rel="noopener" aria-label="Celestial · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:20.115311% 0.323974%"></span></a></div>
   </section>
-<section aria-label="数字与字形">
+<section class="project-preview__section" aria-label="数字与字形">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-39.webp" target="_blank" rel="noopener" aria-label="跃动光点 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:40.038437% 0.323974%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-0.84s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-39.webp" target="_blank" rel="noopener" aria-label="跃动光点 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:40.038437% 0.323974%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-40.webp" target="_blank" rel="noopener" aria-label="叠影重重 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:59.961563% 0.323974%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-41.webp" target="_blank" rel="noopener" aria-label="时间边界 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:79.884689% 0.323974%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-42.webp" target="_blank" rel="noopener" aria-label="钢铁时光 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:99.807816% 0.323974%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-43.webp" target="_blank" rel="noopener" aria-label="重叠空间 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:0.192184% 50.000000%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-44.webp" target="_blank" rel="noopener" aria-label="多彩数字 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:20.115311% 50.000000%"></span></a></div>
   </section>
-<section aria-label="信息与读数">
+<section class="project-preview__section" aria-label="信息与读数">
 
-    <div class="project-preview__group"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-45.webp" target="_blank" rel="noopener" aria-label="橙色数据 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:40.038437% 50.000000%"></span></a>
+    <div class="project-preview__group" style="--motion-delay:-1.30s"><a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-45.webp" target="_blank" rel="noopener" aria-label="橙色数据 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:40.038437% 50.000000%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-46.webp" target="_blank" rel="noopener" aria-label="电子时刻 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:59.961563% 50.000000%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-47.webp" target="_blank" rel="noopener" aria-label="模块数据 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:79.884689% 50.000000%"></span></a>
 <a class="project-preview__item" href="/runtime/media/xiaomi-watch/watch-48.webp" target="_blank" rel="noopener" aria-label="竖排液晶 · 查看原图"><span class="project-preview__art" aria-hidden="true" style="--art-ratio:308/454;--atlas-image:url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;);--atlas-image-set:image-set(url(&#39;/runtime/media/project-previews/xiaomi-2-98b57ea8e9.avif&#39;) type(&quot;image/avif&quot;),url(&#39;/runtime/media/project-previews/xiaomi-2-2cd3cbf482.webp&#39;) type(&quot;image/webp&quot;));--atlas-size:606.818182% 303.964758%;--atlas-position:99.807816% 50.000000%"></span></a>
@@ -324,6 +473,25 @@ a { color: inherit; }
   window.addEventListener('scroll', syncBackToTop, { passive: true });
   window.addEventListener('pageshow', syncBackToTop);
   syncBackToTop();
+
+  const wall = document.querySelector('[data-project-motion]');
+  const motionToggle = document.querySelector('[data-motion-toggle]');
+  const sections = wall.querySelectorAll('.project-preview__section');
+  if ('IntersectionObserver' in window) {
+    const inView = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.toggleAttribute('data-motion-in-view', isIntersecting);
+      }
+    }, { rootMargin: '80px 0px' });
+    sections.forEach(section => inView.observe(section));
+  } else {
+    sections.forEach(section => section.setAttribute('data-motion-in-view', ''));
+  }
+  motionToggle.hidden = false;
+  motionToggle.addEventListener('click', () => {
+    const paused = wall.toggleAttribute('data-motion-paused');
+    motionToggle.textContent = paused ? '继续动效' : '暂停动效';
+  });
 </script>
 </body>
 </html>
