@@ -15,9 +15,36 @@ function configureBump(texture, name){
   return texture;
 }
 
-export async function loadWheelDetailTexture(){
-  const texture = await new THREE.TextureLoader().loadAsync('/hmi-assets/vehicle/wheel-bump.png');
-  detailTextures.wheelBump = configureBump(texture, 'Original_WheelBMP_8192');
+export async function loadExactWheelTexture(name, signal) {
+  const loader = new THREE.TextureLoader();
+  async function load(filename) {
+    const response = await fetch(new URL(filename, import.meta.url), { signal, priority: 'low' });
+    if (!response.ok) throw new Error('无法读取 ' + filename);
+    const url = URL.createObjectURL(await response.blob());
+    try {
+      const texture = await loader.loadAsync(url);
+      if (signal?.aborted) {
+        texture.dispose();
+        signal.throwIfAborted();
+      }
+      return texture;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  try {
+    return await load(`${name}-exact.webp`);
+  } catch (error) {
+    signal?.throwIfAborted();
+    return load(`${name}.png`);
+  }
+}
+
+export async function loadWheelDetailTexture(signal){
+  if (!detailTextures.wheelBump) {
+    const texture = await loadExactWheelTexture('wheel-bump', signal);
+    detailTextures.wheelBump = configureBump(texture, 'Original_WheelBMP_8192');
+  }
 }
 
 export async function loadVehicleLightDetail(root){

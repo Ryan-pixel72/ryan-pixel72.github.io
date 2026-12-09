@@ -103,6 +103,7 @@ function loadGalleryArtwork(catalog) {
 
   function requestedArtwork(elements) {
     const requests = new Map();
+    const isViewport = elements === viewport;
     for (const [art, area] of elements) {
       if (!area || !art.isConnected) continue;
       const record = originals.get(art.closest("a[href]")?.getAttribute("href"));
@@ -111,12 +112,20 @@ function loadGalleryArtwork(catalog) {
       // choosing a lossless rendition at or above the visible device pixels.
       const devicePixels = Math.ceil(Math.max(rect.width, rect.height) * devicePixelRatio);
       const required = Math.min(devicePixels, record.variants.at(-1).size);
-      if (!required || (record.loaded && record.loaded.size >= required)) continue;
+      if (!required || (record.loaded && record.loaded.size >= required)
+        || !record.variants.some(variant => variant.size >= required && !record.failed.has(variant.url))) continue;
+
+      // The moving wall may have painted another frame since the intersection
+      // observer fired. Measure how much of each card is visible right now.
+      const width = Math.max(0, Math.min(innerWidth, rect.right) - Math.max(0, rect.left));
+      const height = Math.max(0, Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top));
+      const prominent = isViewport && width * height >= rect.width * rect.height / 4;
       const existing = requests.get(record);
       requests.set(record, {
         record,
         required: Math.max(required, existing?.required ?? 0),
         area: Math.max(area, existing?.area ?? 0),
+        prominent: prominent || existing?.prominent,
       });
     }
     return [...requests.values()].sort((a, b) => b.area - a.area);
@@ -155,7 +164,8 @@ function loadGalleryArtwork(catalog) {
     const conservative = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType);
     const limit = atlasReady ? (conservative ? 2 : 6) : 1;
     const onscreen = requestedArtwork(viewport);
-    for (const candidate of onscreen) {
+    const prominent = onscreen.filter(candidate => candidate.prominent);
+    for (const candidate of prominent.length ? prominent : onscreen) {
       if (pending >= limit) break;
       request(candidate, false);
     }

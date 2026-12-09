@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import {detailTextures} from './material-textures.js?v=vehicle-startup-1';
+import {detailTextures,loadExactWheelTexture} from './material-textures.js?v=vehicle-startup-1';
 import {prepareWheelVisibilityV07,exportWheelVisibilityV07,installWheelVisibilityV07} from './wheel-visibility-v07.js?v=vehicle-startup-1';
 
 export {exportWheelVisibilityV07};
 let reflectionAtlas=null;
 // Read-only reuse by the scoped Visual08 rubber material; avoid a second 8K allocation.
 export function getOriginalWheelReflectionAtlas(){return reflectionAtlas;}
-export async function loadWheelReflectionAtlas(){
- if(!reflectionAtlas){reflectionAtlas=await new THREE.TextureLoader().loadAsync('/hmi-assets/vehicle/wheel-reflection.png');reflectionAtlas.name='Original_WheelREFL_8192_Data';reflectionAtlas.colorSpace=THREE.NoColorSpace;reflectionAtlas.flipY=false;reflectionAtlas.anisotropy=8;reflectionAtlas.needsUpdate=true;}
+export async function loadWheelReflectionAtlas(signal){
+ if(!reflectionAtlas){reflectionAtlas=await loadExactWheelTexture('wheel-reflection',signal);reflectionAtlas.name='Original_WheelREFL_8192_Data';reflectionAtlas.colorSpace=THREE.NoColorSpace;reflectionAtlas.flipY=false;reflectionAtlas.anisotropy=8;reflectionAtlas.needsUpdate=true;}
 }
 export async function prepareWheelMaterialsV07(root, readAsset){
  await loadWheelReflectionAtlas();

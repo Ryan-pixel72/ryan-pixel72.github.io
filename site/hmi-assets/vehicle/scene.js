@@ -113,7 +113,45 @@ area('Key','#ddd6ff',0,4,.8,[-2,7,3],[0,.7,0]);area('Fill','#ffd7e5',0,4,2,[-4,5
 let contactV08=null,contactUpdates=0;
 function updateContact(){if(contactV08?.update())contactUpdates=contactV08.updates;}
 
-async function environment(){const [hdr,cached]=await Promise.all([loadApprovedSky(signal),loadPreparedLighting(signal).catch(error=>{if(signal.aborted)throw error;return null;})]);const installed=await installDusk({renderer,scene,ground,sun,hdr,rotation:0,preparedEnvironment:cached?.environment});visual07Radiance=cached||buildMaterialRadiance({renderer,scene,capture:installed.capture});installed.releaseCapture();pipelineAudit.visual07Radiance=visual07Radiance.audit;ground.material.userData.transmissionBoundsUndeformed=true;pipelineAudit.environment={diffusers:'five finite world-space radiance panels aligned to hood, windshield edges and body curvature; same visible and PMREM geometry',clouds:'world-direction thin stratus; shared art-directed HDR radiance for visible sky and PMREM',source:'qwantani_dusk_2_puresky',rotation:installed.rotation,radianceScale:installed.radianceScale,skyProfile:installed.skyProfile,keyIntensity:installed.keyIntensity,keyDirection:installed.keyDirection,keyLuminance:installed.keyLuminance,groundExtinction:installed.groundExtinction,groundKey:installed.groundKey,foregroundFill:installed.foregroundFill,shadowProfile:installed.shadowProfile};pipelineAudit.groundTextures={map:ground.material.map.colorSpace,roughnessMap:ground.material.roughnessMap.colorSpace,bumpMap:ground.material.bumpMap.colorSpace};return installed}
+async function environment() {
+  const connection = navigator.connection;
+  // The full-size probes use the same capture and filters as the offline cache.
+  // On a slow connection, computing them in parallel with the mesh saves a large transfer.
+  const useCache = !connection?.saveData && (connection?.downlink ?? 0) >= 12;
+  const prepared = useCache ? loadPreparedLighting(signal).catch(error => {
+    signal.throwIfAborted();
+    return null;
+  }) : null;
+  const [hdr, cached] = await Promise.all([loadApprovedSky(signal), prepared]);
+  signal.throwIfAborted();
+  const installed = await installDusk({ renderer, scene, ground, sun, hdr, rotation: 0, preparedEnvironment: cached?.environment });
+  visual07Radiance = cached ?? buildMaterialRadiance({ renderer, scene, capture: installed.capture });
+  installed.releaseCapture();
+  performance.mark(cached ? 'hmi-vehicle-probes-cached' : 'hmi-vehicle-probes-generated');
+  pipelineAudit.visual07Radiance = visual07Radiance.audit;
+  ground.material.userData.transmissionBoundsUndeformed = true;
+  pipelineAudit.environment = {
+    diffusers: 'five finite world-space radiance panels aligned to hood, windshield edges and body curvature; same visible and PMREM geometry',
+    clouds: 'world-direction thin stratus; shared art-directed HDR radiance for visible sky and PMREM',
+    source: 'qwantani_dusk_2_puresky',
+    rotation: installed.rotation,
+    radianceScale: installed.radianceScale,
+    skyProfile: installed.skyProfile,
+    keyIntensity: installed.keyIntensity,
+    keyDirection: installed.keyDirection,
+    keyLuminance: installed.keyLuminance,
+    groundExtinction: installed.groundExtinction,
+    groundKey: installed.groundKey,
+    foregroundFill: installed.foregroundFill,
+    shadowProfile: installed.shadowProfile,
+  };
+  pipelineAudit.groundTextures = {
+    map: ground.material.map.colorSpace,
+    roughnessMap: ground.material.roughnessMap.colorSpace,
+    bumpMap: ground.material.bumpMap.colorSpace,
+  };
+  return installed;
+}
 function tuneMaterial(m,mesh){for(const slot of ['map','emissiveMap','normalMap','roughnessMap','metalnessMap','aoMap']){if(m[slot])pipelineAudit.textures.push({material:m.name,slot,colorSpace:m[slot].colorSpace,expected:['map','emissiveMap'].includes(slot)?'srgb':''})}
 const role=m.userData.web_role||m.name.replace('WEB_','');const rebuilt=rebuildPartMaterial(m,mesh);let n=rebuilt||m;
 if(rebuilt){}
@@ -144,8 +182,8 @@ async function model(){
   const [loaded,seams]=await Promise.all([
     modelDownload,
     loadPreparedSeams(signal).catch(()=>null),
-    loadWheelDetailTexture(),
-    loadWheelReflectionAtlas()
+    loadWheelDetailTexture(signal),
+    loadWheelReflectionAtlas(signal)
   ]);
   signal.throwIfAborted();
   performance.mark('hmi-vehicle-original-model-decoded');
