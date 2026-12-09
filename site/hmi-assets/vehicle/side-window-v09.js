@@ -53,7 +53,13 @@ export function prepareSideWindowsV09(root){
  root.traverse(mesh=>{
   if(mesh.isMesh&&mesh.userData.v08BodyOpticalPartition?.role==='retained_B_pillars_and_side_camera_lenses')sources.push(mesh);
  });
- if(sources.length!==2)throw Error('V09 expected one retained source draw in each MEDIUM/LOW LOD');
+ const expectedLevels=new Set();
+ root.traverse(node=>{if(/^LOD_(MEDIUM|LOW)$/.test(node.name))expectedLevels.add(node.name.slice(4));});
+ const actualLevels=sources.map(source=>source.parent.name.split('__')[0]);
+ if(!expectedLevels.size||actualLevels.length!==expectedLevels.size||
+  [...expectedLevels].some(level=>actualLevels.filter(actual=>actual===level).length!==1)){
+  throw Error('V09 expected one retained source draw per authored vehicle branch');
+ }
  const partitions=[];
  for(const mesh of sources){
   const source=mesh.geometry,region=source.getAttribute(ATTRIBUTE),index=source.index;

@@ -27,7 +27,13 @@ export async function prepareTailOpticsV09(root, readAsset = readVehicleAsset){
   g.setAttribute('tailNormalThicknessV09',new THREE.Float32BufferAttribute(thickness,1));g.setAttribute('tailExitNormalV09',new THREE.Float32BufferAttribute(normal,3));g.setAttribute('tailInterfaceValidV09',new THREE.Float32BufferAttribute(valid,1));
   const {packed,...meta}=record;const mediumKey=key.replace(/^LOW__/, 'MEDIUM__');meta.absorptionCalibrationMetres=data.records.find(r=>r.key===mediumKey)?.medianMetres??record.medianMetres;mesh.userData.tailClosedInterfaceV09=meta;audit.push(meta);
  }
- if(audit.length!==data.records.length)throw Error('V09 tail interface mesh count mismatch');
+ const expectedLevels=new Set();
+ root.traverse(node=>{if(/^LOD_(MEDIUM|LOW)$/.test(node.name))expectedLevels.add(node.name.slice(4));});
+ const expectedRecords=data.records.filter(record=>expectedLevels.has(record.key.split('__')[0]));
+ if(!expectedRecords.length||audit.length!==expectedRecords.length||
+  expectedRecords.some(record=>audit.filter(actual=>actual.key===record.key).length!==1)){
+  throw Error('V09 tail interface mesh count mismatch');
+ }
  const result={version:data.version,method:data.method,parts:audit,geometryChanged:false,addedDrawCalls:0,addedTextureBytes:0,LEDControlsChanged:false,unmatchedRays:'Explicit zero mask; measured median only for distance fallback, no invented exit normal correction',realTimeLimit:'Locally planar source-thickness approximation in layered raster transmission; not spectral path tracing'};
  prepared.set(root,result);return result;
 }

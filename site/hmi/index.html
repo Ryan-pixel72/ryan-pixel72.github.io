@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151518" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime.js?v=vehicle-startup-2" />
+    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime.js?v=vehicle-quality-1" />
     <link rel="icon" href="/runtime/media/zy-favicon-v1-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/runtime/media/zy-favicon-v1-180.png" sizes="180x180" />
     <title>智能座舱交互原型</title>
@@ -25,16 +25,14 @@
         }
         headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
         headLink({rel: "modulepreload", href: new URL("three-runtime.js", assetDirectory).href, fetchPriority: priority});
-        for (const name of ["vehicle-startup.glb.gz", "sky-startup.hdr.gz", "ibl-startup.rgbe.gz"]) {
-          headLink({rel: "preload", as: "fetch", crossOrigin: "anonymous", href: new URL(name, assetDirectory).href, fetchPriority: priority});
-        }
-        if (mode === "single" || mode === "dual") {
-          headLink({rel: "preload", as: "image", type: "image/avif", href: "/hmi-assets/bitmaps/purple-vehicle-preview.avif", fetchPriority: "low"});
-        }
+        const modelManifest = typeof DecompressionStream === "function" ? "model-approved.json" : "model.json";
+        headLink({rel: "preload", as: "fetch", crossOrigin: "anonymous", href: new URL(modelManifest, assetDirectory).href, fetchPriority: "low"});
+        const reference = mode === "single" ? "approved-vehicle-home" : mode === "dual" ? "purple-vehicle-preview" : "approved-vehicle-top-dark";
+        headLink({rel: "preload", as: "image", type: "image/avif", href: `/hmi-assets/bitmaps/${reference}.avif`, fetchPriority: "high"});
       }
     </script>
-    <link rel="stylesheet" href="/hmi/app.css?v=project-startup-3" />
-    <script type="module" src="/hmi/app.js?v=project-startup-3"></script>
+    <link rel="stylesheet" href="/hmi/app.css?v=vehicle-quality-1" />
+    <script type="module" src="/hmi/app.js?v=vehicle-quality-1"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>

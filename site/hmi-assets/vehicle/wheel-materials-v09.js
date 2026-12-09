@@ -32,7 +32,13 @@ export async function prepareWheelMaterialsV09(root, readAsset = readVehicleAsse
   mesh.userData.visual09WheelRegions={source:cache.sourceBlend,key,counts,sourceGeometryUnchanged:true};
   attributeBytes+=regions.byteLength;parts.push({mesh:mesh.name,key,vertices:regions.length,regions:counts,originalPositionIndexNormalUVUnchanged:true});
  });
- if(parts.length!==24)throw Error(`Expected 24 wheel metal primitives, found ${parts.length}`);
+ const expectedLevels=new Set();
+ root.traverse(node=>{if(/^LOD_(MEDIUM|LOW)$/.test(node.name))expectedLevels.add(node.name.slice(4));});
+ const expectedParts=cache.entries.filter(entry=>expectedLevels.has(entry.key.split('/')[0]));
+ if(!expectedParts.length||parts.length!==expectedParts.length||
+  expectedParts.some(entry=>parts.filter(part=>part.key===entry.key).length!==1)){
+  throw Error('Missing original wheel metal primitives');
+ }
  latest={version:VERSION,source:cache.sourceBlend,parts,attributeBytes,extraDrawCalls:0,extraTextureBytes:0,extraTriangles:0};return latest;
 }
 export function inspectWheelMaterialsV09(){return latest?structuredClone(latest):null}
