@@ -2,7 +2,7 @@ const artworkDirectory = "/runtime/media/project-hd/";
 const artworkSelector = ".project-atlas-art:not([data-project-hd-bypass])";
 const catalogElement = document.querySelector("[data-project-hd-artwork]");
 
-if (catalogElement && typeof IntersectionObserver === "function") {
+if (catalogElement) {
   loadGalleryArtwork(JSON.parse(catalogElement.textContent));
 }
 
@@ -11,19 +11,20 @@ function loadGalleryArtwork(catalog) {
   const approaching = new Map();
   const originals = new Map();
   const registered = new Set();
+  const byElement = new WeakMap();
   let frame = 0;
   let pending = 0;
   let approachingPending = false;
   let atlasReady = false;
 
-  // Give the existing overview preload the first paint. One low-priority
-  // replacement may already establish its request during that transfer.
+  // Start visible HD requests while the atlas is still in flight. Let the
+  // browser prioritize the preload, then open more slots once it arrives.
   const isAtlas = ({ name }) => name.startsWith(location.origin + "/runtime/media/project-previews/");
   const revealHdQueue = () => {
     atlasReady = true;
     schedule();
   };
-  if (performance.getEntriesByType("resource").some(isAtlas)) {
+  if (performance.getEntriesByType?.("resource")?.some(isAtlas)) {
     revealHdQueue();
   } else {
     // Keep the visible queue usable even if the overview fails to load.
@@ -35,7 +36,7 @@ function loadGalleryArtwork(catalog) {
         observer.disconnect();
         revealHdQueue();
       });
-      observer.observe({ type: "resource", buffered: true });
+      try { observer.observe({ type: "resource", buffered: true }); } catch { observer.disconnect(); }
     }
   }
 
@@ -45,16 +46,20 @@ function loadGalleryArtwork(catalog) {
 
   function observeCandidates(entries, collection) {
     for (const { isIntersecting, target, intersectionRect } of entries) {
-      if (isIntersecting) collection.set(target, intersectionRect.width * intersectionRect.height);
+      if (isIntersecting && registered.has(target)) collection.set(target, intersectionRect.width * intersectionRect.height);
       else collection.delete(target);
     }
     schedule();
   }
 
-  const visibleObserver = new IntersectionObserver(entries => observeCandidates(entries, viewport), {
+  // Older embedded WebKit has no IntersectionObserver. Use measured rects
+  // there too so the atlas can always upgrade to the full-resolution image.
+  const measured = typeof IntersectionObserver !== "function";
+  const manual = { observe() {}, unobserve() {} };
+  const visibleObserver = measured ? manual : new IntersectionObserver(entries => observeCandidates(entries, viewport), {
     threshold: [0, 0.2, 0.5, 0.8],
   });
-  const nearObserver = new IntersectionObserver(entries => observeCandidates(entries, approaching), {
+  const nearObserver = measured ? manual : new IntersectionObserver(entries => observeCandidates(entries, approaching), {
     rootMargin: "140px 110px",
   });
 
@@ -71,9 +76,11 @@ function loadGalleryArtwork(catalog) {
         variants: [...variants.map(([size, file]) => ({ size, url: artworkDirectory + file })), { size: nativeSize, url: source }],
         elements: new Set(),
         failed: new Set(),
+        retried: new Set(),
       };
       originals.set(source, record);
     }
+    byElement.set(art, record);
     record.elements.add(art);
     registered.add(art);
     if (record.loaded) display(art, record.loaded);
@@ -83,7 +90,8 @@ function loadGalleryArtwork(catalog) {
 
   function unregister(art) {
     if (!registered.delete(art)) return;
-    originals.get(art.closest("a[href]")?.getAttribute("href"))?.elements.delete(art);
+    byElement.get(art)?.elements.delete(art);
+    byElement.delete(art);
     visibleObserver.unobserve(art);
     nearObserver.unobserve(art);
     viewport.delete(art);
@@ -106,12 +114,14 @@ function loadGalleryArtwork(catalog) {
     const isViewport = elements === viewport;
     for (const [art, area] of elements) {
       if (!area || !art.isConnected) continue;
-      const record = originals.get(art.closest("a[href]")?.getAttribute("href"));
+      const record = byElement.get(art);
+      if (!record) continue;
+      if (record.pending || record.loaded?.size === record.variants[record.variants.length - 1].size) continue;
       const rect = art.getBoundingClientRect();
       // Use actual projected dimensions, including the wall perspective, before
       // choosing a lossless rendition at or above the visible device pixels.
       const devicePixels = Math.ceil(Math.max(rect.width, rect.height) * devicePixelRatio);
-      const required = Math.min(devicePixels, record.variants.at(-1).size);
+      const required = Math.min(devicePixels, record.variants[record.variants.length - 1].size);
       if (!required || (record.loaded && record.loaded.size >= required)
         || !record.variants.some(variant => variant.size >= required && !record.failed.has(variant.url))) continue;
 
@@ -137,7 +147,7 @@ function loadGalleryArtwork(catalog) {
     if (!image) return false;
 
     const loader = new Image();
-    loader.fetchPriority = speculative || !atlasReady ? "low" : "auto";
+    loader.fetchPriority = speculative ? "low" : "high";
     let ready;
     if (typeof loader.decode !== "function") {
       ready = new Promise((resolve, reject) => {
@@ -154,7 +164,15 @@ function loadGalleryArtwork(catalog) {
       record.loaded = image;
       record.elements.forEach(art => display(art, image));
     }).catch(() => {
+      // Do not permanently strand a tile on its atlas after a brief outage.
       record.failed.add(image.url);
+      if (!record.retried.has(image.url)) {
+        record.retried.add(image.url);
+        setTimeout(() => {
+          record.failed.delete(image.url);
+          schedule();
+        }, 900);
+      }
     }).finally(() => {
       record.pending = false;
       pending -= 1;
@@ -166,13 +184,22 @@ function loadGalleryArtwork(catalog) {
 
   function update() {
     frame = 0;
-    if (document.hidden) return;
+    if (document.hidden || navigator.onLine === false) return;
+    if (measured) {
+      viewport.clear();
+      for (const art of registered) {
+        const r = art.getBoundingClientRect();
+        const w = Math.min(innerWidth, r.right) - Math.max(0, r.left);
+        const h = Math.min(innerHeight, r.bottom) - Math.max(0, r.top);
+        if (w > 0 && h > 0) viewport.set(art, w * h);
+      }
+    }
     const connection = navigator.connection;
     const conservative = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType);
-    const limit = atlasReady ? (conservative ? 2 : 6) : 1;
+    const limit = conservative ? 2 : (atlasReady ? 8 : 4);
     const onscreen = requestedArtwork(viewport);
     const prominent = onscreen.filter(candidate => candidate.prominent);
-    for (const candidate of prominent.length ? prominent : onscreen) {
+    for (const candidate of [...prominent, ...onscreen.filter(candidate => !candidate.prominent)]) {
       if (pending >= limit) break;
       request(candidate, false);
     }
@@ -191,6 +218,16 @@ function loadGalleryArtwork(catalog) {
     }
   }).observe(document.querySelector("main"), { childList: true, subtree: true });
 
+  window.addEventListener("online", () => {
+    for (const record of originals.values()) {
+      record.failed.clear();
+      record.retried.clear();
+    }
+    schedule();
+  });
+  if (measured) window.addEventListener("scroll", schedule, { capture: true, passive: true });
+  window.addEventListener("pageshow", schedule);
+  schedule();
   window.addEventListener("resize", schedule, { passive: true });
   document.addEventListener("visibilitychange", schedule);
   document.addEventListener("focusin", schedule);
@@ -198,8 +235,9 @@ function loadGalleryArtwork(catalog) {
   navigator.connection?.addEventListener?.("change", schedule);
   // Perspective and hover can enlarge a card without a layout resize.
   if (document.querySelector("[data-project-atlas-wall]")) {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     window.setInterval(() => {
-      if (viewport.size && !document.hidden) schedule();
+      if (viewport.size && !document.hidden && !motion.matches) schedule();
     }, 500);
   }
 }

@@ -131,7 +131,9 @@ async function download(url, signal, priority, expectedBytes) {
       interrupted.delete(url);
       const bytes = await response.arrayBuffer();
       reportBytes(url, expectedBytes ?? bytes.byteLength);
-      if (expectedBytes === undefined) remember(cache, url, bytes);
+      // Fetch has removed HTTP compression. Compare the decoded payload
+      // against the manifest, not the encoded Content-Length header.
+      if (expectedBytes === undefined || expectedBytes === bytes.byteLength) remember(cache, url, bytes);
       return bytes;
     }
     if (!record.received) {
@@ -177,6 +179,20 @@ async function download(url, signal, priority, expectedBytes) {
 async function downloadWithRetry(url, signal, priority, expectedBytes) {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     requireActive(signal);
+    if (navigator.onLine === false && attempt > 0) {
+      await new Promise(resolve => {
+        const resume = () => {
+          clearTimeout(timeout);
+          window.removeEventListener('online', resume);
+          signal?.removeEventListener('abort', resume);
+          resolve();
+        };
+        const timeout = setTimeout(resume, 15000);
+        window.addEventListener('online', resume);
+        signal?.addEventListener('abort', resume, { once: true });
+      });
+      requireActive(signal);
+    }
     const controller = new AbortController();
     const abort = () => controller.abort(signal?.reason);
     signal?.addEventListener('abort', abort, { once: true });
