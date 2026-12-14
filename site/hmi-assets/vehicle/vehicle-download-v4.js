@@ -3,7 +3,33 @@ const cacheName = 'portfolio-cockpit-vehicle-exact-v2';
 const interrupted = new Map();
 const active = new Map();
 const receivedByName = new Map();
-let lastNetworkProgress = 0;
+// Only network misses use a slot. Reading all cached parts in parallel is
+// important on repeat visits. Avoid starving smaller optics files and opening
+// a dozen competing streams on a single mobile connection.
+let inFlight = 0;
+const queue = [];
+function pump() {
+  while (inFlight < 4 && queue.length) {
+    const job = queue.shift();
+    job.signal?.removeEventListener('abort', job.abort);
+    inFlight++;
+    job.resolve();
+  }
+}
+function acquire(signal) {
+  requireActive(signal);
+  return new Promise((resolve, reject) => {
+    const job = { signal, resolve, abort() {
+      const index = queue.indexOf(job);
+      if (index < 0) return;
+      queue.splice(index, 1);
+      reject(signal.reason ?? new DOMException('Request cancelled', 'AbortError'));
+    }};
+    queue.push(job);
+    signal?.addEventListener('abort', job.abort, { once: true });
+    pump();
+  });
+}
 let cachePromise;
 
 async function readCacheWithinBudget(pending) {
@@ -46,7 +72,7 @@ export async function hasCachedVehicleAssets(names) {
 
 function reportBytes(url, bytes) {
   receivedByName.set(url.slice(url.lastIndexOf('/') + 1), bytes);
-  lastNetworkProgress = performance.now();
+
 }
 
 export async function decodeVehicleGzip(buffer) {
@@ -99,15 +125,7 @@ function rangeMatches(response, record, expectedBytes) {
     (!record.etag || response.headers.get('ETag') === record.etag);
 }
 
-async function download(url, signal, priority, expectedBytes) {
-  const cache = await assetCache();
-  const stored = await cachedBytes(cache, url, expectedBytes);
-  requireActive(signal);
-  if (stored) {
-    reportBytes(url, stored.byteLength);
-    return stored;
-  }
-
+async function download(url, signal, priority, expectedBytes, cache, progress) {
   const startFresh = () => ({ chunks: [], received: 0, total: expectedBytes });
   let record = interrupted.get(url) ?? startFresh();
   try {
@@ -153,6 +171,7 @@ async function download(url, signal, priority, expectedBytes) {
         if (done) break;
         record.chunks.push(value);
         record.received += value.byteLength;
+        progress();
         reportBytes(url, record.received);
       }
     } finally {
@@ -181,6 +200,14 @@ async function download(url, signal, priority, expectedBytes) {
 }
 
 async function downloadWithRetry(url, signal, priority, expectedBytes) {
+  const cache = await assetCache();
+  const stored = await cachedBytes(cache, url, expectedBytes);
+  requireActive(signal);
+  if (stored) {
+    reportBytes(url, stored.byteLength);
+    return stored;
+  }
+
   for (let attempt = 0; attempt < 2; attempt += 1) {
     requireActive(signal);
     if (navigator.onLine === false && attempt > 0) {
@@ -197,20 +224,24 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
       });
       requireActive(signal);
     }
+    await acquire(signal);
     const controller = new AbortController();
     const abort = () => controller.abort(signal?.reason);
     signal?.addEventListener('abort', abort, { once: true });
-    const started = performance.now();
+    // Give a resumed request a longer window. Never count time spent in
+    // the queue, background tab or cache lookup against the network.
+    let lastByte = performance.now();
+    const progress = () => { lastByte = performance.now(); };
     let stalled = false;
-    // Avoid disrupting a healthy slow connection. Retry a stalled transfer
-    // only after all active vehicle downloads have stopped making progress.
     const watchdog = setInterval(() => {
-      if (globalThis.document?.hidden || performance.now() - Math.max(started, lastNetworkProgress) < 12000) return;
+      if (globalThis.document?.hidden) progress();
+      if (performance.now() - lastByte < (attempt ? 60000 : 30000)) return;
       stalled = true;
       controller.abort();
     }, 1000);
     try {
-      return await download(url, controller.signal, attempt ? 'auto' : priority, expectedBytes);
+      requireActive(signal);
+      return await download(url, controller.signal, attempt ? 'auto' : priority, expectedBytes, cache, progress);
     } catch (error) {
       requireActive(signal);
       const transient = stalled || error.retryable || error.name === 'TypeError' || error.name === 'NetworkError';
@@ -220,6 +251,8 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
       }
     } finally {
       clearInterval(watchdog);
+      inFlight--;
+      pump();
       signal?.removeEventListener('abort', abort);
     }
   }

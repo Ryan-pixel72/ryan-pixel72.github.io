@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151518" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime-v7.js" />
+    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime-v8.js" />
     <link rel="icon" href="/runtime/media/zy-favicon-v1-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/runtime/media/zy-favicon-v1-180.png" sizes="180x180" />
     <title>智能座舱交互原型</title>
@@ -23,7 +23,7 @@
         function preloadVehicle(foreground) {
           transferRequested = true;
           foregroundRequested ||= foreground;
-          transferModule ??= import("/hmi-assets/vehicle/vehicle-transfer-runtime-v7.js");
+          transferModule ??= import("/hmi-assets/vehicle/vehicle-transfer-runtime-v8.js");
           transferModule.then(({ prepareVehicleTransfer }) => {
             if (transferRequested) prepareVehicleTransfer(foregroundRequested);
           }).catch(() => {});
@@ -42,7 +42,7 @@
             if (origin !== location.origin || source !== window.parent) return;
             if (data === "hmi:warm-head" && !transferRequested) {
               warmHead = true;
-              transferModule ??= import("/hmi-assets/vehicle/vehicle-transfer-runtime-v7.js");
+              transferModule ??= import("/hmi-assets/vehicle/vehicle-transfer-runtime-v8.js");
               transferModule.then(module => {
                 if (warmHead && !transferRequested) module.warmVehicleHead(() => {
                   if (warmHead && !transferRequested && !document.hidden)
@@ -73,7 +73,8 @@
         headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
         headLink({rel: "modulepreload", href: new URL("three-runtime.js?v=vehicle-speed-6", assetDirectory).href, fetchPriority: priority});
         if (typeof WebGL2RenderingContext !== "undefined") {
-          headLink({rel: "modulepreload", href: new URL("vehicle-transfer-runtime-v7.js", assetDirectory).href, fetchPriority: "low"});
+          headLink({rel: "modulepreload", href: new URL("vehicle-download-v4.js?v=8", assetDirectory).href, fetchPriority: priority});
+          headLink({rel: "modulepreload", href: new URL("vehicle-transfer-runtime-v8.js", assetDirectory).href, fetchPriority: "low"});
         }
         const reference = mode === "single" ? "approved-vehicle-home" : mode === "dual" ? "purple-vehicle-preview" : "approved-vehicle-top-dark";
         headLink({rel: "preload", as: "image", type: "image/avif", href: `/hmi-assets/bitmaps/${reference}.avif`, fetchPriority: "high"});
