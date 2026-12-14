@@ -84,6 +84,30 @@ a { color: inherit; }
   .project-preview-site-nav nav { gap: 4px 16px; }
 }
 
+.project-contact {
+  width: min(360px, calc(100vw - 32px));
+  padding: 26px;
+  background: #111;
+  color: white;
+  border: 1px solid #ffffff38;
+  border-radius: 20px;
+  font: 16px/1.6 MiSans, "PingFang SC", system-ui, sans-serif;
+}
+.project-contact:not([open]) { display: none; }
+.project-contact::backdrop { background: #000a; }
+.project-contact form { display: flex; justify-content: space-between; align-items: center; }
+.project-contact button {
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: #ddd;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.project-contact small { display: block; color: #aaa; margin: 18px 0 4px; }
+.project-contact a { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; text-underline-offset: 4px; }
+
 .personal-project-detail-page {
   --project-detail-line: #363636;
   --project-detail-muted: #b8b8b8;
@@ -456,7 +480,7 @@ body:has(.project-gallery:hover) .cursor-wrap {
 <header class="project-preview-site-nav">
   <a class="project-preview__brand" href="/">Zhu Yan's Visual Works</a>
   <nav aria-label="作品集导航">
-    <a href="/careers/">工作履历</a><a href="/insights/">项目经历</a><a href="/#page-bottom">联系我吧</a>
+    <a href="/careers/">工作履历</a><a href="/insights/">项目经历</a><a data-contact href="mailto:www.zhuyan321@qq.com" aria-haspopup="dialog">联系我吧</a>
     <a href="#page-top" data-project-preview-top hidden>↑ 返回顶部</a>
   </nav>
 </header>
@@ -650,10 +674,46 @@ body:has(.project-gallery:hover) .cursor-wrap {
 
 </main>
 <footer class="project-preview-site-footer">
-  <a href="/">首页</a><a href="/insights/">项目经历</a><a href="/careers/">工作履历</a><a href="/#page-bottom">联系我吧</a>
+  <a href="/">首页</a><a href="/insights/">项目经历</a><a href="/careers/">工作履历</a><a data-contact href="mailto:www.zhuyan321@qq.com" aria-haspopup="dialog">联系我吧</a>
   <a href="#page-top">↑ 返回顶部</a>
 </footer>
+<dialog class="project-contact" aria-labelledby="contact-heading">
+  <form method="dialog"><strong id="contact-heading">联系我吧</strong><button autofocus>关闭</button></form>
+  <small>邮箱</small>
+  <a href="mailto:www.zhuyan321@qq.com">www.zhuyan321@qq.com</a>
+  <button type="button" data-copy-email>复制邮箱</button>
+  <small>联系电话</small>
+  <a href="tel:18605175440">18605175440</a>
+</dialog>
 <script>
+  const contact = document.querySelector('.project-contact');
+  const copy = contact.querySelector('[data-copy-email]');
+  if (typeof contact.showModal === 'function') {
+    document.querySelectorAll('[data-contact]').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      copy.textContent = '复制邮箱';
+      contact.showModal();
+    }));
+    contact.addEventListener('click', event => {
+      if (event.target !== contact) return;
+      const {left, right, top, bottom} = contact.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) contact.close();
+    });
+    copy.addEventListener('click', async () => {
+      const email = contact.querySelector('a');
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        copy.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = '邮箱已选中，请手动复制';
+      }
+    });
+  }
   const backToTop = document.querySelector('[data-project-preview-top]');
   const syncBackToTop = () => { backToTop.hidden = window.scrollY < 120; };
   window.addEventListener('scroll', syncBackToTop, { passive: true });

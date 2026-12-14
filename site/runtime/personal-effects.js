@@ -23330,7 +23330,12 @@ const Vs = (i) => {
   );
   t && ((a = t.__personalIntroBoundaryObserver) == null || a.disconnect(), t.remove()), e == null || e.style.removeProperty("--personal-intro-overlap-height");
   const n = i.querySelector(".home-intro-thumb img");
-  n && (n.src = "/runtime/media/portfolio-hmi-cockpit-unbranded-v2.png", n.removeAttribute("srcset"), n.removeAttribute("sizes"), n.setAttribute("width", "3200"), n.setAttribute("height", "1811"), n.loading = "lazy", n.decoding = "async", n.alt = "智能座舱 HMI 设计系统与驾驶舱体验", (c = n.closest(".home-intro-thumb")) == null || c.classList.add("personal-hmi-cockpit-thumb"));
+  if (n) {
+    const l = "/runtime/media/portfolio-hmi-cockpit-unbranded-v2.png", d = () => {
+      n.src = l;
+    };
+    n.addEventListener("error", d, { once: !0 }), n.complete && !n.naturalWidth && d(), n.removeAttribute("srcset"), n.removeAttribute("sizes"), n.setAttribute("width", "3200"), n.setAttribute("height", "1811"), n.loading = "lazy", n.decoding = "async", n.alt = "智能座舱 HMI 设计系统与驾驶舱体验", (c = n.closest(".home-intro-thumb")) == null || c.classList.add("personal-hmi-cockpit-thumb");
+  }
   const r = i.querySelector(".home-intro-title .heading");
   if (r) {
     const l = document.createElement("span");
@@ -24400,7 +24405,9 @@ const Vs = (i) => {
   `, document.body.append(a);
   const c = a.querySelector(
     ".portfolio-car-camera-sequence"
-  ), l = Gg(c), d = document.createElement("div");
+  );
+  let l;
+  const d = document.createElement("div");
   d.className = "portfolio-route-car", d.setAttribute("aria-hidden", "true"), d.innerHTML = `
     <div class="portfolio-route-car-entry-layer">
       <div class="portfolio-car-headlight-fx portfolio-car-headlight-fx--route">
@@ -24427,7 +24434,14 @@ const Vs = (i) => {
       a.remove(), window.__personalCarHandoff = null;
       return;
     }
-    const v = window.innerWidth, A = window.innerHeight, U = i.getBoundingClientRect().top + window.scrollY, D = Math.max(
+    const v = window.innerWidth, A = window.innerHeight;
+    if (v <= 767) {
+      f.raf = window.requestAnimationFrame(p), f.lastFrameTime = null;
+      return;
+    }
+    const O = i.getBoundingClientRect();
+    !l && window.scrollY > 24 && O.top < A * 6 && O.bottom > -A * 2 && (f.cameraSequence = l = Gg(c));
+    const U = O.top + window.scrollY, D = Math.max(
       1,
       i.offsetHeight - A
     ), q = Kr(
@@ -24485,7 +24499,7 @@ const Vs = (i) => {
       pt
     ) / 0.92, Se = Math.max(1, Ne * 0.1689), Le = (P - me) * H, rt = (tt - P) * L, ke = (ee - (tt + Ne * 0.5)) * de, Ke = (Le + rt + ke) / (Math.PI * Se) * 360, gt = 1 - T, Mt = it * gt, Ie = B * (1 - ae);
     u("--portfolio-scene-opacity", String(B));
-    const yt = Wt(ie, 0, 0.045) * (l.isReady() ? 1 : 0);
+    const yt = Wt(ie, 0, 0.045) * (l != null && l.isReady() ? 1 : 0);
     u(
       "--portfolio-side-opacity",
       String(Ie * (1 - yt))
@@ -24534,7 +24548,7 @@ const Vs = (i) => {
     ), u(
       "--portfolio-transition-width",
       `${pe}px`
-    ), l.render(ie, pe, -Ke), u(
+    ), l == null || l.render(ie, pe, -Ke), u(
       "--portfolio-ramp-hinge-x",
       `${ce}px`
     ), u(
