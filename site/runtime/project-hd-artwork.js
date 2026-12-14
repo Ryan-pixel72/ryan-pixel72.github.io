@@ -52,9 +52,10 @@ function loadGalleryArtwork(catalog) {
     schedule();
   }
 
-  // Older embedded WebKit has no IntersectionObserver. Use measured rects
-  // there too so the atlas can always upgrade to the full-resolution image.
-  const measured = typeof IntersectionObserver !== "function";
+  // WebKit can report zero intersection for visible descendants of a
+  // perspective-transformed track. Use its projected screen coordinates.
+  const wall = document.querySelector("[data-project-atlas-wall]");
+  const measured = !!wall || typeof IntersectionObserver !== "function";
   const manual = { observe() {}, unobserve() {} };
   const visibleObserver = measured ? manual : new IntersectionObserver(entries => observeCandidates(entries, viewport), {
     threshold: [0, 0.2, 0.5, 0.8],
@@ -187,11 +188,16 @@ function loadGalleryArtwork(catalog) {
     if (document.hidden || navigator.onLine === false) return;
     if (measured) {
       viewport.clear();
+      approaching.clear();
       for (const art of registered) {
+        const record = byElement.get(art);
+        if (record.loaded?.size === record.variants[record.variants.length - 1].size) continue;
         const r = art.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
         const w = Math.min(innerWidth, r.right) - Math.max(0, r.left);
         const h = Math.min(innerHeight, r.bottom) - Math.max(0, r.top);
         if (w > 0 && h > 0) viewport.set(art, w * h);
+        else if (w > -110 && h > -140) approaching.set(art, r.width * r.height);
       }
     }
     const connection = navigator.connection;
@@ -225,7 +231,16 @@ function loadGalleryArtwork(catalog) {
     }
     schedule();
   });
-  if (measured) window.addEventListener("scroll", schedule, { capture: true, passive: true });
+  if (measured) {
+    let scrollTimer;
+    window.addEventListener("scroll", () => {
+      if (scrollTimer) return;
+      scrollTimer = setTimeout(() => {
+        scrollTimer = 0;
+        schedule();
+      }, 80);
+    }, { capture: true, passive: true });
+  }
   window.addEventListener("pageshow", schedule);
   schedule();
   window.addEventListener("resize", schedule, { passive: true });
@@ -234,10 +249,12 @@ function loadGalleryArtwork(catalog) {
   document.addEventListener("pointerover", schedule, { passive: true });
   navigator.connection?.addEventListener?.("change", schedule);
   // Perspective and hover can enlarge a card without a layout resize.
-  if (document.querySelector("[data-project-atlas-wall]")) {
+  if (wall) {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     window.setInterval(() => {
-      if (viewport.size && !document.hidden && !motion.matches) schedule();
+      if (document.hidden || motion.matches) return;
+      const bounds = wall.getBoundingClientRect();
+      if (bounds.bottom > 0 && bounds.top < innerHeight) schedule();
     }, 500);
   }
 }
