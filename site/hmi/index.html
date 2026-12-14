@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151518" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime.js?v=vehicle-speed-4" />
+    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime.js?v=vehicle-speed-5" />
     <link rel="icon" href="/runtime/media/zy-favicon-v1-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/runtime/media/zy-favicon-v1-180.png" sizes="180x180" />
     <title>智能座舱交互原型</title>
-    <script type="importmap">{"imports":{"three":"/hmi-assets/vehicle/three-runtime.js?v=vehicle-speed-4","three/addons/":"/hmi-assets/vehicle/addons/"}}</script>
+    <script type="importmap">{"imports":{"three":"/hmi-assets/vehicle/three-runtime.js?v=vehicle-speed-5","three/addons/":"/hmi-assets/vehicle/addons/"}}</script>
     <script>
       const params = new URLSearchParams(location.search);
       const mode = params.get("mode") || "triple";
@@ -23,7 +23,7 @@
         function preloadVehicle(foreground) {
           transferRequested = true;
           foregroundRequested ||= foreground;
-          transferModule ??= import("/hmi-assets/vehicle/vehicle-transfer-runtime-v4.js");
+          transferModule ??= import("/hmi-assets/vehicle/vehicle-transfer-runtime-v5.js");
           transferModule.then(({ prepareVehicleTransfer }) => {
             if (transferRequested) prepareVehicleTransfer(foregroundRequested);
           }).catch(() => {});
@@ -35,8 +35,19 @@
         }
         window.addEventListener("hmi:cancel-vehicle-preload", cancelVehiclePreload);
         if (warming) {
+          // Only desktop users who linger over a visible cockpit get an early
+          // geometry transfer. No full model, GPU context or mobile speculation.
+          let warmHead = false;
           window.addEventListener("message", ({ origin, source, data }) => {
             if (origin !== location.origin || source !== window.parent) return;
+            if (data === "hmi:warm-head" && !transferRequested) {
+              warmHead = true;
+              transferModule ??= import("/hmi-assets/vehicle/vehicle-transfer-runtime-v5.js");
+              transferModule.then(module => {
+                if (warmHead && !transferRequested) module.warmVehicleHead();
+              }).catch(() => {});
+            }
+            if (data === "hmi:cancel-vehicle-preload") warmHead = false;
             if (data === "hmi:preload-vehicle") preloadVehicle(false);
             if (data === "hmi:start-vehicle-download") preloadVehicle(true);
             if (data === "hmi:cancel-vehicle-preload") cancelVehiclePreload();
@@ -54,9 +65,9 @@
           document.head.append(Object.assign(document.createElement("link"), attributes));
         }
         headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
-        headLink({rel: "modulepreload", href: new URL("three-runtime.js?v=vehicle-speed-4", assetDirectory).href, fetchPriority: priority});
+        headLink({rel: "modulepreload", href: new URL("three-runtime.js?v=vehicle-speed-5", assetDirectory).href, fetchPriority: priority});
         if (typeof WebGL2RenderingContext !== "undefined") {
-          headLink({rel: "modulepreload", href: new URL("vehicle-transfer-runtime-v4.js", assetDirectory).href, fetchPriority: "low"});
+          headLink({rel: "modulepreload", href: new URL("vehicle-transfer-runtime-v5.js", assetDirectory).href, fetchPriority: "low"});
         }
         const reference = mode === "single" ? "approved-vehicle-home" : mode === "dual" ? "purple-vehicle-preview" : "approved-vehicle-top-dark";
         headLink({rel: "preload", as: "image", type: "image/avif", href: `/hmi-assets/bitmaps/${reference}.avif`, fetchPriority: "high"});
@@ -103,8 +114,8 @@
     });
   })();
 </script>
-    <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-4" />
-    <script type="module" src="/hmi/app.js?v=vehicle-speed-4"></script>
+    <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-5" />
+    <script type="module" src="/hmi/app.js?v=vehicle-speed-5"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>
