@@ -33,8 +33,12 @@ export async function hasCachedVehicleAssets(names) {
   try {
     const cache = await assetCache();
     if (!cache) return false;
-    const matches = await readCacheWithinBudget(Promise.all(names.map(name => cache.match(new URL(name, directory)))));
-    return Boolean(matches?.every(Boolean));
+    // Enumerate request keys only. Reading a Response for each part would
+    // open the full model twice before the renderer has asked for its bytes.
+    const keys = await readCacheWithinBudget(cache.keys());
+    if (!keys) return false;
+    const present = new Set(keys.map(key => key.url));
+    return names.every(name => present.has(new URL(name, directory).href));
   } catch {
     return false;
   }
