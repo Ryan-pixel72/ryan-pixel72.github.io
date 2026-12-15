@@ -2062,7 +2062,7 @@ const Ht = (t) => {
     const c = "/runtime/media/portfolio-hmi-cockpit-unbranded-v2.png", p = () => {
       r.removeAttribute("srcset"), r.removeAttribute("sizes"), r.src = c;
     };
-    r.addEventListener("error", p, { once: !0 }), r.complete && !r.naturalWidth && p(), r.setAttribute("width", "3200"), r.setAttribute("height", "1811"), r.loading = "lazy", r.decoding = "async", r.alt = "智能座舱 HMI 设计系统与驾驶舱体验", (d = r.closest(".home-intro-thumb")) == null || d.classList.add("personal-hmi-cockpit-thumb");
+    r.addEventListener("error", p, { once: !0 }), r.complete && !r.naturalWidth && p(), r.setAttribute("width", "3200"), r.setAttribute("height", "1811"), r.loading = "eager", r.decoding = "async", r.alt = "智能座舱 HMI 设计系统与驾驶舱体验", (d = r.closest(".home-intro-thumb")) == null || d.classList.add("personal-hmi-cockpit-thumb");
   }
   const n = t.querySelector(".home-intro-title .heading");
   if (n) {
@@ -2679,7 +2679,7 @@ const to = () => {
       return;
     }
     const l = t.getBoundingClientRect();
-    !c && window.scrollY > 24 && l.top < U * 6 && l.bottom > -U * 2 && (h.cameraSequence = c = Sn(d));
+    !c && window.scrollY > 24 && l.top < U * 2 && l.bottom > -U * 2 && (h.cameraSequence = c = Sn(d));
     const be = l.top + window.scrollY, X = Math.max(1, t.offsetHeight - U), ce = Rt((window.scrollY - be) / X);
     if (c == null || c.prepare(ce), h.visualProgress === null || h.lastFrameTime === null)
       h.visualProgress = ce;
