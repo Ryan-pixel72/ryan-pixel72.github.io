@@ -20,6 +20,11 @@ const publicSite = globalThis.location?.hostname === 'ryan-pixel72.github.io';
 let originSlots = publicSite ? 2 : 4;
 let slowOrigin = false;
 let mirrorBusy = 0;
+// Share a full cold start across two hosts. Each file still downloads just
+// once. Expand the secondary lane only after a verified response or measured
+// progress. Keep single-file warming and cache hits on the original path.
+let mirrorSlots = 1;
+let mirrorProven = false;
 let mirrorFailed = false;
 
 async function checkMirror(bytes, digest) {
@@ -39,14 +44,14 @@ let inFlight = 0;
 const queue = [];
 function pump() {
   while (queue.length) {
-    // Leave existing downloads alone. Only on a measured slow origin can
-    // the mirror start a queued part in its own slot.
-    const canOffload = slowOrigin && !mirrorFailed && mirrorBusy < 1;
+    const canOffload = !mirrorFailed && mirrorBusy < mirrorSlots &&
+      (slowOrigin || mirrorProven || (originSlots === 2 && inFlight >= originSlots));
     const index = inFlight < originSlots ? 0 : canOffload ? queue.findIndex(job => job.mirror) : -1;
     if (index < 0) return;
     const [job] = queue.splice(index, 1);
     job.signal?.removeEventListener('abort', job.abort);
-    const mirror = job.mirror && !mirrorFailed && mirrorBusy < 1 && (slowOrigin || job.retry);
+    const mirror = job.mirror && !mirrorFailed && mirrorBusy < mirrorSlots &&
+      (job.retry || inFlight >= originSlots || (slowOrigin && mirrorProven && mirrorBusy < inFlight));
     if (mirror) mirrorBusy++;
     else inFlight++;
     job.resolve(mirror);
@@ -290,6 +295,10 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
       if (globalThis.document?.hidden) { progress(); return; }
       const elapsed = performance.now() - started;
       const transferred = (receivedByName.get(name) ?? 0) - initial;
+      if (mirror && mirrorSlots === 1 && elapsed > 900 && transferred > 350000) {
+        mirrorSlots = 2;
+        pump();
+      }
       if (!mirror && originSlots === 2 && !slowOrigin && transferred >= elapsed * 2000) {
         originSlots = 4;
         pump();
@@ -306,7 +315,12 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
     }, 1000);
     try {
       requireActive(signal);
-      return await download(url, controller.signal, attempt ? 'auto' : priority, expectedBytes, cache, progress, mirror);
+      const bytes = await download(url, controller.signal, attempt ? 'auto' : priority, expectedBytes, cache, progress, mirror);
+      if (mirror) {
+        mirrorProven = true;
+        mirrorSlots = 2;
+      }
+      return bytes;
     } catch (error) {
       requireActive(signal);
       if (mirror) {
