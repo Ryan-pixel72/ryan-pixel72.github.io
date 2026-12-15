@@ -1,4 +1,4 @@
-function tr(c) {
+function ar(c) {
   return c && c.__esModule && Object.prototype.hasOwnProperty.call(c, "default") ? c.default : c;
 }
 var ks = { exports: {} }, b0 = {};
@@ -12,7 +12,7 @@ var ks = { exports: {} }, b0 = {};
  * LICENSE file in the root directory of this source tree.
  */
 var F8;
-function ar() {
+function nr() {
   if (F8) return b0;
   F8 = 1;
   var c = Symbol.for("react.transitional.element"), r = Symbol.for("react.fragment");
@@ -34,10 +34,10 @@ function ar() {
   return b0.Fragment = r, b0.jsx = u, b0.jsxs = u, b0;
 }
 var Y8;
-function nr() {
-  return Y8 || (Y8 = 1, ks.exports = ar()), ks.exports;
+function ir() {
+  return Y8 || (Y8 = 1, ks.exports = nr()), ks.exports;
 }
-var l = nr(), Ms = { exports: {} }, be = {};
+var l = ir(), Ms = { exports: {} }, be = {};
 /**
  * @license React
  * react.production.js
@@ -48,7 +48,7 @@ var l = nr(), Ms = { exports: {} }, be = {};
  * LICENSE file in the root directory of this source tree.
  */
 var V8;
-function ir() {
+function lr() {
   if (V8) return be;
   V8 = 1;
   var c = Symbol.for("react.transitional.element"), r = Symbol.for("react.portal"), u = Symbol.for("react.fragment"), o = Symbol.for("react.strict_mode"), f = Symbol.for("react.profiler"), h = Symbol.for("react.consumer"), p = Symbol.for("react.context"), y = Symbol.for("react.forward_ref"), g = Symbol.for("react.suspense"), v = Symbol.for("react.memo"), w = Symbol.for("react.lazy"), b = Symbol.for("react.activity"), _ = Symbol.iterator;
@@ -408,10 +408,10 @@ function ir() {
 }
 var X8;
 function l4() {
-  return X8 || (X8 = 1, Ms.exports = ir()), Ms.exports;
+  return X8 || (X8 = 1, Ms.exports = lr()), Ms.exports;
 }
 var R = l4();
-const E3 = /* @__PURE__ */ tr(R);
+const E3 = /* @__PURE__ */ ar(R);
 var Bs = { exports: {} }, x0 = {}, Ts = { exports: {} }, _s = {};
 /**
  * @license React
@@ -423,7 +423,7 @@ var Bs = { exports: {} }, x0 = {}, Ts = { exports: {} }, _s = {};
  * LICENSE file in the root directory of this source tree.
  */
 var $8;
-function lr() {
+function sr() {
   return $8 || ($8 = 1, (function(c) {
     function r(B, J) {
       var te = B.length;
@@ -643,8 +643,8 @@ function lr() {
   })(_s)), _s;
 }
 var K8;
-function sr() {
-  return K8 || (K8 = 1, Ts.exports = lr()), Ts.exports;
+function cr() {
+  return K8 || (K8 = 1, Ts.exports = sr()), Ts.exports;
 }
 var zs = { exports: {} }, Tt = {};
 /**
@@ -657,7 +657,7 @@ var zs = { exports: {} }, Tt = {};
  * LICENSE file in the root directory of this source tree.
  */
 var J8;
-function cr() {
+function rr() {
   if (J8) return Tt;
   J8 = 1;
   var c = l4();
@@ -790,7 +790,7 @@ function cr() {
   }, Tt.version = "19.2.0", Tt;
 }
 var W8;
-function rr() {
+function or() {
   if (W8) return zs.exports;
   W8 = 1;
   function c() {
@@ -801,7 +801,7 @@ function rr() {
         console.error(r);
       }
   }
-  return c(), zs.exports = cr(), zs.exports;
+  return c(), zs.exports = rr(), zs.exports;
 }
 /**
  * @license React
@@ -813,10 +813,10 @@ function rr() {
  * LICENSE file in the root directory of this source tree.
  */
 var I8;
-function or() {
+function ur() {
   if (I8) return x0;
   I8 = 1;
-  var c = sr(), r = l4(), u = rr();
+  var c = cr(), r = l4(), u = or();
   function o(e) {
     var t = "https://react.dev/errors/" + e;
     if (1 < arguments.length) {
@@ -1911,7 +1911,7 @@ Error generating stack: ` + n.message + `
     },
     defaultPrevented: 0,
     isTrusted: 0
-  }, I0 = Kt(s3), Na = b({}, s3, { view: 0, detail: 0 }), P9 = Kt(Na), Bi, Ti, Ra, P0 = b({}, Na, {
+  }, I0 = Kt(s3), Na = b({}, s3, { view: 0, detail: 0 }), e7 = Kt(Na), Bi, Ti, Ra, P0 = b({}, Na, {
     screenX: 0,
     screenY: 0,
     clientX: 0,
@@ -1934,15 +1934,15 @@ Error generating stack: ` + n.message + `
     movementY: function(e) {
       return "movementY" in e ? e.movementY : Ti;
     }
-  }), g4 = Kt(P0), e7 = b({}, P0, { dataTransfer: 0 }), t7 = Kt(e7), a7 = b({}, Na, { relatedTarget: 0 }), _i = Kt(a7), n7 = b({}, s3, {
+  }), g4 = Kt(P0), t7 = b({}, P0, { dataTransfer: 0 }), a7 = Kt(t7), n7 = b({}, Na, { relatedTarget: 0 }), _i = Kt(n7), i7 = b({}, s3, {
     animationName: 0,
     elapsedTime: 0,
     pseudoElement: 0
-  }), i7 = Kt(n7), l7 = b({}, s3, {
+  }), l7 = Kt(i7), s7 = b({}, s3, {
     clipboardData: function(e) {
       return "clipboardData" in e ? e.clipboardData : window.clipboardData;
     }
-  }), s7 = Kt(l7), c7 = b({}, s3, { data: 0 }), v4 = Kt(c7), r7 = {
+  }), c7 = Kt(s7), r7 = b({}, s3, { data: 0 }), v4 = Kt(r7), o7 = {
     Esc: "Escape",
     Spacebar: " ",
     Left: "ArrowLeft",
@@ -1955,7 +1955,7 @@ Error generating stack: ` + n.message + `
     Apps: "ContextMenu",
     Scroll: "ScrollLock",
     MozPrintableKey: "Unidentified"
-  }, o7 = {
+  }, u7 = {
     8: "Backspace",
     9: "Tab",
     12: "Clear",
@@ -1992,26 +1992,26 @@ Error generating stack: ` + n.message + `
     144: "NumLock",
     145: "ScrollLock",
     224: "Meta"
-  }, u7 = {
+  }, d7 = {
     Alt: "altKey",
     Control: "ctrlKey",
     Meta: "metaKey",
     Shift: "shiftKey"
   };
-  function d7(e) {
+  function f7(e) {
     var t = this.nativeEvent;
-    return t.getModifierState ? t.getModifierState(e) : (e = u7[e]) ? !!t[e] : !1;
+    return t.getModifierState ? t.getModifierState(e) : (e = d7[e]) ? !!t[e] : !1;
   }
   function zi() {
-    return d7;
+    return f7;
   }
-  var f7 = b({}, Na, {
+  var h7 = b({}, Na, {
     key: function(e) {
       if (e.key) {
-        var t = r7[e.key] || e.key;
+        var t = o7[e.key] || e.key;
         if (t !== "Unidentified") return t;
       }
-      return e.type === "keypress" ? (e = J0(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? o7[e.keyCode] || "Unidentified" : "";
+      return e.type === "keypress" ? (e = J0(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? u7[e.keyCode] || "Unidentified" : "";
     },
     code: 0,
     location: 0,
@@ -2031,7 +2031,7 @@ Error generating stack: ` + n.message + `
     which: function(e) {
       return e.type === "keypress" ? J0(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
     }
-  }), h7 = Kt(f7), m7 = b({}, P0, {
+  }), m7 = Kt(h7), p7 = b({}, P0, {
     pointerId: 0,
     width: 0,
     height: 0,
@@ -2042,7 +2042,7 @@ Error generating stack: ` + n.message + `
     twist: 0,
     pointerType: 0,
     isPrimary: 0
-  }), y4 = Kt(m7), p7 = b({}, Na, {
+  }), y4 = Kt(p7), g7 = b({}, Na, {
     touches: 0,
     targetTouches: 0,
     changedTouches: 0,
@@ -2051,11 +2051,11 @@ Error generating stack: ` + n.message + `
     ctrlKey: 0,
     shiftKey: 0,
     getModifierState: zi
-  }), g7 = Kt(p7), v7 = b({}, s3, {
+  }), v7 = Kt(g7), y7 = b({}, s3, {
     propertyName: 0,
     elapsedTime: 0,
     pseudoElement: 0
-  }), y7 = Kt(v7), C7 = b({}, P0, {
+  }), C7 = Kt(y7), b7 = b({}, P0, {
     deltaX: function(e) {
       return "deltaX" in e ? e.deltaX : "wheelDeltaX" in e ? -e.wheelDeltaX : 0;
     },
@@ -2064,16 +2064,16 @@ Error generating stack: ` + n.message + `
     },
     deltaZ: 0,
     deltaMode: 0
-  }), b7 = Kt(C7), x7 = b({}, s3, {
+  }), x7 = Kt(b7), w7 = b({}, s3, {
     newState: 0,
     oldState: 0
-  }), w7 = Kt(x7), A7 = [9, 13, 27, 32], Ni = V1 && "CompositionEvent" in window, Oa = null;
+  }), A7 = Kt(w7), L7 = [9, 13, 27, 32], Ni = V1 && "CompositionEvent" in window, Oa = null;
   V1 && "documentMode" in document && (Oa = document.documentMode);
-  var L7 = V1 && "TextEvent" in window && !Oa, C4 = V1 && (!Ni || Oa && 8 < Oa && 11 >= Oa), b4 = " ", x4 = !1;
+  var S7 = V1 && "TextEvent" in window && !Oa, C4 = V1 && (!Ni || Oa && 8 < Oa && 11 >= Oa), b4 = " ", x4 = !1;
   function w4(e, t) {
     switch (e) {
       case "keyup":
-        return A7.indexOf(t.keyCode) !== -1;
+        return L7.indexOf(t.keyCode) !== -1;
       case "keydown":
         return t.keyCode !== 229;
       case "keypress":
@@ -2088,7 +2088,7 @@ Error generating stack: ` + n.message + `
     return e = e.detail, typeof e == "object" && "data" in e ? e.data : null;
   }
   var R3 = !1;
-  function S7(e, t) {
+  function E7(e, t) {
     switch (e) {
       case "compositionend":
         return A4(t);
@@ -2100,7 +2100,7 @@ Error generating stack: ` + n.message + `
         return null;
     }
   }
-  function E7(e, t) {
+  function j7(e, t) {
     if (R3)
       return e === "compositionend" || !Ni && w4(e, t) ? (e = m4(), K0 = Mi = L2 = null, R3 = !1, e) : null;
     switch (e) {
@@ -2119,7 +2119,7 @@ Error generating stack: ` + n.message + `
         return null;
     }
   }
-  var j7 = {
+  var D7 = {
     color: !0,
     date: !0,
     datetime: !0,
@@ -2138,7 +2138,7 @@ Error generating stack: ` + n.message + `
   };
   function L4(e) {
     var t = e && e.nodeName && e.nodeName.toLowerCase();
-    return t === "input" ? !!j7[e.type] : t === "textarea";
+    return t === "input" ? !!D7[e.type] : t === "textarea";
   }
   function S4(e, t, a, n) {
     z3 ? N3 ? N3.push(n) : N3 = [n] : z3 = n, t = Gn(t, "onChange"), 0 < t.length && (a = new I0(
@@ -2150,7 +2150,7 @@ Error generating stack: ` + n.message + `
     ), e.push({ event: a, listeners: t }));
   }
   var Ua = null, qa = null;
-  function D7(e) {
+  function k7(e) {
     c8(e, 0);
   }
   function en(e) {
@@ -2184,27 +2184,27 @@ Error generating stack: ` + n.message + `
         qa,
         e,
         ji(e)
-      ), h4(D7, t);
+      ), h4(k7, t);
     }
   }
-  function k7(e, t, a) {
+  function M7(e, t, a) {
     e === "focusin" ? (k4(), Ua = t, qa = a, Ua.attachEvent("onpropertychange", M4)) : e === "focusout" && k4();
   }
-  function M7(e) {
+  function B7(e) {
     if (e === "selectionchange" || e === "keyup" || e === "keydown")
       return en(qa);
   }
-  function B7(e, t) {
+  function T7(e, t) {
     if (e === "click") return en(t);
   }
-  function T7(e, t) {
+  function _7(e, t) {
     if (e === "input" || e === "change")
       return en(t);
   }
-  function _7(e, t) {
+  function z7(e, t) {
     return e === t && (e !== 0 || 1 / e === 1 / t) || e !== e && t !== t;
   }
-  var i1 = typeof Object.is == "function" ? Object.is : _7;
+  var i1 = typeof Object.is == "function" ? Object.is : z7;
   function Ha(e, t) {
     if (i1(e, t)) return !0;
     if (typeof e != "object" || e === null || typeof t != "object" || t === null)
@@ -2265,7 +2265,7 @@ Error generating stack: ` + n.message + `
     var t = e && e.nodeName && e.nodeName.toLowerCase();
     return t && (t === "input" && (e.type === "text" || e.type === "search" || e.type === "tel" || e.type === "url" || e.type === "password") || t === "textarea" || e.contentEditable === "true");
   }
-  var z7 = V1 && "documentMode" in document && 11 >= document.documentMode, O3 = null, qi = null, Za = null, Hi = !1;
+  var N7 = V1 && "documentMode" in document && 11 >= document.documentMode, O3 = null, qi = null, Za = null, Hi = !1;
   function N4(e, t, a) {
     var n = a.window === a ? a.document : a.nodeType === 9 ? a : a.ownerDocument;
     Hi || O3 == null || O3 !== l3(n) || (n = O3, "selectionStart" in n && Ui(n) ? n = { start: n.selectionStart, end: n.selectionEnd } : (n = (n.ownerDocument && n.ownerDocument.defaultView || window).getSelection(), n = {
@@ -2304,7 +2304,7 @@ Error generating stack: ` + n.message + `
         return Zi[e] = t[a];
     return e;
   }
-  var O4 = r3("animationend"), U4 = r3("animationiteration"), q4 = r3("animationstart"), N7 = r3("transitionrun"), R7 = r3("transitionstart"), O7 = r3("transitioncancel"), H4 = r3("transitionend"), Z4 = /* @__PURE__ */ new Map(), Qi = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(
+  var O4 = r3("animationend"), U4 = r3("animationiteration"), q4 = r3("animationstart"), R7 = r3("transitionrun"), O7 = r3("transitionstart"), U7 = r3("transitioncancel"), H4 = r3("transitionend"), Z4 = /* @__PURE__ */ new Map(), Qi = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(
     " "
   );
   Qi.push("scrollEnd");
@@ -2367,11 +2367,11 @@ Error generating stack: ` + n.message + `
     return e.tag === 3 ? e.stateNode : null;
   }
   var H3 = {};
-  function U7(e, t, a, n) {
+  function q7(e, t, a, n) {
     this.tag = e, this.key = a, this.sibling = this.child = this.return = this.stateNode = this.type = this.elementType = null, this.index = 0, this.refCleanup = this.ref = null, this.pendingProps = t, this.dependencies = this.memoizedState = this.updateQueue = this.memoizedProps = null, this.mode = n, this.subtreeFlags = this.flags = 0, this.deletions = null, this.childLanes = this.lanes = 0, this.alternate = null;
   }
   function l1(e, t, a, n) {
-    return new U7(e, t, a, n);
+    return new q7(e, t, a, n);
   }
   function Yi(e) {
     return e = e.prototype, !(!e || !e.isReactComponent);
@@ -2397,7 +2397,7 @@ Error generating stack: ` + n.message + `
     var d = 0;
     if (n = e, typeof e == "function") Yi(e) && (d = 1);
     else if (typeof e == "string")
-      d = Gc(
+      d = Fc(
         e,
         a,
         ie.current
@@ -2720,7 +2720,7 @@ Error generating stack: ` + n.message + `
     } else K1 = K1.next = t;
     return a;
   }
-  var q7 = typeof AbortController < "u" ? AbortController : function() {
+  var H7 = typeof AbortController < "u" ? AbortController : function() {
     var e = [], t = this.signal = {
       aborted: !1,
       addEventListener: function(a, n) {
@@ -2732,7 +2732,7 @@ Error generating stack: ` + n.message + `
         return a();
       });
     };
-  }, H7 = c.unstable_scheduleCallback, Z7 = c.unstable_NormalPriority, ot = {
+  }, Z7 = c.unstable_scheduleCallback, Q7 = c.unstable_NormalPriority, ot = {
     $$typeof: ae,
     Consumer: null,
     Provider: null,
@@ -2742,18 +2742,18 @@ Error generating stack: ` + n.message + `
   };
   function tl() {
     return {
-      controller: new q7(),
+      controller: new H7(),
       data: /* @__PURE__ */ new Map(),
       refCount: 0
     };
   }
   function Fa(e) {
-    e.refCount--, e.refCount === 0 && H7(Z7, function() {
+    e.refCount--, e.refCount === 0 && Z7(Q7, function() {
       e.controller.abort();
     });
   }
   var Ya = null, al = 0, Y3 = 0, V3 = null;
-  function Q7(e, t) {
+  function G7(e, t) {
     if (Ya === null) {
       var a = Ya = [];
       al = 0, Y3 = ls(), V3 = {
@@ -2774,7 +2774,7 @@ Error generating stack: ` + n.message + `
       for (var t = 0; t < e.length; t++) (0, e[t])();
     }
   }
-  function G7(e, t) {
+  function F7(e, t) {
     var a = [], n = {
       status: "pending",
       value: null,
@@ -2796,7 +2796,7 @@ Error generating stack: ` + n.message + `
   }
   var I4 = B.S;
   B.S = function(e, t) {
-    N5 = at(), typeof t == "object" && t !== null && typeof t.then == "function" && Q7(e, t), I4 !== null && I4(e, t);
+    N5 = at(), typeof t == "object" && t !== null && typeof t.then == "function" && G7(e, t), I4 !== null && I4(e, t);
   };
   var m3 = A(null);
   function nl() {
@@ -3129,8 +3129,8 @@ Error generating stack: ` + n.message + `
       }
       for (ue = n(ue); !_e.done; Ae++, _e = M.next())
         _e = q(ue, E, Ae, _e.value, F), _e !== null && (e && _e.alternate !== null && ue.delete(_e.key === null ? Ae : _e.key), L = s(_e, L, Ae), Te === null ? de = _e : Te.sibling = _e, Te = _e);
-      return e && ue.forEach(function(er) {
-        return t(E, er);
+      return e && ue.forEach(function(tr) {
+        return t(E, tr);
       }), ke && $1(E, Ae), de;
     }
     function Fe(E, L, M, F) {
@@ -3455,7 +3455,7 @@ Error generating stack: ` + n.message + `
     }
     return null;
   }
-  var W1 = 0, we = null, Qe = null, ut = null, vn = !1, J3 = !1, y3 = !1, yn = 0, Wa = 0, W3 = null, F7 = 0;
+  var W1 = 0, we = null, Qe = null, ut = null, vn = !1, J3 = !1, y3 = !1, yn = 0, Wa = 0, W3 = null, Y7 = 0;
   function Pe() {
     throw Error(o(321));
   }
@@ -3492,7 +3492,7 @@ Error generating stack: ` + n.message + `
     } while (J3);
     return s;
   }
-  function Y7() {
+  function V7() {
     var e = B.H, t = e.useState()[0];
     return t = typeof t.then == "function" ? Ia(t) : t, e = e.useState()[0], (Qe !== null ? Qe.memoizedState : null) !== e && (we.flags |= 1024), t;
   }
@@ -3740,7 +3740,7 @@ Error generating stack: ` + n.message + `
       typeof n == "function" ? n : I1
     );
   }
-  function V7(e, t, a, n, i) {
+  function X7(e, t, a, n, i) {
     if (Ln(e)) throw Error(o(485));
     if (e = t.action, e !== null) {
       var s = {
@@ -3866,7 +3866,7 @@ Error generating stack: ` + n.message + `
       dispatch: null,
       action: e,
       pending: null
-    }, n.queue = i, a = V7.bind(
+    }, n.queue = i, a = X7.bind(
       null,
       we,
       i,
@@ -3895,11 +3895,11 @@ Error generating stack: ` + n.message + `
     return a !== t.memoizedState && (we.flags |= 2048, I3(
       9,
       { destroy: void 0 },
-      X7.bind(null, i, a),
+      $7.bind(null, i, a),
       null
     )), [n, s, e];
   }
-  function X7(e, t) {
+  function $7(e, t) {
     e.action = t;
   }
   function j6(e) {
@@ -3942,7 +3942,7 @@ Error generating stack: ` + n.message + `
   function wl(e, t) {
     An(2048, 8, e, t);
   }
-  function $7(e) {
+  function K7(e) {
     we.flags |= 4;
     var t = we.updateQueue;
     if (t === null)
@@ -3954,7 +3954,7 @@ Error generating stack: ` + n.message + `
   }
   function M6(e) {
     var t = lt().memoizedState;
-    return $7({ ref: t, nextImpl: e }), function() {
+    return K7({ ref: t, nextImpl: e }), function() {
       if ((Ne & 2) !== 0) throw Error(o(440));
       return t.impl.apply(void 0, arguments);
     };
@@ -4019,7 +4019,7 @@ Error generating stack: ` + n.message + `
     try {
       var x = i(), T = B.S;
       if (T !== null && T(m, x), x !== null && typeof x == "object" && typeof x.then == "function") {
-        var Z = G7(
+        var Z = F7(
           x,
           n
         );
@@ -4048,7 +4048,7 @@ Error generating stack: ` + n.message + `
       J.p = s, d !== null && m.types !== null && (d.types = m.types), B.T = d;
     }
   }
-  function K7() {
+  function J7() {
   }
   function Sl(e, t, a, n) {
     if (e.tag !== 5) throw Error(o(476));
@@ -4058,7 +4058,7 @@ Error generating stack: ` + n.message + `
       i,
       t,
       te,
-      a === null ? K7 : function() {
+      a === null ? J7 : function() {
         return H6(e), a(n);
       }
     );
@@ -4112,7 +4112,7 @@ Error generating stack: ` + n.message + `
   function Q6() {
     return lt().memoizedState;
   }
-  function J7(e) {
+  function W7(e) {
     for (var t = e.return; t !== null; ) {
       switch (t.tag) {
         case 24:
@@ -4126,7 +4126,7 @@ Error generating stack: ` + n.message + `
       t = t.return;
     }
   }
-  function W7(e, t, a) {
+  function I7(e, t, a) {
     var n = u1();
     a = {
       lane: n,
@@ -4286,7 +4286,7 @@ Error generating stack: ` + n.message + `
         dispatch: null,
         lastRenderedReducer: e,
         lastRenderedState: i
-      }, n.queue = e, e = e.dispatch = W7.bind(
+      }, n.queue = e, e = e.dispatch = I7.bind(
         null,
         we,
         e
@@ -4350,7 +4350,7 @@ Error generating stack: ` + n.message + `
         var a = _1, n = T1;
         a = (n & ~(1 << 32 - At(n) - 1)).toString(32) + a, t = "_" + t + "R_" + a, a = yn++, 0 < a && (t += "H" + a.toString(32)), t += "_";
       } else
-        a = F7++, t = "_" + t + "r_" + a.toString(32) + "_";
+        a = Y7++, t = "_" + t + "r_" + a.toString(32) + "_";
       return e.memoizedState = t;
     },
     useHostTransitionStatus: El,
@@ -4375,7 +4375,7 @@ Error generating stack: ` + n.message + `
     },
     useMemoCache: vl,
     useCacheRefresh: function() {
-      return Ht().memoizedState = J7.bind(
+      return Ht().memoizedState = W7.bind(
         null,
         we
       );
@@ -4577,7 +4577,7 @@ Error generating stack: ` + n.message + `
       });
     });
   }
-  function I7(e, t, a, n, i) {
+  function P7(e, t, a, n, i) {
     if (a.flags |= 32768, n !== null && typeof n == "object" && typeof n.then == "function") {
       if (t = a.alternate, t !== null && F3(
         t,
@@ -4761,7 +4761,7 @@ Error generating stack: ` + n.message + `
   function c5(e, t, a) {
     return v3(t, e.child, null, a), e = En(t, t.pendingProps), e.flags |= 2, c1(t), t.memoizedState = null, e;
   }
-  function P7(e, t, a) {
+  function ec(e, t, a) {
     var n = t.pendingProps, i = (t.flags & 128) !== 0;
     if (t.flags &= -129, e === null) {
       if (ke) {
@@ -5158,7 +5158,7 @@ Error generating stack: ` + n.message + `
   function Hl(e, t) {
     return (e.lanes & t) !== 0 ? !0 : (e = e.dependencies, !!(e !== null && rn(e)));
   }
-  function ec(e, t, a) {
+  function tc(e, t, a) {
     switch (t.tag) {
       case 3:
         We(t, t.stateNode.containerInfo), D2(t, ot, e.memoizedState.cache), d3();
@@ -5227,7 +5227,7 @@ Error generating stack: ` + n.message + `
         dt = !0;
       else {
         if (!Hl(e, a) && (t.flags & 128) === 0)
-          return dt = !1, ec(
+          return dt = !1, tc(
             e,
             t,
             a
@@ -5395,7 +5395,7 @@ Error generating stack: ` + n.message + `
           a
         ), jn(e, t), e === null && (t.flags |= 4194304), t.child;
       case 5:
-        return e === null && ke && ((i = n = Xe) && (n = Mc(
+        return e === null && ke && ((i = n = Xe) && (n = Bc(
           n,
           t.type,
           t.pendingProps,
@@ -5403,13 +5403,13 @@ Error generating stack: ` + n.message + `
         ), n !== null ? (t.stateNode = n, St = t, Xe = y1(n.firstChild), g1 = !1, i = !0) : i = !1), i || j2(t)), f2(t), i = t.type, s = t.pendingProps, d = e !== null ? e.memoizedProps : null, n = s.children, ms(i, s) ? n = null : d !== null && ms(i, d) && (t.flags |= 32), t.memoizedState !== null && (i = hl(
           e,
           t,
-          Y7,
+          V7,
           null,
           null,
           a
         ), g0._currentValue = i), jn(e, t), jt(e, t, n, a), t.child;
       case 6:
-        return e === null && ke && ((e = a = Xe) && (a = Bc(
+        return e === null && ke && ((e = a = Xe) && (a = Tc(
           a,
           t.pendingProps,
           g1
@@ -5478,7 +5478,7 @@ Error generating stack: ` + n.message + `
       case 19:
         return h5(e, t, a);
       case 31:
-        return P7(e, t, a);
+        return ec(e, t, a);
       case 22:
         return l5(
           e,
@@ -5552,7 +5552,7 @@ Error generating stack: ` + n.message + `
         a |= i.lanes | i.childLanes, n |= i.subtreeFlags, n |= i.flags, i.return = e, i = i.sibling;
     return e.subtreeFlags |= n, e.childLanes = a, t;
   }
-  function tc(e, t, a) {
+  function ac(e, t, a) {
     var n = t.pendingProps;
     switch (Ki(t), t.tag) {
       case 16:
@@ -5794,7 +5794,7 @@ Error generating stack: ` + n.message + `
     }
     throw Error(o(156, t.tag));
   }
-  function ac(e, t) {
+  function nc(e, t) {
     switch (Ki(t), t.tag) {
       case 1:
         return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
@@ -6000,7 +6000,7 @@ Error generating stack: ` + n.message + `
   function Ql(e, t, a) {
     try {
       var n = e.stateNode;
-      Lc(n, e.type, a, t), n[Bt] = t;
+      Sc(n, e.type, a, t), n[Bt] = t;
     } catch (i) {
       Ze(e, e.return, i);
     }
@@ -6048,7 +6048,7 @@ Error generating stack: ` + n.message + `
     }
   }
   var t2 = !1, ft = !1, Yl = !1, w5 = typeof WeakSet == "function" ? WeakSet : Set, bt = null;
-  function nc(e, t) {
+  function ic(e, t) {
     if (e = e.containerInfo, fs = Wn, e = z4(e), Ui(e)) {
       if ("selectionStart" in e)
         var a = {
@@ -6222,10 +6222,10 @@ Error generating stack: ` + n.message + `
         n2(e, a), n & 4 && E5(e, a);
         break;
       case 13:
-        n2(e, a), n & 4 && j5(e, a), n & 64 && (e = a.memoizedState, e !== null && (e = e.dehydrated, e !== null && (a = fc.bind(
+        n2(e, a), n & 4 && j5(e, a), n & 64 && (e = a.memoizedState, e !== null && (e = e.dehydrated, e !== null && (a = hc.bind(
           null,
           a
-        ), Tc(e, a))));
+        ), _c(e, a))));
         break;
       case 22:
         if (n = a.memoizedState !== null || t2, !n) {
@@ -6379,7 +6379,7 @@ Error generating stack: ` + n.message + `
         Ze(t, t.return, a);
       }
   }
-  function ic(e) {
+  function lc(e) {
     switch (e.tag) {
       case 31:
       case 13:
@@ -6393,11 +6393,11 @@ Error generating stack: ` + n.message + `
     }
   }
   function Bn(e, t) {
-    var a = ic(e);
+    var a = lc(e);
     t.forEach(function(n) {
       if (!a.has(n)) {
         a.add(n);
-        var i = hc.bind(null, e, n);
+        var i = mc.bind(null, e, n);
         n.then(i, i);
       }
     });
@@ -7046,7 +7046,7 @@ Error generating stack: ` + n.message + `
           e,
           t,
           a
-        ), e.flags & s0 && e.memoizedState !== null && Fc(
+        ), e.flags & s0 && e.memoizedState !== null && Yc(
           a,
           E1,
           e.memoizedState,
@@ -7200,7 +7200,7 @@ Error generating stack: ` + n.message + `
         }
     }
   }
-  var lc = {
+  var sc = {
     getCacheForType: function(e) {
       var t = Et(ot), a = t.data.get(e);
       return a === void 0 && (a = e(), t.data.set(e, a)), a;
@@ -7208,7 +7208,7 @@ Error generating stack: ` + n.message + `
     cacheSignal: function() {
       return Et(ot).controller.signal;
     }
-  }, sc = typeof WeakMap == "function" ? WeakMap : Map, Ne = 0, Ye = null, Le = null, je = 0, He = 0, r1 = null, N2 = !1, ta = !1, $l = !1, l2 = 0, et = 0, R2 = 0, x3 = 0, Kl = 0, o1 = 0, aa = 0, r0 = null, Pt = null, Jl = !1, _n = 0, N5 = 0, zn = 1 / 0, Nn = null, O2 = null, mt = 0, U2 = null, na = null, s2 = 0, Wl = 0, Il = null, R5 = null, o0 = 0, Pl = null;
+  }, cc = typeof WeakMap == "function" ? WeakMap : Map, Ne = 0, Ye = null, Le = null, je = 0, He = 0, r1 = null, N2 = !1, ta = !1, $l = !1, l2 = 0, et = 0, R2 = 0, x3 = 0, Kl = 0, o1 = 0, aa = 0, r0 = null, Pt = null, Jl = !1, _n = 0, N5 = 0, zn = 1 / 0, Nn = null, O2 = null, mt = 0, U2 = null, na = null, s2 = 0, Wl = 0, Il = null, R5 = null, o0 = 0, Pl = null;
   function u1() {
     return (Ne & 2) !== 0 && je !== 0 ? je & -je : B.T !== null ? ls() : T3();
   }
@@ -7235,13 +7235,13 @@ Error generating stack: ` + n.message + `
   }
   function U5(e, t, a) {
     if ((Ne & 6) !== 0) throw Error(o(327));
-    var n = !a && (t & 127) === 0 && (t & e.expiredLanes) === 0 || p2(e, t), i = n ? oc(e, t) : ts(e, t, !0), s = n;
+    var n = !a && (t & 127) === 0 && (t & e.expiredLanes) === 0 || p2(e, t), i = n ? uc(e, t) : ts(e, t, !0), s = n;
     do {
       if (i === 0) {
         ta && !n && q2(e, t, 0, !1);
         break;
       } else {
-        if (a = e.current.alternate, s && !cc(a)) {
+        if (a = e.current.alternate, s && !rc(a)) {
           i = ts(e, t, !1), s = !1;
           continue;
         }
@@ -7371,7 +7371,7 @@ Error generating stack: ` + n.message + `
         V
       );
       var re = (s & 62914560) === s ? _n - at() : (s & 4194048) === s ? N5 - at() : 0;
-      if (re = Yc(
+      if (re = Vc(
         V,
         re
       ), re !== null) {
@@ -7409,7 +7409,7 @@ Error generating stack: ` + n.message + `
       x
     );
   }
-  function cc(e) {
+  function rc(e) {
     for (var t = e; ; ) {
       var a = t.tag;
       if ((a === 0 || a === 11 || a === 15) && t.flags & 16384 && (a = t.updateQueue, a !== null && (a = a.stores, a !== null)))
@@ -7459,7 +7459,7 @@ Error generating stack: ` + n.message + `
   }
   function ia(e, t) {
     var a = e.timeoutHandle;
-    a !== -1 && (e.timeoutHandle = -1, jc(a)), a = e.cancelPendingCommit, a !== null && (e.cancelPendingCommit = null, a()), s2 = 0, es(), Ye = e, Le = a = X1(e.current, null), je = t, He = 0, r1 = null, N2 = !1, ta = p2(e, t), $l = !1, aa = o1 = Kl = x3 = R2 = et = 0, Pt = r0 = null, Jl = !1, (t & 8) !== 0 && (t |= t & 32);
+    a !== -1 && (e.timeoutHandle = -1, Dc(a)), a = e.cancelPendingCommit, a !== null && (e.cancelPendingCommit = null, a()), s2 = 0, es(), Ye = e, Le = a = X1(e.current, null), je = t, He = 0, r1 = null, N2 = !1, ta = p2(e, t), $l = !1, aa = o1 = Kl = x3 = R2 = et = 0, Pt = r0 = null, Jl = !1, (t & 8) !== 0 && (t |= t & 32);
     var n = e.entangledLanes;
     if (n !== 0)
       for (e = e.entanglements, n &= t; 0 < n; ) {
@@ -7484,7 +7484,7 @@ Error generating stack: ` + n.message + `
   }
   function G5() {
     var e = B.A;
-    return B.A = lc, e;
+    return B.A = sc, e;
   }
   function On() {
     et = 4, N2 || (je & 4194048) !== je && s1.current !== null || (ta = !0), (R2 & 134217727) === 0 && (x3 & 134217727) === 0 || Ye === null || q2(
@@ -7523,7 +7523,7 @@ Error generating stack: ` + n.message + `
               T = He, He = 0, r1 = null, la(e, m, x, T);
           }
         }
-        rc(), d = et;
+        oc(), d = et;
         break;
       } catch (Z) {
         H5(e, Z);
@@ -7531,10 +7531,10 @@ Error generating stack: ` + n.message + `
     while (!0);
     return t && e.shellSuspendCounter++, K1 = f3 = null, Ne = n, B.H = i, B.A = s, Le === null && (Ye = null, je = 0, an()), d;
   }
-  function rc() {
+  function oc() {
     for (; Le !== null; ) F5(Le);
   }
-  function oc(e, t) {
+  function uc(e, t) {
     var a = Ne;
     Ne |= 2;
     var n = Q5(), i = G5();
@@ -7601,7 +7601,7 @@ Error generating stack: ` + n.message + `
               throw Error(o(462));
           }
         }
-        uc();
+        dc();
         break;
       } catch (Z) {
         H5(e, Z);
@@ -7609,7 +7609,7 @@ Error generating stack: ` + n.message + `
     while (!0);
     return K1 = f3 = null, B.H = n, B.A = i, Ne = a, Le !== null ? 0 : (Ye = null, je = 0, an(), et);
   }
-  function uc() {
+  function dc() {
     for (; Le !== null && !Z1(); )
       F5(Le);
   }
@@ -7652,7 +7652,7 @@ Error generating stack: ` + n.message + `
     K1 = f3 = null, gl(t), $3 = null, Va = 0;
     var i = t.return;
     try {
-      if (I7(
+      if (P7(
         e,
         i,
         t,
@@ -7686,7 +7686,7 @@ Error generating stack: ` + n.message + `
         return;
       }
       e = t.return;
-      var a = tc(
+      var a = ac(
         t.alternate,
         t,
         l2
@@ -7705,7 +7705,7 @@ Error generating stack: ` + n.message + `
   }
   function V5(e, t) {
     do {
-      var a = ac(e.alternate, e);
+      var a = nc(e.alternate, e);
       if (a !== null) {
         a.flags &= 32767, Le = a;
         return;
@@ -7733,12 +7733,12 @@ Error generating stack: ` + n.message + `
         d,
         m,
         x
-      ), e === Ye && (Le = Ye = null, je = 0), na = t, U2 = e, s2 = a, Wl = s, Il = i, R5 = n, (t.subtreeFlags & 10256) !== 0 || (t.flags & 10256) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, mc(h2, function() {
+      ), e === Ye && (Le = Ye = null, je = 0), na = t, U2 = e, s2 = a, Wl = s, Il = i, R5 = n, (t.subtreeFlags & 10256) !== 0 || (t.flags & 10256) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, pc(h2, function() {
         return I5(), null;
       })) : (e.callbackNode = null, e.callbackPriority = 0), n = (t.flags & 13878) !== 0, (t.subtreeFlags & 13878) !== 0 || n) {
         n = B.T, B.T = null, i = J.p, J.p = 2, d = Ne, Ne |= 4;
         try {
-          nc(e, t, a);
+          ic(e, t, a);
         } finally {
           Ne = d, J.p = i, B.T = n;
         }
@@ -7923,25 +7923,25 @@ Error generating stack: ` + n.message + `
   function as(e, t, a) {
     var n = e.pingCache;
     if (n === null) {
-      n = e.pingCache = new sc();
+      n = e.pingCache = new cc();
       var i = /* @__PURE__ */ new Set();
       n.set(t, i);
     } else
       i = n.get(t), i === void 0 && (i = /* @__PURE__ */ new Set(), n.set(t, i));
-    i.has(a) || ($l = !0, i.add(a), e = dc.bind(null, e, t, a), t.then(e, e));
+    i.has(a) || ($l = !0, i.add(a), e = fc.bind(null, e, t, a), t.then(e, e));
   }
-  function dc(e, t, a) {
+  function fc(e, t, a) {
     var n = e.pingCache;
     n !== null && n.delete(t), e.pingedLanes |= e.suspendedLanes & a, e.warmLanes &= ~a, Ye === e && (je & a) === a && (et === 4 || et === 3 && (je & 62914560) === je && 300 > at() - _n ? (Ne & 2) === 0 && ia(e, 0) : Kl |= a, aa === je && (aa = 0)), N1(e);
   }
   function e8(e, t) {
     t === 0 && (t = F1()), e = o3(e, t), e !== null && (e3(e, t), N1(e));
   }
-  function fc(e) {
+  function hc(e) {
     var t = e.memoizedState, a = 0;
     t !== null && (a = t.retryLane), e8(e, a);
   }
-  function hc(e, t) {
+  function mc(e, t) {
     var a = 0;
     switch (e.tag) {
       case 31:
@@ -7960,12 +7960,12 @@ Error generating stack: ` + n.message + `
     }
     n !== null && n.delete(t), e8(e, a);
   }
-  function mc(e, t) {
+  function pc(e, t) {
     return D3(e, t);
   }
   var Hn = null, sa = null, ns = !1, Zn = !1, is = !1, H2 = 0;
   function N1(e) {
-    e !== sa && e.next === null && (sa === null ? Hn = sa = e : sa = sa.next = e), Zn = !0, ns || (ns = !0, gc());
+    e !== sa && e.next === null && (sa === null ? Hn = sa = e : sa = sa.next = e), Zn = !0, ns || (ns = !0, vc());
   }
   function u0(e, t) {
     if (!is && Zn) {
@@ -7992,13 +7992,13 @@ Error generating stack: ` + n.message + `
       is = !1;
     }
   }
-  function pc() {
+  function gc() {
     t8();
   }
   function t8() {
     Zn = ns = !1;
     var e = 0;
-    H2 !== 0 && Ec() && (e = H2);
+    H2 !== 0 && jc() && (e = H2);
     for (var t = at(), a = null, n = Hn; n !== null; ) {
       var i = n.next, s = a8(n, t);
       s === 0 ? (n.next = null, a === null ? Hn = i : a.next = i, i === null && (sa = a)) : (a = n, (e !== 0 || (s & 3) !== 0) && (Zn = !0)), n = i;
@@ -8053,11 +8053,11 @@ Error generating stack: ` + n.message + `
     if (qn()) return null;
     U5(e, t, !0);
   }
-  function gc() {
-    Dc(function() {
+  function vc() {
+    kc(function() {
       (Ne & 6) !== 0 ? D3(
         G1,
-        pc
+        gc
       ) : t8();
     });
   }
@@ -8075,7 +8075,7 @@ Error generating stack: ` + n.message + `
     var a = t.ownerDocument.createElement("input");
     return a.name = t.name, a.value = t.value, e.id && a.setAttribute("form", e.id), t.parentNode.insertBefore(a, t), e = new FormData(e), a.parentNode.removeChild(a), e;
   }
-  function vc(e, t, a, n, i) {
+  function yc(e, t, a, n, i) {
     if (t === "submit" && a && a.stateNode === i) {
       var s = l8(
         (i[Bt] || null).action
@@ -8129,13 +8129,13 @@ Error generating stack: ` + n.message + `
     }
   }
   for (var ss = 0; ss < Qi.length; ss++) {
-    var cs = Qi[ss], yc = cs.toLowerCase(), Cc = cs[0].toUpperCase() + cs.slice(1);
+    var cs = Qi[ss], Cc = cs.toLowerCase(), bc = cs[0].toUpperCase() + cs.slice(1);
     S1(
-      yc,
-      "on" + Cc
+      Cc,
+      "on" + bc
     );
   }
-  S1(O4, "onAnimationEnd"), S1(U4, "onAnimationIteration"), S1(q4, "onAnimationStart"), S1("dblclick", "onDoubleClick"), S1("focusin", "onFocus"), S1("focusout", "onBlur"), S1(N7, "onTransitionRun"), S1(R7, "onTransitionStart"), S1(O7, "onTransitionCancel"), S1(H4, "onTransitionEnd"), x2("onMouseEnter", ["mouseout", "mouseover"]), x2("onMouseLeave", ["mouseout", "mouseover"]), x2("onPointerEnter", ["pointerout", "pointerover"]), x2("onPointerLeave", ["pointerout", "pointerover"]), L1(
+  S1(O4, "onAnimationEnd"), S1(U4, "onAnimationIteration"), S1(q4, "onAnimationStart"), S1("dblclick", "onDoubleClick"), S1("focusin", "onFocus"), S1("focusout", "onBlur"), S1(R7, "onTransitionRun"), S1(O7, "onTransitionStart"), S1(U7, "onTransitionCancel"), S1(H4, "onTransitionEnd"), x2("onMouseEnter", ["mouseout", "mouseover"]), x2("onMouseLeave", ["mouseout", "mouseover"]), x2("onPointerEnter", ["pointerout", "pointerover"]), x2("onPointerLeave", ["pointerout", "pointerover"]), L1(
     "onChange",
     "change click focusin focusout input keydown keyup selectionchange".split(" ")
   ), L1(
@@ -8160,7 +8160,7 @@ Error generating stack: ` + n.message + `
   );
   var d0 = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(
     " "
-  ), bc = new Set(
+  ), xc = new Set(
     "beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(d0)
   );
   function c8(e, t) {
@@ -8217,7 +8217,7 @@ Error generating stack: ` + n.message + `
   function os(e) {
     if (!e[Qn]) {
       e[Qn] = !0, Y0.forEach(function(a) {
-        a !== "selectionchange" && (bc.has(a) || rs(a, !1, e), rs(a, !0, e));
+        a !== "selectionchange" && (xc.has(a) || rs(a, !1, e), rs(a, !0, e));
       });
       var t = e.nodeType === 9 ? e : e.ownerDocument;
       t === null || t[Qn] || (t[Qn] = !0, rs("selectionchange", !1, t));
@@ -8226,10 +8226,10 @@ Error generating stack: ` + n.message + `
   function r8(e, t, a, n) {
     switch (O8(t)) {
       case 2:
-        var i = $c;
+        var i = Kc;
         break;
       case 8:
-        i = Kc;
+        i = Jc;
         break;
       default:
         i = Ls;
@@ -8284,7 +8284,7 @@ Error generating stack: ` + n.message + `
               if (J0(a) === 0) break e;
             case "keydown":
             case "keyup":
-              q = h7;
+              q = m7;
               break;
             case "focusin":
               re = "focus", q = _i;
@@ -8316,33 +8316,33 @@ Error generating stack: ` + n.message + `
             case "dragover":
             case "dragstart":
             case "drop":
-              q = t7;
+              q = a7;
               break;
             case "touchcancel":
             case "touchend":
             case "touchmove":
             case "touchstart":
-              q = g7;
+              q = v7;
               break;
             case O4:
             case U4:
             case q4:
-              q = i7;
+              q = l7;
               break;
             case H4:
-              q = y7;
+              q = C7;
               break;
             case "scroll":
             case "scrollend":
-              q = P9;
+              q = e7;
               break;
             case "wheel":
-              q = b7;
+              q = x7;
               break;
             case "copy":
             case "cut":
             case "paste":
-              q = s7;
+              q = c7;
               break;
             case "gotpointercapture":
             case "lostpointercapture":
@@ -8356,7 +8356,7 @@ Error generating stack: ` + n.message + `
               break;
             case "toggle":
             case "beforetoggle":
-              q = w7;
+              q = A7;
           }
           var ge = (t & 4) !== 0, Fe = !ge && (e === "scroll" || e === "scrollend"), E = ge ? z !== null ? z + "Capture" : null : z;
           ge = [];
@@ -8395,7 +8395,7 @@ Error generating stack: ` + n.message + `
               Z
             ), ge.target = M, ge.relatedTarget = Fe, F = ge), Fe = F, q && re)
               t: {
-                for (ge = xc, E = q, L = re, M = 0, F = E; F; F = ge(F))
+                for (ge = wc, E = q, L = re, M = 0, F = E; F; F = ge(F))
                   M++;
                 F = 0;
                 for (var de = L; de; de = ge(de))
@@ -8434,13 +8434,13 @@ Error generating stack: ` + n.message + `
             var Te = E4;
           else if (L4(z))
             if (j4)
-              Te = T7;
+              Te = _7;
             else {
-              Te = M7;
-              var ue = k7;
+              Te = B7;
+              var ue = M7;
             }
           else
-            q = z.nodeName, !q || q.toLowerCase() !== "input" || z.type !== "checkbox" && z.type !== "radio" ? T && oe(T.elementType) && (Te = E4) : Te = B7;
+            q = z.nodeName, !q || q.toLowerCase() !== "input" || z.type !== "checkbox" && z.type !== "radio" ? T && oe(T.elementType) && (Te = E4) : Te = T7;
           if (Te && (Te = Te(e, T))) {
             S4(
               V,
@@ -8468,7 +8468,7 @@ Error generating stack: ` + n.message + `
             Hi = !1, N4(V, a, Z);
             break;
           case "selectionchange":
-            if (z7) break;
+            if (N7) break;
           case "keydown":
           case "keyup":
             N4(V, a, Z);
@@ -8497,7 +8497,7 @@ Error generating stack: ` + n.message + `
           null,
           a,
           Z
-        ), V.push({ event: De, listeners: ue }), Ae ? De.data = Ae : (Ae = A4(a), Ae !== null && (De.data = Ae)))), (Ae = L7 ? S7(e, a) : E7(e, a)) && (De = Gn(T, "onBeforeInput"), 0 < De.length && (ue = new v4(
+        ), V.push({ event: De, listeners: ue }), Ae ? De.data = Ae : (Ae = A4(a), Ae !== null && (De.data = Ae)))), (Ae = S7 ? E7(e, a) : j7(e, a)) && (De = Gn(T, "onBeforeInput"), 0 < De.length && (ue = new v4(
           "onBeforeInput",
           "beforeinput",
           null,
@@ -8506,7 +8506,7 @@ Error generating stack: ` + n.message + `
         ), V.push({
           event: ue,
           listeners: De
-        }), ue.data = Ae)), vc(
+        }), ue.data = Ae)), yc(
           V,
           e,
           T,
@@ -8536,7 +8536,7 @@ Error generating stack: ` + n.message + `
     }
     return [];
   }
-  function xc(e) {
+  function wc(e) {
     if (e === null) return null;
     do
       e = e.return;
@@ -8555,10 +8555,10 @@ Error generating stack: ` + n.message + `
     }
     d.length !== 0 && e.push({ event: t, listeners: d });
   }
-  var wc = /\r\n?/g, Ac = /\u0000|\uFFFD/g;
+  var Ac = /\r\n?/g, Lc = /\u0000|\uFFFD/g;
   function u8(e) {
-    return (typeof e == "string" ? e : "" + e).replace(wc, `
-`).replace(Ac, "");
+    return (typeof e == "string" ? e : "" + e).replace(Ac, `
+`).replace(Lc, "");
   }
   function d8(e, t) {
     return t = u8(t), u8(e) === t;
@@ -9054,7 +9054,7 @@ Error generating stack: ` + n.message + `
     for (m in a)
       a.hasOwnProperty(m) && (n = a[m], n != null && Ge(e, t, m, n, a, null));
   }
-  function Lc(e, t, a, n) {
+  function Sc(e, t, a, n) {
     switch (t) {
       case "div":
       case "span":
@@ -9315,7 +9315,7 @@ Error generating stack: ` + n.message + `
         return !1;
     }
   }
-  function Sc() {
+  function Ec() {
     if (typeof performance.getEntriesByType == "function") {
       for (var e = 0, t = 0, a = performance.getEntriesByType("resource"), n = 0; n < a.length; n++) {
         var i = a[n], s = i.transferSize, d = i.initiatorType, m = i.duration;
@@ -9363,14 +9363,14 @@ Error generating stack: ` + n.message + `
     return e === "textarea" || e === "noscript" || typeof t.children == "string" || typeof t.children == "number" || typeof t.children == "bigint" || typeof t.dangerouslySetInnerHTML == "object" && t.dangerouslySetInnerHTML !== null && t.dangerouslySetInnerHTML.__html != null;
   }
   var ps = null;
-  function Ec() {
+  function jc() {
     var e = window.event;
     return e && e.type === "popstate" ? e === ps ? !1 : (ps = e, !0) : (ps = null, !1);
   }
-  var p8 = typeof setTimeout == "function" ? setTimeout : void 0, jc = typeof clearTimeout == "function" ? clearTimeout : void 0, g8 = typeof Promise == "function" ? Promise : void 0, Dc = typeof queueMicrotask == "function" ? queueMicrotask : typeof g8 < "u" ? function(e) {
-    return g8.resolve(null).then(e).catch(kc);
+  var p8 = typeof setTimeout == "function" ? setTimeout : void 0, Dc = typeof clearTimeout == "function" ? clearTimeout : void 0, g8 = typeof Promise == "function" ? Promise : void 0, kc = typeof queueMicrotask == "function" ? queueMicrotask : typeof g8 < "u" ? function(e) {
+    return g8.resolve(null).then(e).catch(Mc);
   } : p8;
-  function kc(e) {
+  function Mc(e) {
     setTimeout(function() {
       throw e;
     });
@@ -9438,7 +9438,7 @@ Error generating stack: ` + n.message + `
       e.removeChild(a);
     }
   }
-  function Mc(e, t, a, n) {
+  function Bc(e, t, a, n) {
     for (; e.nodeType === 1; ) {
       var i = a;
       if (e.nodeName.toLowerCase() !== t.toLowerCase()) {
@@ -9475,7 +9475,7 @@ Error generating stack: ` + n.message + `
     }
     return null;
   }
-  function Bc(e, t, a) {
+  function Tc(e, t, a) {
     if (t === "") return null;
     for (; e.nodeType !== 3; )
       if ((e.nodeType !== 1 || e.nodeName !== "INPUT" || e.type !== "hidden") && !a || (e = y1(e.nextSibling), e === null)) return null;
@@ -9492,7 +9492,7 @@ Error generating stack: ` + n.message + `
   function ys(e) {
     return e.data === "$!" || e.data === "$?" && e.ownerDocument.readyState !== "loading";
   }
-  function Tc(e, t) {
+  function _c(e, t) {
     var a = e.ownerDocument;
     if (e.data === "$~") e._reactRetry = t;
     else if (e.data !== "$?" || a.readyState !== "loading")
@@ -9573,21 +9573,21 @@ Error generating stack: ` + n.message + `
   }
   var c2 = J.d;
   J.d = {
-    f: _c,
-    r: zc,
-    D: Nc,
-    C: Rc,
-    L: Oc,
-    m: Uc,
-    X: Hc,
-    S: qc,
-    M: Zc
+    f: zc,
+    r: Nc,
+    D: Rc,
+    C: Oc,
+    L: Uc,
+    m: qc,
+    X: Zc,
+    S: Hc,
+    M: Qc
   };
-  function _c() {
+  function zc() {
     var e = c2.f(), t = Rn();
     return e || t;
   }
-  function zc(e) {
+  function Nc(e) {
     var t = b2(e);
     t !== null && t.tag === 5 && t.type === "form" ? H6(t) : c2.r(e);
   }
@@ -9599,13 +9599,13 @@ Error generating stack: ` + n.message + `
       i = 'link[rel="' + e + '"][href="' + i + '"]', typeof a == "string" && (i += '[crossorigin="' + a + '"]'), A8.has(i) || (A8.add(i), e = { rel: e, crossOrigin: a, href: t }, n.querySelector(i) === null && (t = n.createElement("link"), Dt(t, "link", e), rt(t), n.head.appendChild(t)));
     }
   }
-  function Nc(e) {
+  function Rc(e) {
     c2.D(e), L8("dns-prefetch", e, null);
   }
-  function Rc(e, t) {
+  function Oc(e, t) {
     c2.C(e, t), L8("preconnect", e, t);
   }
-  function Oc(e, t, a) {
+  function Uc(e, t, a) {
     c2.L(e, t, a);
     var n = ca;
     if (n && e && t) {
@@ -9633,7 +9633,7 @@ Error generating stack: ` + n.message + `
       ), C1.set(s, e), n.querySelector(i) !== null || t === "style" && n.querySelector(m0(s)) || t === "script" && n.querySelector(p0(s)) || (t = n.createElement("link"), Dt(t, "link", e), rt(t), n.head.appendChild(t)));
     }
   }
-  function Uc(e, t) {
+  function qc(e, t) {
     c2.m(e, t);
     var a = ca;
     if (a && e) {
@@ -9662,7 +9662,7 @@ Error generating stack: ` + n.message + `
       }
     }
   }
-  function qc(e, t, a) {
+  function Hc(e, t, a) {
     c2.S(e, t, a);
     var n = ca;
     if (n && e) {
@@ -9698,7 +9698,7 @@ Error generating stack: ` + n.message + `
       }
     }
   }
-  function Hc(e, t) {
+  function Zc(e, t) {
     c2.X(e, t);
     var a = ca;
     if (a && e) {
@@ -9711,7 +9711,7 @@ Error generating stack: ` + n.message + `
       }, n.set(i, s));
     }
   }
-  function Zc(e, t) {
+  function Qc(e, t) {
     c2.M(e, t);
     var a = ca;
     if (a && e) {
@@ -9762,7 +9762,7 @@ Error generating stack: ` + n.message + `
             media: a.media,
             hrefLang: a.hrefLang,
             referrerPolicy: a.referrerPolicy
-          }, C1.set(e, a), s || Qc(
+          }, C1.set(e, a), s || Gc(
             i,
             e,
             a,
@@ -9799,7 +9799,7 @@ Error generating stack: ` + n.message + `
       precedence: null
     });
   }
-  function Qc(e, t, a, n) {
+  function Gc(e, t, a, n) {
     e.querySelector('link[rel="preload"][as="style"][' + t + "]") ? n.loading = 1 : (t = e.createElement("link"), n.preload = t, t.addEventListener("load", function() {
       return n.loading |= 1;
     }), t.addEventListener("error", function() {
@@ -9896,7 +9896,7 @@ Error generating stack: ` + n.message + `
       t === "title" ? e.querySelector("head > title") : null
     );
   }
-  function Gc(e, t, a) {
+  function Fc(e, t, a) {
     if (a === 1 || t.itemProp != null) return !1;
     switch (e) {
       case "meta":
@@ -9924,7 +9924,7 @@ Error generating stack: ` + n.message + `
   function M8(e) {
     return !(e.type === "stylesheet" && (e.state.loading & 3) === 0);
   }
-  function Fc(e, t, a, n) {
+  function Yc(e, t, a, n) {
     if (a.type === "stylesheet" && (typeof n.media != "string" || matchMedia(n.media).matches !== !1) && (a.state.loading & 4) === 0) {
       if (a.instance === null) {
         var i = ra(n.href), s = t.querySelector(
@@ -9944,7 +9944,7 @@ Error generating stack: ` + n.message + `
     }
   }
   var ws = 0;
-  function Yc(e, t) {
+  function Vc(e, t) {
     return e.stylesheets && e.count === 0 && Jn(e, e.stylesheets), 0 < e.count || 0 < e.imgCount ? function(a) {
       var n = setTimeout(function() {
         if (e.stylesheets && Jn(e, e.stylesheets), e.unsuspend) {
@@ -9952,7 +9952,7 @@ Error generating stack: ` + n.message + `
           e.unsuspend = null, s();
         }
       }, 6e4 + t);
-      0 < e.imgBytes && ws === 0 && (ws = 62500 * Sc());
+      0 < e.imgBytes && ws === 0 && (ws = 62500 * Ec());
       var i = setTimeout(
         function() {
           if (e.waitingForImages = !1, e.count === 0 && (e.stylesheets && Jn(e, e.stylesheets), e.unsuspend)) {
@@ -9978,9 +9978,9 @@ Error generating stack: ` + n.message + `
   }
   var Kn = null;
   function Jn(e, t) {
-    e.stylesheets = null, e.unsuspend !== null && (e.count++, Kn = /* @__PURE__ */ new Map(), t.forEach(Vc, e), Kn = null, $n.call(e));
+    e.stylesheets = null, e.unsuspend !== null && (e.count++, Kn = /* @__PURE__ */ new Map(), t.forEach(Xc, e), Kn = null, $n.call(e));
   }
-  function Vc(e, t) {
+  function Xc(e, t) {
     if (!(t.state.loading & 4)) {
       var a = Kn.get(e);
       if (a) var n = a.get(null);
@@ -10005,11 +10005,11 @@ Error generating stack: ` + n.message + `
     _currentValue2: te,
     _threadCount: 0
   };
-  function Xc(e, t, a, n, i, s, d, m, x) {
+  function $c(e, t, a, n, i, s, d, m, x) {
     this.tag = 1, this.containerInfo = e, this.pingCache = this.current = this.pendingChildren = null, this.timeoutHandle = -1, this.callbackNode = this.next = this.pendingContext = this.context = this.cancelPendingCommit = null, this.callbackPriority = 0, this.expirationTimes = B1(-1), this.entangledLanes = this.shellSuspendCounter = this.errorRecoveryDisabledLanes = this.expiredLanes = this.warmLanes = this.pingedLanes = this.suspendedLanes = this.pendingLanes = 0, this.entanglements = B1(0), this.hiddenUpdates = B1(null), this.identifierPrefix = n, this.onUncaughtError = i, this.onCaughtError = s, this.onRecoverableError = d, this.pooledCache = null, this.pooledCacheLanes = 0, this.formState = x, this.incompleteTransitions = /* @__PURE__ */ new Map();
   }
   function B8(e, t, a, n, i, s, d, m, x, T, Z, V) {
-    return e = new Xc(
+    return e = new $c(
       e,
       t,
       a,
@@ -10055,7 +10055,7 @@ Error generating stack: ` + n.message + `
     }
   }
   var Wn = !0;
-  function $c(e, t, a, n) {
+  function Kc(e, t, a, n) {
     var i = B.T;
     B.T = null;
     var s = J.p;
@@ -10065,7 +10065,7 @@ Error generating stack: ` + n.message + `
       J.p = s, B.T = i;
     }
   }
-  function Kc(e, t, a, n) {
+  function Jc(e, t, a, n) {
     var i = B.T;
     B.T = null;
     var s = J.p;
@@ -10086,7 +10086,7 @@ Error generating stack: ` + n.message + `
           In,
           a
         ), U8(e, n);
-      else if (Wc(
+      else if (Ic(
         i,
         e,
         t,
@@ -10094,7 +10094,7 @@ Error generating stack: ` + n.message + `
         n
       ))
         n.stopPropagation();
-      else if (U8(e, n), t & 4 && -1 < Jc.indexOf(e)) {
+      else if (U8(e, n), t & 4 && -1 < Wc.indexOf(e)) {
         for (; i !== null; ) {
           var s = b2(i);
           if (s !== null)
@@ -10254,7 +10254,7 @@ Error generating stack: ` + n.message + `
         return 32;
     }
   }
-  var js = !1, Q2 = null, G2 = null, F2 = null, v0 = /* @__PURE__ */ new Map(), y0 = /* @__PURE__ */ new Map(), Y2 = [], Jc = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(
+  var js = !1, Q2 = null, G2 = null, F2 = null, v0 = /* @__PURE__ */ new Map(), y0 = /* @__PURE__ */ new Map(), Y2 = [], Wc = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(
     " "
   );
   function U8(e, t) {
@@ -10289,7 +10289,7 @@ Error generating stack: ` + n.message + `
       targetContainers: [i]
     }, t !== null && (t = b2(t), t !== null && N8(t)), e) : (e.eventSystemFlags |= n, t = e.targetContainers, i !== null && t.indexOf(i) === -1 && t.push(i), e);
   }
-  function Wc(e, t, a, n, i) {
+  function Ic(e, t, a, n, i) {
     switch (t) {
       case "focusin":
         return Q2 = C0(
@@ -10393,13 +10393,13 @@ Error generating stack: ` + n.message + `
   function H8(e, t, a) {
     Pn(e) && a.delete(t);
   }
-  function Ic() {
+  function Pc() {
     js = !1, Q2 !== null && Pn(Q2) && (Q2 = null), G2 !== null && Pn(G2) && (G2 = null), F2 !== null && Pn(F2) && (F2 = null), v0.forEach(H8), y0.forEach(H8);
   }
   function ei(e, t) {
     e.blockedOn === t && (e.blockedOn = null, js || (js = !0, c.unstable_scheduleCallback(
       c.unstable_NormalPriority,
-      Ic
+      Pc
     )));
   }
   var ti = null;
@@ -10532,7 +10532,7 @@ Error generating stack: ` + n.message + `
       throw typeof e.render == "function" ? Error(o(188)) : (e = Object.keys(e).join(","), Error(o(268, e)));
     return e = v(t), e = e !== null ? w(e) : null, e = e === null ? null : e.stateNode, e;
   };
-  var Pc = {
+  var er = {
     bundleType: 0,
     version: "19.2.0",
     rendererPackageName: "react-dom",
@@ -10544,7 +10544,7 @@ Error generating stack: ` + n.message + `
     if (!ni.isDisabled && ni.supportsFiber)
       try {
         m2 = ni.inject(
-          Pc
+          er
         ), wt = ni;
       } catch {
       }
@@ -10586,7 +10586,7 @@ Error generating stack: ` + n.message + `
   }, x0.version = "19.2.0", x0;
 }
 var P8;
-function ur() {
+function dr() {
   if (P8) return Bs.exports;
   P8 = 1;
   function c() {
@@ -10597,29 +10597,29 @@ function ur() {
         console.error(r);
       }
   }
-  return c(), Bs.exports = or(), Bs.exports;
+  return c(), Bs.exports = ur(), Bs.exports;
 }
-var dr = ur();
-const va = { v: "vehicle", m: "map", s: "media" }, fr = { vvv: "single", mvv: "dual", vms: "triple", mmm: "map", sss: "music" }, E9 = {}, j9 = {}, Ks = [0, 637, 1283, 1920], hr = [0, 628, 1274, 1920], D9 = (c) => fr[c] ?? c, e9 = (c, r, u, o) => ({ x: c, y: 0, width: r, height: 980, opacity: u, radius: o });
+var fr = dr();
+const va = { v: "vehicle", m: "map", s: "media" }, hr = { vvv: "single", mvv: "dual", vms: "triple", mmm: "map", sss: "music" }, j9 = {}, D9 = {}, Ks = [0, 637, 1283, 1920], mr = [0, 628, 1274, 1920], k9 = (c) => hr[c] ?? c, e9 = (c, r, u, o) => ({ x: c, y: 0, width: r, height: 980, opacity: u, radius: o });
 for (const c of Object.keys(va)) for (const r of Object.keys(va)) for (const u of Object.keys(va)) {
   if (c === u && c !== r) continue;
-  const o = c + r + u, f = D9(o), h = c === u, p = {};
+  const o = c + r + u, f = k9(o), h = c === u, p = {};
   for (const [_, D] of Object.entries(va)) {
     const G = o.indexOf(_), W = o.split(_).length - 1;
-    p[D] = G < 0 ? e9(_ === "m" ? -646 : 1938, 628, 0, h ? 0 : 24) : e9(G * 646, hr[W], 1, h ? 0 : 24);
+    p[D] = G < 0 ? e9(_ === "m" ? -646 : 1938, 628, 0, h ? 0 : 24) : e9(G * 646, mr[W], 1, h ? 0 : 24);
   }
   const y = p.vehicle, g = +(y.opacity === 1 && y.width === 628), v = +(f === "single"), w = +(f === "map");
   let b = Ks[1];
-  h ? b = f === "map" ? 1920 : 0 : c === r && (b = Ks[2]), E9[f] = o, j9[f] = {
+  h ? b = f === "map" ? 1920 : 0 : c === r && (b = Ks[2]), j9[f] = o, D9[f] = {
     panes: p,
     split: { position: b, second: r !== u && c !== r ? 1283 : 1920 },
     weights: { single: v, dual: 1 - g - v - w, triple: g, map: w },
     camera: { homeWeight: 1 - g, topWeight: g, framingWidth: y.width }
   };
 }
-const Nt = Object.freeze(j9);
-function k9(c, r = "main") {
-  const u = E9[c], o = [...new Set(u)], [f, h, p] = o;
+const Nt = Object.freeze(D9);
+function M9(c, r = "main") {
+  const u = j9[c], o = [...new Set(u)], [f, h, p] = o;
   let y, g, v;
   if (p)
     y = o, r === "second" ? (v = 2, g = [p + p + p, h + p + p, u, f + h + h]) : (v = 1, g = [h + h + p, u, f + f + h, f + f + f]);
@@ -10629,7 +10629,7 @@ function k9(c, r = "main") {
   } else
     v = u[0] === u[1] ? 2 : 1, y = o, g = [h + h + h, f + h + h, f + f + h, f + f + f];
   return { frames: g.map((b, _) => {
-    const D = D9(b), G = Nt[D], W = { ...G.panes };
+    const D = k9(b), G = Nt[D], W = { ...G.panes };
     for (const Y of y) {
       if (b.includes(Y)) continue;
       const H = va[Y], N = y.indexOf(Y) < y.indexOf(b[0]);
@@ -10638,14 +10638,14 @@ function k9(c, r = "main") {
     return { mode: D, position: Ks[_], layout: { ...G, panes: W } };
   }), start: v, fromThreePanes: o.length === 3 };
 }
-function mr(c, r, u = 0, o = c.frames[c.start].position) {
+function pr(c, r, u = 0, o = c.frames[c.start].position) {
   const f = (y) => c.frames.reduce((g, v) => Math.abs(y - v.position) < Math.abs(y - g.position) ? v : g), h = f(r), p = Math.abs(r - h.position) < 96 ? h : f(r + Math.max(-240, Math.min(240, u * 0.16)));
   return c.fromThreePanes && p === c.frames[c.start] && o - r >= 64 ? c.frames[c.start - 1] : p;
 }
 const X2 = (c) => JSON.parse(JSON.stringify(c)), fa = (c) => Math.max(0, Math.min(1, c));
-function M9(c, r, u = []) {
+function B9(c, r, u = []) {
   for (const [o, f] of Object.entries(c))
-    typeof f == "number" ? r([...u, o], f) : M9(f, r, [...u, o]);
+    typeof f == "number" ? r([...u, o], f) : B9(f, r, [...u, o]);
 }
 function _t(c, r) {
   return r.reduce((u, o) => u[o], c);
@@ -10665,7 +10665,7 @@ function s4(c, r, u, o, f = 13) {
     velocity: (r - f * p * o) * y
   };
 }
-function pr({
+function gr({
   onFrame: c = () => {
   },
   initialMode: r = "single",
@@ -10679,7 +10679,7 @@ function pr({
   if (!Nt[r]) throw new RangeError(`Unknown HMI layout: ${r}`);
   let g = r, v = Nt[g], w = X2(Nt[g]);
   const b = X2(w), _ = [];
-  M9(b, (U) => {
+  B9(b, (U) => {
     _.push(U), D1(b, U, 0);
   });
   let D = null, G = null, W = !1, Y = !1, H = !0, N = !1, ae = y(), ne = 0, $ = null;
@@ -10722,7 +10722,7 @@ function pr({
     /** Freeze the exact live sample, even if a previous snap is still moving. */
     beginSplitDrag(U, k = y(), O = "main", P) {
       if (W || $ || !Number.isFinite(U)) return !1;
-      const K = k9(g, O);
+      const K = M9(g, O);
       let ce = K.frames[K.start].position;
       O === "main" && (ce = w.split.position), O === "second" && (ce = w.split.second), ce = Math.max(0, Math.min(1920, P ?? ce));
       const { from: B, to: J, t: te } = t9(K, ce), fe = X2(B);
@@ -10755,7 +10755,7 @@ function pr({
     /** Project the last velocity and snap to a real source layout. */
     endSplitDrag({ cancel: U = !1 } = {}) {
       if (!$ || W) return g;
-      const k = Math.max(0, y() - $.timestamp), O = $.velocity * Math.exp(-k / 80), P = U ? $.track.frames[$.track.start] : mr($.track, $.previous, O, $.base), K = P.mode, ce = Math.exp(-k / 80);
+      const k = Math.max(0, y() - $.timestamp), O = $.velocity * Math.exp(-k / 80), P = U ? $.track.frames[$.track.start] : pr($.track, $.previous, O, $.base), K = P.mode, ce = Math.exp(-k / 80);
       for (const B of _) {
         const J = _t(P.layout, B) - _t(w, B), te = Math.sign(J), fe = _t(b, B) * ce * te, he = Math.min(Math.max(0, fe), f * Math.abs(J));
         D1(b, B, te * he);
@@ -10786,8 +10786,8 @@ function pr({
   };
   return c(pe()), ee(), I;
 }
-const gr = 1080, Ns = (c) => Math.max(0, Math.min(1, c));
-function vr({
+const vr = 1080, Ns = (c) => Math.max(0, Math.min(1, c));
+function yr({
   onFrame: c = () => {
   },
   reducedMotion: r = !1,
@@ -10820,7 +10820,7 @@ function vr({
     },
     move(U, k = f()) {
       if (!v || b) return;
-      const O = Ns(Y + (U - W) / gr);
+      const O = Ns(Y + (U - W) / vr);
       if (O === p) return;
       const P = Math.max(1, k - ae), K = (O - p) / (P / 1e3);
       g += (K - g) * (1 - Math.exp(-P / 40)), p = O, N = U, ae = k, $();
@@ -10848,7 +10848,7 @@ function vr({
     }
   };
 }
-const yr = `<?xml version="1.0" encoding="UTF-8"?>
+const Cr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>EC9FA0BD-D7FD-5906-A29D-C9FCD1C67855</title>
     <g id="icon/图标库/泊车/俯视备份" stroke="none" fill="none">
@@ -10862,7 +10862,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M10.4936505,13.9270601 L7.30141005,5.46440918 C7.01895256,4.71561249 6.30229914,4.22 5.502,4.22 C4.70170086,4.22 3.98504744,4.71561249 3.70258995,5.46440918 L0.510349475,13.9270601 C0.263633672,14.5811054 0.746964806,15.28 1.44599548,15.28 L2.04831354,15.28 C2.47335769,15.28 2.85195828,15.0113123 2.99226215,14.6100925 L3.556,12.998 L7.448,12.998 L8.01173785,14.6100925 C8.15204172,15.0113123 8.53064231,15.28 8.95568646,15.28 L9.55800452,15.28 C10.2570352,15.28 10.7403663,14.5811054 10.4936505,13.9270601 Z M5.46,7.608 L5.544,7.608 L6.58,10.562 L4.424,10.562 L5.46,7.608 Z" id="形状" fill-rule="nonzero"></path>
         </g>
     </g>
-</svg>`, Cr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, br = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>06782B96-286F-55D9-A813-203F7F3A1973</title>
     <defs>
@@ -10884,7 +10884,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, br = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, xr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>D626EFD4-954B-543F-8D93-D98994433BEB</title>
     <defs>
@@ -10906,21 +10906,21 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, xr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, wr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>23457955-75C9-55AB-AE4B-7803681FC95B</title>
     <g id="icon/图标库/泊车/车尾" stroke="none" fill="none">
         <path d="M34,8 L34,18 C34,23.5228475 29.5228475,28 24,28 C18.4771525,28 14,23.5228475 14,18 L14,8" id="路径" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3.5" stroke-linecap="round"></path>
         <path d="M33.7677221,29.3841826 L42.2659513,37.8837407 C37.4585291,42.302336 31.0443011,45 24,45 C16.9552083,45 10.5405776,42.3019603 5.73304445,37.8828177 L14.2312811,29.3833264 C16.8558228,31.6376859 20.2688186,33 24,33 C27.730709,33 31.143313,31.6380308 33.7677221,29.3841826 Z" id="形状结合" fill-opacity="0.3" fill="color(display-p3 0.000 0.000 0.000)" fill-rule="evenodd"></path>
     </g>
-</svg>`, wr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Ar = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>F016533D-638E-5FE8-8E3B-969778BE20B9</title>
     <g id="icon/图标库/泊车/车尾" stroke="none" fill="none">
         <path d="M34,8 L34,18 C34,23.5228475 29.5228475,28 24,28 C18.4771525,28 14,23.5228475 14,18 L14,8" id="路径" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3.5" stroke-linecap="round"></path>
         <path d="M33.7677221,29.3841826 L42.2659513,37.8837407 C37.4585291,42.302336 31.0443011,45 24,45 C16.9552083,45 10.5405776,42.3019603 5.73304445,37.8828177 L14.2312811,29.3833264 C16.8558228,31.6376859 20.2688186,33 24,33 C27.730709,33 31.143313,31.6380308 33.7677221,29.3841826 Z" id="形状结合" fill-opacity="0.3" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd"></path>
     </g>
-</svg>`, Ar = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Lr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>772AE724-98EA-53E6-90BB-D9F9502797A6</title>
     <defs>
@@ -10931,7 +10931,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M24,14.6284271 L24,20.8 C24,21.920105 24,22.4801575 23.782013,22.907981 C23.5902663,23.2843052 23.2843052,23.5902663 22.907981,23.782013 C22.4801575,24 21.920105,24 20.8,24 L14.6284271,24 C12.9365345,24 12.0905882,24 11.529531,23.5208119 C11.0427115,23.1050288 10.7843622,22.4813183 10.8345925,21.8430818 C10.8924826,21.1075174 11.490657,20.509343 12.6870058,19.3129942 L19.3129942,12.6870058 C20.509343,11.490657 21.1075174,10.8924826 21.8430818,10.8345925 C22.4813183,10.7843622 23.1050288,11.0427115 23.5208119,11.529531 C24,12.0905882 24,12.9365345 24,14.6284271 Z" id="矩形"></path>
         </g>
     </g>
-</svg>`, Lr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Sr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>51B729D3-BB97-597A-BD74-DE7CFA525D31</title>
     <defs>
@@ -10951,7 +10951,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Sr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Er = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>C88CCD3C-1619-5ECE-BDB8-7BEF544AEA3B</title>
     <defs>
@@ -10966,7 +10966,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
         <path d="M21.2500003,7.85566223 L11.3935933,13.5462618 C9.56025998,14.6047367 8.64359341,16.1924497 8.64359341,18.309401 L8.64359341,29.690599 C8.64359341,31.8075503 9.56026038,33.3952637 11.3935935,34.453739 L21.2500003,40.144337 C23.0833336,41.202811 24.916667,41.202811 26.7500003,40.144337 L36.6064053,34.453739 C38.4397386,33.3952637 39.3564053,31.8075503 39.3564053,29.690599 L39.3564053,18.309401 C39.3564053,16.1924503 38.4397386,14.6047371 36.6064053,13.5462613 L26.7500003,7.85566258 C24.916667,6.79718679 23.0833336,6.79718668 21.2500003,7.85566223 Z M11.6435934,18.309401 C11.6435934,17.3471516 12.0602597,16.6254648 12.8935923,16.1443405 L22.7500003,10.4537382 C23.5833336,9.97261307 24.416667,9.97261317 25.2500003,10.4537385 L35.1064053,16.1443377 C35.9397386,16.6254626 36.3564053,17.3471503 36.3564053,18.309401 L36.3564053,29.690599 C36.3564053,30.6528503 35.9397386,31.3745383 35.1064053,31.855663 L25.2500003,37.546261 C24.416667,38.0273857 23.5833336,38.0273857 22.7500003,37.546261 L12.8935931,31.855663 C12.0602603,31.3745383 11.6435934,30.6528503 11.6435934,29.690599 L11.6435934,18.309401 Z" id="形状" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd" mask="url(#mask-3)"></path>
         <circle id="椭圆形" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3" mask="url(#mask-3)" cx="24" cy="24" r="5.25"></circle>
     </g>
-</svg>`, Er = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, jr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>A5935DFD-51A6-5BD6-9B1C-62CEB80084C3</title>
     <g id="surround-icon-top-view" stroke="none" fill="none" fill-rule="evenodd">
@@ -10978,7 +10978,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M30.8124811,6 C37.5907232,6 40.8307119,7.79485556 40.8307119,12.1842308 L40.8307119,36.1292308 C40.8307119,38.9700996 38.6258759,41.2884615 35.8994811,41.2884615 L25.7254811,41.2884615 C22.9990862,41.2884615 20.7942503,38.9700996 20.7942503,36.1292308 L20.7942503,12.2102308 C20.7942376,12.1985705 20.7942332,12.1946061 20.7950299,12.1850103 C20.7942503,7.86616274 23.9359875,6.05820416 30.4824203,6.00141513 L30.8124811,6 Z M30.8124811,8.28846154 C25.4655179,8.28846154 23.0827119,9.44175675 23.0827119,12.1842308 C23.0827289,12.1946061 23.0827246,12.1985704 23.0827119,12.2102308 L23.0827119,36.1292308 C23.0827119,37.7166468 24.2764743,39 25.7254811,39 L35.8994811,39 C37.3484878,39 38.5422503,37.7166468 38.5422503,36.1292308 L38.5422503,12.1842308 C38.5422503,9.44175675 36.1594443,8.28846154 30.8124811,8.28846154 Z M34.1015811,31.4292308 C34.3025811,31.4292308 34.4645811,31.6212308 34.4645811,31.8582308 L34.4645811,34.2152308 C34.4645811,34.4522308 34.3025811,34.6442308 34.1015811,34.6442308 L27.5585811,34.6442308 C27.3575811,34.6442308 27.1955811,34.4522308 27.1955811,34.2152308 L27.1955811,31.8582308 C27.1955811,31.6212308 27.3575811,31.4292308 27.5585811,31.4292308 L34.1015811,31.4292308 Z M30.8253811,16.2261308 C32.9393811,16.2261308 34.5003811,16.8441308 35.0483811,17.0961308 C35.1623811,17.1481308 35.2043811,17.2961308 35.1533811,17.4241308 L33.6283811,20.1071308 C33.5743811,20.2091308 33.4863811,20.2661308 33.3953811,20.2261308 C33.0333811,20.0711308 32.0843811,19.8131308 30.8223811,19.8131308 C29.5673811,19.8131308 28.5863811,20.0761308 28.2113811,20.2321308 C28.1173811,20.2711308 28.0263811,20.2211308 27.9733811,20.1131308 L26.4713811,17.4181308 C26.4213811,17.2891308 26.4643811,17.1421308 26.5783811,17.0911308 C27.1313811,16.8421308 28.7143811,16.2261308 30.8253811,16.2261308 Z M21.9384811,11.3544615 C21.5248129,11.3544615 21.1788534,11.6483023 21.1011582,12.04 L22.7758041,12.04 C22.6981087,11.6483023 22.3521493,11.3544615 21.9384811,11.3544615 Z" id="形状结合" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="0.8" transform="translate(27.4154, 23.6442) scale(-1, 1) translate(-27.4154, -23.6442)"></path>
         </g>
     </g>
-</svg>`, jr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Dr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>A7C5FE70-2345-5CF0-8C21-BC8F739B2CBD</title>
     <g id="surround-icon-wheel-front-selected" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
@@ -10989,7 +10989,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Dr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, kr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>12511747-CAED-55C6-8C6C-C032015BE5DD</title>
     <g id="surround-icon-wheel-front" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
@@ -11000,7 +11000,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, kr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Mr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>60781D46-3328-5CF6-A430-83115A02D322</title>
     <g id="surround-icon-wheel-rear-selected" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
@@ -11011,7 +11011,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Mr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Br = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>11D8870D-62C1-5F2A-9DE0-110A92507160</title>
     <g id="surround-icon-wheel-rear" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
@@ -11022,7 +11022,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Br = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Tr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>4F5FD3D2-75E1-52E9-B901-FE4E880AAEDC</title>
     <g id="weather-asset-air" stroke="none" fill="none" fill-rule="nonzero">
@@ -11030,7 +11030,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M23.9620911,11.9389764 C23.1504002,11.9389764 22.4923977,11.2810642 22.4923977,10.4694883 C22.4923977,9.65791223 23.1504002,9 23.9620911,9 C24.773782,9 25.4317845,9.65791223 25.4317845,10.4694883 C25.4317845,11.2810642 24.773782,11.9389764 23.9620911,11.9389764 Z M23.9620911,18.5516735 C22.9474788,18.5516735 22.1249735,17.7292827 22.1249735,16.7148129 C22.1249735,15.7003436 22.9474788,14.8779529 23.9620911,14.8779529 C24.9767034,14.8779529 25.7992087,15.7003436 25.7992087,16.7148129 C25.7992087,17.7292827 24.9767034,18.5516735 23.9620911,18.5516735 Z M23.9620911,25.8991148 C22.7445575,25.8991148 21.7575505,24.9122458 21.7575505,23.6948825 C21.7575505,22.4775181 22.7445575,21.4906502 23.9620911,21.4906502 C25.1796247,21.4906502 26.1666318,22.4775181 26.1666318,23.6948825 C26.1666318,24.9122458 25.1796247,25.8991148 23.9620911,25.8991148 Z M23.9620911,32.5118116 C22.9474788,32.5118116 22.1249735,31.6894224 22.1249735,30.6749521 C22.1249735,29.6604817 22.9474788,28.8380904 23.9620911,28.8380904 C24.9767034,28.8380904 25.7992087,29.6604817 25.7992087,30.6749521 C25.7992087,31.6894224 24.9767034,32.5118116 23.9620911,32.5118116 Z M23.9620911,38.389765 C23.1504002,38.389765 22.4923977,37.7318524 22.4923977,36.9202761 C22.4923977,36.1086998 23.1504002,35.4507872 23.9620911,35.4507872 C24.773782,35.4507872 25.4317845,36.1086998 25.4317845,36.9202761 C25.4317845,37.7318524 24.773782,38.389765 23.9620911,38.389765 Z M17.3484692,14.143209 C16.5367798,14.143209 15.8787752,13.4852965 15.8787752,12.6737206 C15.8787752,11.8621448 16.5367798,11.2042323 17.3484692,11.2042323 C18.1601586,11.2042323 18.8181626,11.8621448 18.8181626,12.6737206 C18.8181626,13.4852965 18.1601586,14.143209 17.3484692,14.143209 Z M17.3484692,21.4906502 C16.3338575,21.4906502 15.5113516,20.6682589 15.5113516,19.6537896 C15.5113516,18.6393203 16.3338575,17.8169291 17.3484692,17.8169291 C18.3630804,17.8169291 19.1855868,18.6393203 19.1855868,19.6537896 C19.1855868,20.6682589 18.3630804,21.4906502 17.3484692,21.4906502 Z M17.3484692,28.8380904 C16.3338575,28.8380904 15.5113516,28.0157012 15.5113516,27.0012309 C15.5113516,25.9867606 16.3338575,25.1643703 17.3484692,25.1643703 C18.3630804,25.1643703 19.1855868,25.9867606 19.1855868,27.0012309 C19.1855868,28.0157012 18.3630804,28.8380904 17.3484692,28.8380904 Z M17.3484692,36.1855327 C16.5367798,36.1855327 15.8787752,35.5276201 15.8787752,34.7160438 C15.8787752,33.9044675 16.5367798,33.2465549 17.3484692,33.2465549 C18.1601586,33.2465549 18.8181626,33.9044675 18.8181626,34.7160438 C18.8181626,35.5276201 18.1601586,36.1855327 17.3484692,36.1855327 Z M30.5757141,14.143209 C29.7640221,14.143209 29.1060197,13.4852965 29.1060197,12.6737206 C29.1060197,11.8621448 29.7640221,11.2042323 30.5757141,11.2042323 C31.387404,11.2042323 32.0454064,11.8621448 32.0454064,12.6737206 C32.0454064,13.4852965 31.387404,14.143209 30.5757141,14.143209 Z M30.5757141,21.4906502 C29.5611019,21.4906502 28.7385955,20.6682589 28.7385955,19.6537896 C28.7385955,18.6393203 29.5611019,17.8169291 30.5757141,17.8169291 C31.5903264,17.8169291 32.4128306,18.6393203 32.4128306,19.6537896 C32.4128306,20.6682589 31.5903264,21.4906502 30.5757141,21.4906502 Z M30.5757141,28.8380904 C29.5611019,28.8380904 28.7385955,28.0157012 28.7385955,27.0012309 C28.7385955,25.9867606 29.5611019,25.1643703 30.5757141,25.1643703 C31.5903264,25.1643703 32.4128306,25.9867606 32.4128306,27.0012309 C32.4128306,28.0157012 31.5903264,28.8380904 30.5757141,28.8380904 Z M30.5757141,36.1855327 C29.7640221,36.1855327 29.1060197,35.5276201 29.1060197,34.7160438 C29.1060197,33.9044675 29.7640221,33.2465549 30.5757141,33.2465549 C31.387404,33.2465549 32.0454064,33.9044675 32.0454064,34.7160438 C32.0454064,35.5276201 31.387404,36.1855327 30.5757141,36.1855327 Z M36.4544877,17.0821852 C35.6428001,17.0821852 34.9847954,16.4242726 34.9847954,15.6126968 C34.9847954,14.801121 35.6428001,14.143209 36.4544877,14.143209 C37.2661775,14.143209 37.9241822,14.801121 37.9241822,15.6126968 C37.9241822,16.4242726 37.2661775,17.0821852 36.4544877,17.0821852 Z M36.4544877,25.1643703 C35.6428001,25.1643703 34.9847954,24.5064588 34.9847954,23.6948825 C34.9847954,22.8833051 35.6428001,22.2253936 36.4544877,22.2253936 C37.2661775,22.2253936 37.9241822,22.8833051 37.9241822,23.6948825 C37.9241822,24.5064588 37.2661775,25.1643703 36.4544877,25.1643703 Z M36.4544877,33.2465549 C35.6428001,33.2465549 34.9847954,32.5886423 34.9847954,31.7770682 C34.9847954,30.9654897 35.6428001,30.3075793 36.4544877,30.3075793 C37.2661775,30.3075793 37.9241822,30.9654897 37.9241822,31.7770682 C37.9241822,32.5886423 37.2661775,33.2465549 36.4544877,33.2465549 Z M11.4696938,17.0821852 C10.6580043,17.0821852 10,16.4242726 10,15.6126968 C10,14.801121 10.6580043,14.143209 11.4696938,14.143209 C12.2813833,14.143209 12.9393876,14.801121 12.9393876,15.6126968 C12.9393876,16.4242726 12.2813833,17.0821852 11.4696938,17.0821852 Z M11.4696938,25.1643703 C10.6580043,25.1643703 10,24.5064588 10,23.6948825 C10,22.8833051 10.6580043,22.2253936 11.4696938,22.2253936 C12.2813833,22.2253936 12.9393876,22.8833051 12.9393876,23.6948825 C12.9393876,24.5064588 12.2813833,25.1643703 11.4696938,25.1643703 Z M11.4696938,33.2465549 C10.6580043,33.2465549 10,32.5886423 10,31.7770682 C10,30.9654897 10.6580043,30.3075793 11.4696938,30.3075793 C12.2813833,30.3075793 12.9393876,30.9654897 12.9393876,31.7770682 C12.9393876,32.5886423 12.2813833,33.2465549 11.4696938,33.2465549 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Tr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, _r = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>532FBFD7-17EE-5F41-B419-E6DCC39D9748</title>
     <g id="weather-asset-car-wash" stroke="none" fill="none" fill-rule="evenodd">
@@ -11038,7 +11038,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M18.5448251,11.5694012 C18.5448251,10.8936673 17.9329773,10.0372002 16.7092815,9 C15.4855862,10.0372002 14.8737385,10.8936673 14.8737385,11.5694012 C14.8737385,12.5830019 15.6955396,13.4046875 16.7092815,13.4046875 C17.7230245,13.4046875 18.5448251,12.5830019 18.5448251,11.5694012 Z M25.519889,11.5694012 C25.519889,10.8936673 24.9080415,10.0372002 23.6843465,9 C22.4606508,10.0372002 21.8488029,10.8936673 21.8488029,11.5694012 C21.8488029,12.5830019 22.6706035,13.4046875 23.6843465,13.4046875 C24.6980895,13.4046875 25.519889,12.5830019 25.519889,11.5694012 Z M32.494954,11.5694012 C32.494954,10.8936673 31.8831065,10.0372002 30.6594115,9 C29.435715,10.0372002 28.8238668,10.8936673 28.8238668,11.5694012 C28.8238668,12.5830019 29.6456685,13.4046875 30.6594115,13.4046875 C31.6731545,13.4046875 32.494954,12.5830019 32.494954,11.5694012 Z M25.9154511,34.6940134 L27.9705435,37.262516 C28.5583957,37.9972285 29.3228317,38.3645848 30.2638515,38.3645848 L33.9633893,38.3645848 C35.9213016,38.3645848 36.9002577,37.3857649 36.9002577,35.428125 L36.9002577,26.6996542 C37.0592557,26.6471786 37.2180824,26.5937317 37.3767375,26.5393137 C37.9701479,26.3357775 38.368693,25.7777905 38.368693,25.1505267 C38.368693,24.3396458 37.7112515,23.6822974 36.9002577,23.6822974 C36.7381343,23.6822974 36.5771309,23.7091406 36.4237778,23.7617403 C36.2918706,23.8069838 36.1598387,23.8515045 36.0276821,23.8953025 L33.7073161,17.3218488 C33.1310172,15.6892275 31.9770843,14.8729169 30.2455172,14.8729169 L17.1231752,14.8729169 C15.39161,14.8729169 14.2376772,15.6892275 13.6613768,17.3218488 L11.3410111,23.8952992 C11.208888,23.8515119 11.0768563,23.8069908 10.9449162,23.7617359 C10.7915641,23.7091368 10.6305589,23.6822924 10.4684346,23.6822924 C9.65744054,23.6822924 9,24.3396397 9,25.1505212 C9,25.7777856 9.3985458,26.3357698 9.99195309,26.5393065 C10.1506211,26.5937294 10.3094482,26.6471766 10.4684346,26.6996481 L10.4684346,35.428125 C10.4684346,37.3857649 11.447391,38.3645848 13.4053037,38.3645848 L17.1048426,38.3645848 C18.0458632,38.3645848 18.8102992,37.9972285 19.3981506,37.262516 L21.4532441,34.6940134 L25.9154511,34.6940134 Z M30.9378768,18.2991608 L33.2031627,24.7165774 C30.096403,25.4952832 26.9234646,25.8846362 23.6843476,25.8846362 C20.4452247,25.8846362 17.2722853,25.4952825 14.1655296,24.7165752 L16.4308157,18.2991608 C16.546076,17.9726369 16.7768626,17.809375 17.1231752,17.809375 L30.2455172,17.809375 C30.5918314,17.809375 30.8226179,17.9726369 30.9378768,18.2991608 Z M23.6843476,28.8210938 C20.186267,28.8210938 16.759919,28.3985565 13.4053037,27.5534819 L13.4053037,35.428125 L17.1048426,35.428125 L19.1599349,32.8596201 C19.7477864,32.1249105 20.5122227,31.7575558 21.4532441,31.7575558 L25.91545,31.7575558 C26.8564692,31.7575558 27.6209055,32.1249105 28.2087592,32.8596201 L30.2638515,35.428125 L33.9633893,35.428125 L33.9633893,27.5534819 C30.608767,28.3985572 27.1824198,28.8210938 23.6843476,28.8210938 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, _r = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, zr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>EDC8F7DA-9A03-5A5C-9200-A4DAF7482098</title>
     <g id="weather-asset-clothing" stroke="none" fill="none" fill-rule="evenodd">
@@ -11046,7 +11046,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M24.2216245,13.0470871 C25.4350342,13.0470871 26.5003618,12.6500529 27.4176073,11.8559845 C28.5142673,10.906597 29.6548748,10.7537485 30.8394298,11.397439 L37.9735003,15.2741122 C39.1260254,15.9003978 39.6007233,16.8614055 39.3975941,18.1571353 L38.7606191,22.2203907 C38.5218395,23.743586 37.6318127,24.529026 36.0905386,24.5767108 L34.8561119,24.6149027 L34.8568008,32.6742173 C34.8569014,33.8302987 34.4480459,34.8169676 33.6302343,35.634224 C32.8124253,36.4514789 31.8253984,36.8597472 30.6691538,36.8590298 L17.768876,36.8509886 C16.6136493,36.8502703 15.6277464,36.4413886 14.8111672,35.6243437 C13.9945876,34.8072988 13.5863469,33.8212447 13.5864453,32.6661815 L13.5871327,24.6033751 L12.3527114,24.5651843 C10.8114411,24.5175006 9.92141401,23.7320609 9.68263024,22.2088653 L9.04565345,18.1456083 C8.84252784,16.849876 9.31722637,15.8888682 10.469749,15.2625848 L17.5957272,11.3903084 C18.7819859,10.7456922 19.923702,10.8995408 21.0208756,11.8518541 C21.9389001,12.6486761 23.0058164,13.0470871 24.2216245,13.0470871 Z M24.2216245,15.8367224 C22.3111048,15.8367224 20.6345248,15.2106351 19.1918843,13.9584605 C19.0688332,13.8516575 18.9808727,13.8126207 18.9280028,13.8413501 L11.8020243,17.7136268 L12.4390017,21.7768833 L16.3773898,21.8987307 L16.3764707,32.6664188 C16.3763918,33.5957972 16.8411062,34.0607764 17.7706139,34.0613563 L30.6708933,34.0693941 C31.0563082,34.0696349 31.3853174,33.9335455 31.6579209,33.6611255 C31.9305244,33.3887073 32.0668092,33.059817 32.0667755,32.6744546 L32.0658553,21.9102594 L36.0042453,21.7884109 L36.6412208,17.7251539 L29.5071541,13.8484804 C29.4544245,13.8198277 29.3666637,13.8586523 29.2438717,13.9649541 C27.8024607,15.2127997 26.1283783,15.8367224 24.2216245,15.8367224 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, zr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Nr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>532D06BC-44A2-5FE8-A1D7-D175E2347CE7</title>
     <g id="weather-asset-cold" stroke="none" fill="none" fill-rule="evenodd">
@@ -11054,7 +11054,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M14,29.5552072 L14,19.2776036 C14,13.6014395 18.6020827,9 24.2790404,9 C29.9559983,9 34.5580808,13.6014395 34.5580808,19.2776036 L34.5580808,29.5552072 C34.5580808,35.231371 29.9559983,39.8328098 24.2790404,39.8328098 C18.6020827,39.8328098 14,35.231371 14,29.5552072 Z M31.6212124,19.2776036 L31.6212124,22.9481827 L16.9368689,22.9481827 L16.9368689,19.2776036 C16.9368689,17.250402 17.653693,15.5200775 19.087341,14.0866299 C20.5209891,12.6531822 22.2515556,11.9364581 24.2790404,11.9364581 C26.3065249,11.9364581 28.0370913,12.653182 29.4707398,14.0866299 C30.9043882,15.5200782 31.6212124,17.2504028 31.6212124,19.2776036 Z M25.0118247,15.3000266 C25.0118247,15.8415202 24.6209222,16.291726 24.1058773,16.3839233 L24.1061504,16.3855701 C22.8460375,16.5943192 21.8209949,17.5100312 21.4701246,18.7343801 C21.36697,19.2355708 20.9232117,19.6124342 20.3914188,19.6124342 C19.7831725,19.6124342 19.2900926,19.1194236 19.2900926,18.5112623 C19.2900926,18.4141258 19.3026711,18.3199266 19.3262894,18.2302053 L19.3245091,18.2297318 C19.3328743,18.1982785 19.3415146,18.1669121 19.350428,18.1356394 C19.6241361,17.1749732 20.1468094,16.3278995 20.8422527,15.6636325 C20.8743392,15.6329858 20.9068003,15.6027184 20.9396308,15.5728414 L20.9431495,15.5696425 L20.9464133,15.5666792 C21.6941971,14.8884323 22.6282498,14.4154227 23.6604163,14.2277351 C23.7402459,14.2088448 23.8239142,14.1988547 23.9104987,14.1988547 C24.5187445,14.1988547 25.0118247,14.6918654 25.0118247,15.3000266 Z M16.9368689,29.5552072 C16.9368689,31.5824081 17.653693,33.3127325 19.087341,34.7461804 C20.5209898,36.1796283 22.2515563,36.8963522 24.2790404,36.8963522 C26.3065249,36.8963522 28.0370913,36.1796283 29.4707398,34.7461804 C30.9043882,33.3127325 31.6212124,31.5824081 31.6212124,29.5552072 L31.6212124,25.8846408 L16.9368689,25.8846408 L16.9368689,29.5552072 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Nr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Rr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>14E2F1AA-77B0-5C1D-ACDC-1BD8E97F7674</title>
     <g id="weather-asset-daily" stroke="none" fill="none" fill-rule="evenodd">
@@ -11062,7 +11062,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M16.3694521,15.8947369 L16.3694521,17.3684212 C16.3694521,18.1823144 17.029335,18.842105 17.8433421,18.842105 C18.6573492,18.842105 19.3172332,18.1823144 19.3172332,17.3684212 L19.3172332,15.8947369 L28.1605752,15.8947369 L28.1605752,17.3684212 C28.1605752,18.1823144 28.8204566,18.842105 29.6344663,18.842105 C30.4484716,18.842105 31.1083552,18.1823144 31.1083552,17.3684212 L31.1083552,15.8947369 L34.0561373,15.8947369 C35.0387299,15.8947369 35.5300262,16.385965 35.5300262,17.3684212 L35.5300262,20.3157899 L11.9477807,20.3157899 L11.9477807,17.3684212 C11.9477807,16.385965 12.4390775,15.8947369 13.421671,15.8947369 L16.3694521,15.8947369 Z M16.3694521,12.9473684 L13.421671,12.9473684 C12.2006603,12.9473684 11.1584625,13.3790005 10.2950775,14.2422648 C9.4316925,15.1055292 9,16.1475813 9,17.3684212 L9,33.5789475 C9,34.7997865 9.4316925,35.8418374 10.2950775,36.7051002 C11.1584634,37.5683667 12.2006612,38 13.421671,38 L34.0561373,38 C35.2771442,38 36.3193409,37.5683667 37.1827275,36.7051002 C38.0461147,35.8418389 38.4778084,34.799788 38.4778084,33.5789475 L38.4778084,17.3684212 C38.4778084,16.1475817 38.0461147,15.1055296 37.1827275,14.2422648 C36.3193409,13.3790005 35.2771442,12.9473684 34.0561373,12.9473684 L31.1083552,12.9473684 L31.1083552,11.4736842 C31.1083552,10.6597908 30.4484716,10 29.6344663,10 C28.8204566,10 28.1605752,10.6597908 28.1605752,11.4736842 L28.1605752,12.9473684 L19.3172332,12.9473684 L19.3172332,11.4736842 C19.3172332,10.6597908 18.6573492,10 17.8433421,10 C17.029335,10 16.3694521,10.6597908 16.3694521,11.4736842 L16.3694521,12.9473684 Z M11.9477807,23.2631575 L11.9477807,33.5789475 C11.9477807,34.5614041 12.4390775,35.0526324 13.421671,35.0526324 L34.0561373,35.0526324 C35.0387299,35.0526324 35.5300262,34.5614041 35.5300262,33.5789475 L35.5300262,23.2631575 L11.9477807,23.2631575 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Rr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Or = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>480F7A5B-877F-5A63-9B50-69206A61B0C7</title>
     <defs>
@@ -11080,7 +11080,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Or = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Ur = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>9E870B9A-AA6F-5494-9A64-8EF947164A0E</title>
     <g id="weather-asset-exercise" stroke="none" fill="none" fill-rule="nonzero">
@@ -11088,7 +11088,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M35.1249141,14.4437492 C34.7999981,14.0412047 34.4523866,13.6541769 34.0829749,13.2848183 C31.2122902,10.4145333 27.2811871,8.8605917 23.2344541,9.00984184 C23.1176569,9.01369866 23.0016652,9.00437053 22.8847788,9.01109755 C19.2678273,9.20340063 15.8618645,10.7202987 13.2969863,13.2848183 C10.7321082,15.8493385 9.21499779,19.2548243 9.02410311,22.8640935 C8.99414126,23.3846758 8.99225743,23.9040022 9.01764427,24.4200086 C9.17005501,27.516859 10.3051965,30.4934329 12.2550491,32.908974 C12.579965,33.3115167 12.9275765,33.6985445 13.2969863,34.0679045 C16.054194,36.8247263 19.7931465,38.3645852 23.6598385,38.3645852 L23.6626199,38.3645852 L23.6641469,38.3645852 C23.6884559,38.3645852 23.7129461,38.3625227 23.7372568,38.3624346 C23.989869,38.3612685 24.2425716,38.3559757 24.4951838,38.3416247 C28.1121347,38.1493215 31.5180997,36.6324231 34.0829749,34.0679045 C36.6478562,31.5033837 38.164963,28.0978957 38.355858,24.4886243 C38.3858212,23.968042 38.3877078,23.4487161 38.3623173,22.9327103 C38.2099053,19.8358593 37.0746756,16.8592871 35.1249141,14.4437492 Z M24.673429,11.9746644 C24.8304153,11.9876698 24.9866841,12.0059671 25.1426841,12.0251616 C25.3531327,12.051083 25.5625977,12.0816686 25.7708061,12.1188915 C25.9288673,12.1472345 26.0862121,12.1787169 26.2427496,12.2134281 C26.4461139,12.2584548 26.6476824,12.3097592 26.8480874,12.3655487 C27.0034569,12.4087809 27.1583793,12.4531795 27.3116883,12.5026901 C27.5096687,12.5666416 27.7046899,12.6384864 27.8989037,12.7128427 C28.0486229,12.7701565 28.1985228,12.8266634 28.3458196,12.890077 C28.539496,12.973492 28.7289549,13.0664145 28.9180559,13.1602339 C29.0588934,13.2301052 29.2009898,13.2971963 29.339046,13.3727184 C29.5320043,13.4783771 29.7188619,13.5950687 29.9059887,13.7115807 C30.0319375,13.789973 30.1604864,13.8637908 30.2835635,13.9470264 C30.4864762,14.0843468 30.6810518,14.234674 30.8756231,14.3849108 C30.9746587,14.4613299 31.0778199,14.5315595 31.1746138,14.6113873 C31.4614921,14.8479983 31.7393154,15.0975261 32.0046644,15.3628396 C32.2818571,15.640172 32.5406566,15.9321246 32.7866345,16.2329576 C32.8636006,16.3271359 32.9325871,16.4267848 33.0064129,16.5230261 C33.1691409,16.7350617 33.3280083,16.9494296 33.4753073,17.1712419 C33.5538892,17.2896377 33.6263751,17.4114416 33.7005604,17.5323487 C33.8291055,17.7421417 33.9525438,17.9544466 34.0674578,18.1714149 C34.1360847,18.3009319 34.2018377,18.4318844 34.2655285,18.5638246 C34.3723698,18.785278 34.4709561,19.0102292 34.5637125,19.2377809 C34.6166373,19.3676586 34.6704635,19.4969962 34.718723,19.6286661 C34.8102234,19.8786431 34.889526,20.1327446 34.9638898,20.3885512 C34.9967225,20.501565 35.0345795,20.6129645 35.0640933,20.7270542 C35.1583773,21.0920183 35.2382108,21.4612864 35.2970618,21.8350396 C35.2979588,21.8407805 35.2995717,21.8464306 35.3004665,21.8521716 C35.3560868,22.2093306 35.3886486,22.5707969 35.4110743,22.9335163 C32.5780643,22.7566411 29.8784495,21.5518776 27.8466051,19.5203168 C25.8161962,17.490193 24.6118015,14.7932855 24.4335547,11.9628244 C24.5133931,11.9677578 24.5937695,11.9681162 24.673429,11.9746644 Z M22.0330193,35.3055843 C21.8328842,35.2773309 21.6354423,35.2378682 21.4373716,35.19939 C21.2192942,35.1570543 21.0006805,35.1168709 20.7858338,35.0623381 C20.6014884,35.0154255 20.4208202,34.9562298 20.239075,34.9005298 C20.0567924,34.8446486 19.87442,34.7894898 19.6951863,34.7248213 C19.5154163,34.6600619 19.3389647,34.5871412 19.1626016,34.5135923 C18.9837281,34.4388756 18.8061988,34.3613822 18.6310929,34.2778732 C18.464867,34.1987667 18.3004363,34.1158881 18.1379781,34.0289748 C17.9542599,33.9304931 17.7741303,33.8253703 17.5956147,33.7170255 C17.4501119,33.6288557 17.3042496,33.5414932 17.1624247,33.4468673 C16.9604052,33.3118757 16.7651153,33.166124 16.5710809,33.0183099 C16.4608316,32.934356 16.3473537,32.8554262 16.2398858,32.7674376 C15.9412541,32.522662 15.650965,32.2655097 15.3752981,31.9898809 C15.0978372,31.7123674 14.8389452,31.4201461 14.5928815,31.1191369 C14.5165414,31.0257652 14.4483648,30.9271905 14.3750745,30.8317586 C14.2118989,30.6190953 14.052402,30.4038294 13.9046559,30.1813905 C13.8261629,30.063172 13.7536802,29.9415492 13.679673,29.8207325 C13.550855,29.6104885 13.4270602,29.3976441 13.3119671,29.1802276 C13.2437906,29.0513376 13.1783051,28.9212815 13.1149727,28.7901523 C13.0078632,28.5681588 12.9090073,28.3425788 12.8160718,28.1144881 C12.7632346,27.9848819 12.7094111,27.8556324 12.6612388,27.7242323 C12.5694696,27.4733595 12.4899002,27.2182697 12.4153542,26.9615689 C12.3828806,26.8497185 12.3452936,26.7394851 12.3161391,26.6266519 C12.2216788,26.2612385 12.1417505,25.8916108 12.0829034,25.5174987 C12.0820064,25.511848 12.0803916,25.5062871 12.0794944,25.5005473 C12.0238767,25.1433877 11.9914031,24.7819209 11.9689767,24.419202 C14.8019864,24.5960783 17.5015125,25.8008423 19.5333575,27.8324026 C21.5659184,29.8646814 22.7711219,32.5650004 22.9473935,35.3988678 C22.640508,35.3802107 22.3357782,35.3481011 22.0330193,35.3055843 Z M32.0046644,31.9898809 C30.3219562,33.6711881 28.1841714,34.7785452 25.8714546,35.2110492 C25.6500617,31.6689581 24.1515194,28.2938762 21.6116686,25.7543801 C19.0714603,23.2145266 15.7016485,21.7015759 12.1549376,21.4890013 C12.5871413,19.1814548 13.6942948,17.0447745 15.3752981,15.3628396 C17.0580058,13.681533 19.1958837,12.5741762 21.5085068,12.1416736 C21.7299031,15.6837635 23.2284431,19.0588432 25.7682934,21.5983377 C28.308771,24.138461 31.6848631,25.6288096 35.2277162,25.8499937 C34.7974855,28.1628334 33.688986,30.3046271 32.0046644,31.9898809 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Ur = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, qr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>5C4308C0-431E-51E5-824A-67A140953705</title>
     <g id="weather-asset-hourly" stroke="none" fill="none" fill-rule="evenodd">
@@ -11096,7 +11096,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M38.3967371,23.6963125 C38.3967371,31.8128628 31.8160544,38.392625 23.6983686,38.392625 C15.5806836,38.392625 9,31.8128628 9,23.6963125 C9,15.579763 15.5806836,9 23.6983686,9 C31.8160544,9 38.3967371,15.579763 38.3967371,23.6963125 Z M35.4570621,23.6963125 C35.4570621,17.2030727 30.1925157,11.9392624 23.6983686,11.9392624 C17.2042203,11.9392624 11.9396736,17.2030727 11.9396736,23.6963125 C11.9396736,30.1895512 17.2042203,35.4533612 23.6983686,35.4533612 C30.1925157,35.4533612 35.4570621,30.1895512 35.4570621,23.6963125 Z M22.228531,16.3481563 L22.228531,23.676208 C22.2233267,24.0589925 22.3667824,24.4434216 22.6588993,24.7354975 L27.8555579,29.9314304 C28.4295648,30.5053559 29.3602151,30.5053559 29.934222,29.9314304 C30.5082278,29.3575037 30.5082278,28.4269836 29.934222,27.8530548 L25.168205,23.0877077 L25.168205,16.3481563 C25.168205,15.5365014 24.5101363,14.8785249 23.6983686,14.8785249 C22.8865987,14.8785249 22.228531,15.5365014 22.228531,16.3481563 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, qr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Hr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>C0FCF94A-447F-52F4-BA8C-00CEA6F9744F</title>
     <g id="weather-asset-lifestyle" stroke="none" fill="none" fill-rule="evenodd">
@@ -11104,7 +11104,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M37.8558474,19.5604939 C38.5225483,20.0272199 38.684592,20.9459781 38.2177742,21.6125694 C37.7738045,22.2465346 36.9209277,22.4240848 36.265009,22.0384002 L36.265009,25.4771785 C36.265009,26.2907322 35.605402,26.9502448 34.7917378,26.9502448 C33.9780713,26.9502448 33.3184643,26.2907322 33.3184643,25.4771785 L33.3184643,19.9812041 L23.7429725,13.2773125 L14.1659198,19.9828341 L14.1659198,35.0538675 L19.3230938,35.0538675 C20.13676,35.0538675 20.7963659,35.7133822 20.7963659,36.5269326 C20.7963659,37.3404852 20.13676,38 19.3230938,38 L14.1659198,38 C12.5385877,38 11.2193742,36.6576725 11.2193742,35.0305695 L11.2193742,22.0401811 C10.5634534,22.425827 9.71059508,22.2482724 9.26662914,21.6143095 C8.79982871,20.9477419 8.96182921,20.0290195 9.62847161,19.5622597 L22.7607033,10.3675273 C23.0700861,10.0946162 23.4771436,9.96823335 23.8773858,10.0067893 C24.1805024,10.033537 24.4738601,10.1535257 24.7113193,10.3586212 L37.8558474,19.5604939 Z M35.7970475,32.4486983 C36.0959808,32.1700733 36.2657294,31.7798149 36.2657294,31.371198 C36.2657294,30.5576465 35.6061224,29.8981328 34.792456,29.8981328 C34.4195979,29.8981328 34.0606026,30.0394886 33.7874048,30.2941296 L30.8451683,33.0365094 L28.6691184,30.9930647 C28.1062159,30.4644665 27.2306178,30.4601567 26.6625386,30.98319 L24.2182035,33.2337084 C23.9152692,33.5126251 23.7429117,33.9055826 23.7429117,34.3173327 C23.7429117,35.1308853 24.4025187,35.7904001 25.2161841,35.7904001 C25.5859339,35.7904001 25.9421668,35.6513831 26.2141646,35.4009548 L27.6506177,34.0784009 L29.8328079,36.1276148 C30.3982407,36.6585883 31.2785934,36.6602279 31.8459975,36.1313656 L35.7970475,32.4486983 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Hr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Zr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>6926FE53-260B-59D6-A827-0B66BA12C2EF</title>
     <defs>
@@ -11117,7 +11117,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Zr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Qr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>AC5445E3-3AB3-50A2-BFEE-C7D4BFD101FA</title>
     <g id="weather-asset-pm" stroke="none" fill="none" fill-rule="evenodd">
@@ -11125,7 +11125,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M15.529436,12.8368603 C15.529436,13.8513304 14.7069307,14.6737206 13.6923185,14.6737206 C12.6777062,14.6737206 11.8552014,13.8513304 11.8552014,12.8368603 C11.8552014,11.8223906 12.6777062,11 13.6923185,11 C14.7069307,11 15.529436,11.8223906 15.529436,12.8368603 Z M29.4915272,13.2042323 C29.4915272,14.4215966 28.5045212,15.4084645 27.2869865,15.4084645 C26.0694518,15.4084645 25.0824459,14.4215966 25.0824459,13.2042323 C25.0824459,11.9868681 26.0694518,11 27.2869865,11 C28.5045212,11 29.4915272,11.9868681 29.4915272,13.2042323 Z M36.1051491,20.9190452 C36.1051491,22.3393037 34.9536426,23.4906502 33.5331843,23.4906502 C32.1127282,23.4906502 30.9612216,22.3393037 30.9612216,20.9190452 C30.9612216,19.4987875 32.1127282,18.3474413 33.5331843,18.3474413 C34.9536426,18.3474413 36.1051491,19.4987875 36.1051491,20.9190452 Z M24.3475986,20.9190452 C24.3475986,21.9335155 23.5250922,22.7559058 22.510481,22.7559058 C21.495871,22.7559058 20.6733646,21.9335155 20.6733646,20.9190452 C20.6733646,19.9045748 21.495871,19.0821852 22.510481,19.0821852 C23.5250922,19.0821852 24.3475986,19.9045748 24.3475986,20.9190452 Z M16.2642827,22.7559058 C16.2642827,23.9732691 15.2772767,24.960138 14.0597421,24.960138 C12.8422075,24.960138 11.8552014,23.9732691 11.8552014,22.7559058 C11.8552014,21.5385419 12.8422075,20.5516735 14.0597421,20.5516735 C15.2772767,20.5516735 16.2642827,21.5385419 16.2642827,22.7559058 Z M30.2263733,27.1643703 C30.2263733,28.3817336 29.2393674,29.3686037 28.0218327,29.3686037 C26.8043001,29.3686037 25.817292,28.3817336 25.817292,27.1643703 C25.817292,25.947007 26.8043001,24.960138 28.0218327,24.960138 C29.2393674,24.960138 30.2263733,25.947007 30.2263733,27.1643703 Z M24.6232555,32.6739635 C19.4550946,30.0564237 14.480735,30.2163125 9.70017672,33.1536298 C9.26508216,33.4209756 9,33.8950012 9,34.4056183 C9,35.2171923 9.65800367,35.875105 10.4696938,35.875105 C10.7413692,35.875105 11.0077492,35.7998304 11.239211,35.6576079 C15.085904,33.2939868 19.1045084,33.1733826 23.2950241,35.2957953 C29.7575035,38.5688722 34.9022088,38.1478955 38.72914,34.032865 L38.7309796,34.0308911 C38.9842869,33.7589186 39.1250898,33.4010493 39.1250898,33.029407 C39.1250898,32.217834 38.4670851,31.5599202 37.6553953,31.5599202 C37.2469138,31.5599202 36.8568897,31.7299062 36.5788255,32.02909 C33.7561412,35.0661657 29.7709512,35.2811235 24.6232555,32.6739635 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Qr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Gr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>B6135D04-1638-5886-B14F-5127C8CEC7C8</title>
     <defs>
@@ -11138,7 +11138,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Gr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Fr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>75168435-CE4E-5820-AB53-6D22A93FAC14</title>
     <g id="weather-asset-search" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
@@ -11147,7 +11147,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <line x1="15" y1="29.4669638" x2="15" y2="37.315113" id="路径" stroke-width="3.5" stroke-linecap="round"></line>
         </g>
     </g>
-</svg>`, Fr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Yr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>AC4202AB-B0B1-5668-8206-239865F17FD5</title>
     <g id="weather-asset-sunrise" stroke="none" fill="none" fill-rule="evenodd">
@@ -11155,7 +11155,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M22.9634498,16.0167364 L21.3138288,17.6649161 C21.0382124,17.9402927 20.6645174,18.0949802 20.2748787,18.0949802 C19.4631106,18.0949802 18.8050426,17.4370036 18.8050426,16.6253488 C18.8050426,16.2353919 18.9600486,15.861422 19.235929,15.5857815 L23.3620067,11.4633075 C23.6398158,11.1676732 24.0274845,11 24.4331969,11 C24.8230484,11 25.1969318,11.1548574 25.4725847,11.4305011 L29.6294664,15.5872505 C29.9050818,15.8628553 30.0599162,16.2366375 30.0599162,16.6263805 C30.0599162,17.4380354 29.4018475,18.0960119 28.5900787,18.0960119 C28.2002284,18.0960119 27.8263449,17.9411546 27.550691,17.6655105 L25.9031237,16.0179957 L25.9031237,19.8219139 C25.9031237,20.6335687 25.245055,21.2915447 24.4332862,21.2915447 C23.6215185,21.2915447 22.9634498,20.6335687 22.9634498,19.8219139 L22.9634498,16.0167364 Z M12.3701793,22.1346463 L14.448842,24.2130185 C15.0228489,24.7869451 15.9534978,24.7869451 16.5275052,24.2130185 C17.1015121,23.639093 17.1015121,22.7085729 16.5275052,22.1346463 L14.448842,20.0562737 C13.8748351,19.4823475 12.944186,19.4823475 12.3701793,20.0562737 C11.796172,20.6302009 11.796172,21.560719 12.3701793,22.1346463 Z M33.6828118,24.2130185 L35.7614771,22.1346463 C36.335484,21.560719 36.335484,20.6302009 35.7614771,20.0562737 C35.187469,19.4823475 34.2568198,19.4823475 33.6828118,20.0562737 L31.6041488,22.1346463 C31.0301419,22.7085729 31.0301419,23.639093 31.6041488,24.2130185 C32.1781568,24.7869451 33.1088049,24.7869451 33.6828118,24.2130185 Z M31.4439623,32.8525133 C31.6683204,32.1391984 31.7824716,31.3958225 31.7824716,30.6480665 C31.7824716,26.5897902 28.4921303,23.2999091 24.4332862,23.2999091 C20.3744444,23.2999091 17.0841025,26.5897902 17.0841025,30.6480665 C17.0841025,31.3958225 17.1982536,32.1391984 17.4226115,32.8525133 L20.6145389,32.8525133 C20.2275239,32.1822755 20.0237759,31.4219882 20.0237759,30.6480665 C20.0237759,28.2130996 21.9979809,26.2391719 24.4332862,26.2391719 C26.8685938,26.2391719 28.8427966,28.2130996 28.8427966,30.6480665 C28.8427966,31.4219882 28.6390507,32.1822755 28.2520346,32.8525133 L31.4439623,32.8525133 Z M13.4095103,28.4436186 L10.4698369,28.4436186 C9.65806843,28.4436186 9,29.1015964 9,29.9132494 C9,30.7249058 9.65806843,31.3828813 10.4698369,31.3828813 L13.4095103,31.3828813 C14.2212787,31.3828813 14.8793473,30.7249058 14.8793473,29.9132494 C14.8793473,29.1015964 14.2212787,28.4436186 13.4095103,28.4436186 Z M38.3967371,28.4436186 L35.4570621,28.4436186 C34.6452955,28.4436186 33.9872268,29.1015964 33.9872268,29.9132494 C33.9872268,30.7249058 34.6452955,31.3828813 35.4570621,31.3828813 L38.3967371,31.3828813 C39.2085037,31.3828813 39.8665724,30.7249058 39.8665724,29.9132494 C39.8665724,29.1015964 39.2085037,28.4436186 38.3967371,28.4436186 Z M39.8665724,35.7917749 C39.8665724,34.9801196 39.2085037,34.322143 38.3967371,34.322143 L10.4698369,34.322143 C9.65806843,34.322143 9,34.9801196 9,35.7917749 C9,36.603429 9.65806843,37.2614068 10.4698369,37.2614068 L38.3967371,37.2614068 C39.2085037,37.2614068 39.8665724,36.603429 39.8665724,35.7917749 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Yr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Vr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>4DC70388-4A3B-5838-9246-6D2002F5C17E</title>
     <g id="weather-asset-sunset" stroke="none" fill="none" fill-rule="evenodd">
@@ -11163,13 +11163,13 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M25.9031237,16.9842355 L27.5493461,15.3380662 C27.8249989,15.0624226 28.1988824,14.9075649 28.5887327,14.9075649 C29.4005015,14.9075649 30.0585702,15.5655414 30.0585702,16.3771962 C30.0585702,16.7669393 29.9037358,17.140722 29.6281204,17.4163262 L25.5388155,21.5055025 C25.259753,21.8230133 24.8574712,22.0050116 24.4347226,22.0050116 C24.2059958,22.0050116 23.980424,21.9516398 23.7759561,21.84914 C23.6176558,21.7702177 23.4749034,21.6633713 23.3545657,21.533742 L19.2386182,17.4179271 C18.9628388,17.1421563 18.808003,16.7683741 18.808003,16.3786316 C18.808003,15.5669767 19.466071,14.9090003 20.2778397,14.9090003 C20.6676923,14.9090003 21.0415757,15.0638575 21.3172264,15.3395011 L22.9634498,16.9856714 L22.9634498,12.4696313 C22.9634498,11.6579764 23.6215185,11 24.4332862,11 C25.245055,11 25.9031237,11.6579764 25.9031237,12.4696313 L25.9031237,16.9842355 Z M12.4962691,22.8653366 L14.5749318,24.9437078 C15.1489387,25.5176344 16.0795876,25.5176344 16.6535951,24.9437078 C17.227602,24.3697812 17.227602,23.4392621 16.6535951,22.8653366 L14.5749318,20.7869627 C14.0009249,20.2130367 13.0702757,20.2130367 12.4962691,20.7869627 C11.9222619,21.3608899 11.9222619,22.2914089 12.4962691,22.8653366 Z M36.3703048,22.8653366 L34.2916395,24.9437078 C33.7176337,25.5176344 32.7869845,25.5176344 32.2129787,24.9437078 C31.6389718,24.3697812 31.6389718,23.4392621 32.2129787,22.8653366 L34.2916395,20.7869627 C34.8656498,20.2130367 35.7962968,20.2130367 36.3703048,20.7869627 C36.9443117,21.3608899 36.9443117,22.2914089 36.3703048,22.8653366 Z M31.4439623,33.5832014 C31.6683204,32.8698865 31.7824716,32.1265129 31.7824716,31.3787546 C31.7824716,27.3204794 28.4921303,24.0305995 24.4332862,24.0305995 C20.3744444,24.0305995 17.0841025,27.3204794 17.0841025,31.3787546 C17.0841025,32.1265129 17.1982536,32.8698865 17.4226115,33.5832014 L20.6145389,33.5832014 C20.2275239,32.9129647 20.0237759,32.1526786 20.0237759,31.3787546 C20.0237759,28.94379 21.9979809,26.9698611 24.4332862,26.9698611 C26.8685938,26.9698611 28.8427966,28.94379 28.8427966,31.3787546 C28.8427966,32.1526786 28.6390507,32.9129647 28.2520346,33.5832014 L31.4439623,33.5832014 Z M10.4698369,29.1743078 L13.4095103,29.1743078 C14.2212787,29.1743078 14.8793473,29.8322845 14.8793473,30.6439398 C14.8793473,31.4555939 14.2212787,32.1135706 13.4095103,32.1135706 L10.4698369,32.1135706 C9.65806843,32.1135706 9,31.4555939 9,30.6439398 C9,29.8322845 9.65806843,29.1743078 10.4698369,29.1743078 Z M35.4570621,29.1743078 L38.3967371,29.1743078 C39.2085037,29.1743078 39.8665724,29.8322845 39.8665724,30.6439398 C39.8665724,31.4555939 39.2085037,32.1135706 38.3967371,32.1135706 L35.4570621,32.1135706 C34.6452955,32.1135706 33.9872268,31.4555939 33.9872268,30.6439398 C33.9872268,29.8322845 34.6452955,29.1743078 35.4570621,29.1743078 Z M38.3967371,35.0528333 C39.2085037,35.0528333 39.8665724,35.7108099 39.8665724,36.5224641 C39.8665724,37.3341172 39.2085037,37.9920949 38.3967371,37.9920949 L10.4698369,37.9920949 C9.65806843,37.9920949 9,37.3341172 9,36.5224641 C9,35.7108099 9.65806843,35.0528333 10.4698369,35.0528333 L38.3967371,35.0528333 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Vr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Xr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="1733px" height="80px" viewBox="0 0 1733 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>76E8495A-9CFD-5B86-B2A4-BC511EE2832E</title>
     <g id="weather-asset-temperature-curve" stroke="none" fill="none" fill-opacity="0.159999996" fill-rule="evenodd">
         <path d="M1702.05444,67.2629555 C1717.87443,71.4467145 1727.46807,73.8408221 1730.83537,74.4452784 C1730.94387,74.4645092 1731.05322,74.4741246 1731.16343,74.4741246 C1731.22368,74.4741246 1731.28371,74.4712098 1731.34353,74.4653802 C1731.40335,74.4595506 1731.46271,74.4508313 1731.52162,74.4392223 C1731.5807,74.4276181 1731.63902,74.4131821 1731.69658,74.3959143 C1731.75413,74.3786513 1731.81061,74.3586375 1731.86602,74.3358731 C1731.92174,74.3131171 1731.97614,74.287719 1732.02923,74.259679 C1732.08219,74.2316383 1732.13362,74.2010942 1732.18352,74.1680468 C1732.23355,74.1350079 1732.28185,74.0996202 1732.32845,74.0618839 C1732.37492,74.0241518 1732.4194,73.9842554 1732.4619,73.9421947 C1732.50451,73.9001388 1732.54489,73.8561197 1732.58304,73.8101373 C1732.62112,73.7641597 1732.65688,73.7164428 1732.69031,73.6669867 C1732.72374,73.6175348 1732.75466,73.5665792 1732.78307,73.5141199 C1732.81136,73.4616702 1732.83698,73.4079663 1732.85994,73.3530082 C1732.88302,73.2980597 1732.90329,73.242127 1732.92074,73.1852101 C1732.93819,73.1282932 1732.95279,73.0706651 1732.96455,73.0123259 C1732.97637,72.9539952 1733,72.8952328 1733,72.8360386 L1733,72.6580266 L1733,72.5003035 C1733,72.4478351 1732.98139,72.3956624 1732.97226,72.3437856 C1732.96302,72.2919087 1732.95151,72.240526 1732.93773,72.1896373 C1732.92402,72.1387492 1732.90807,72.0885447 1732.88988,72.0390238 C1732.8717,71.9895029 1732.8514,71.9408572 1732.82899,71.8930868 C1732.80658,71.8453169 1732.78215,71.7986 1732.7557,71.7529361 C1732.72906,71.7072727 1732.70059,71.6628355 1732.67029,71.6196244 C1732.63973,71.5764139 1732.60744,71.5345914 1732.57339,71.494157 C1732.53917,71.4537227 1732.50329,71.4148311 1732.46575,71.3774823 C1732.42816,71.3401335 1732.38903,71.3044664 1732.34838,71.270481 C1732.30766,71.2364951 1732.26551,71.2043226 1732.22191,71.1739635 C1732.17832,71.1436044 1732.13356,71.1151714 1732.08764,71.0886644 C1732.0416,71.0621581 1731.99448,71.037677 1731.94629,71.0152214 C1731.89811,70.9927663 1731.84906,70.9724244 1731.79916,70.9541956 C1731.74914,70.9359675 1731.69841,70.9199148 1731.64698,70.9060377 C1731.59567,70.8921696 1731.54381,70.8805307 1731.4914,70.8711208 C1728.22292,70.2841679 1718.727,67.9115826 1703.00362,63.7533649 C1676.05525,56.6265766 1654.09019,51.1114513 1637.10846,47.2079889 C1607.05747,40.3004006 1580.27698,35.2767099 1556.76698,32.136917 C1521.1533,27.704899 1479.9456,28.393408 1433.1439,34.2024439 C1405.48343,37.6356718 1364.90131,44.7927253 1311.39751,55.6736043 C1273.25982,63.4295321 1245.52809,68.6103894 1228.20232,71.2161762 C1199.75593,75.494497 1176.11552,77.1078619 1157.28109,76.056271 C1157.26731,76.0554996 1157.25357,76.0545735 1157.23985,76.0534927 C1131.94978,74.0687319 1107.00322,69.9729208 1082.40018,63.7660592 C1067.67311,60.0507232 1047.15769,53.7845249 1020.85392,44.9674644 C989.822917,34.5658186 965.628822,27.5044931 948.27164,23.7834878 C919.463494,17.6076296 889.363167,14.8605075 857.970658,15.5421215 C845.505299,15.4707758 830.12376,16.2174593 811.82604,17.7821719 C800.621453,18.7403217 782.389337,20.599838 757.12969,23.3607207 C710.350556,28.4736879 673.310797,31.8859118 646.010411,33.5973924 C599.262223,36.5280704 554.501761,36.9691038 511.729026,34.9204927 C498.064631,34.4188873 482.578799,33.0661331 465.27153,30.8622299 C454.602505,29.5036399 437.575528,27.0033067 414.1906,23.3612302 C375.435223,17.3252908 343.789747,12.9017011 319.254171,10.0904612 C277.188902,5.27070142 233.502846,2.00213999 188.196004,0.284776931 C142.008339,-1.31090217 79.7960603,3.79917205 1.55916604,15.6149996 L1.55922144,15.6153584 C1.50550836,15.6234695 1.45226422,15.6339177 1.399489,15.6467032 C1.34671379,15.6594886 1.29461499,15.674561 1.2431926,15.6919203 C1.19177024,15.7092784 1.14122646,15.7288552 1.09156126,15.7506509 C1.04189605,15.7724454 0.993304692,15.7963733 0.945787172,15.8224347 C0.898269738,15.8484954 0.852012914,15.8765857 0.807016699,15.9067056 C0.762020546,15.9368267 0.718461906,15.9688594 0.676340779,16.0028035 C0.634219774,16.0367471 0.593701904,16.0724693 0.554787169,16.1099701 C0.515872496,16.1474709 0.478713905,16.1866025 0.443311397,16.2273651 C0.407909011,16.2681264 0.374401941,16.3103591 0.342790186,16.354063 C0.311178493,16.3977664 0.281586407,16.4427689 0.254013931,16.4890704 C0.226441515,16.5353701 0.200997051,16.582787 0.177680539,16.6313209 C0.154364149,16.6798543 0.13326743,16.7293146 0.114390382,16.779702 C0.0955134573,16.8300863 0.0789303812,16.8811996 0.0646411541,16.933042 C0.0503519882,16.9848843 0.0384128482,17.0372504 0.0288237339,17.0901402 C0.0192347421,17.14303 0,17.1962356 0,17.249757 L0,17.410638 L0,17.5886473 C0,17.6478403 0.0235533121,17.7066042 0.0352874911,17.7649392 C0.0470215477,17.8232766 0.0616184153,17.880904 0.079078094,17.9378215 C0.0965377726,17.9947396 0.116776227,18.0506742 0.139793456,18.1056251 C0.162810625,18.160579 0.188495746,18.2142835 0.216848819,18.2667386 C0.24520177,18.3191943 0.276086166,18.3701496 0.309502006,18.4196045 C0.342917724,18.46906 0.378703949,18.5167771 0.41686068,18.562756 C0.455017472,18.6087348 0.495360995,18.6527527 0.537891248,18.6948098 C0.580421502,18.7368693 0.624933677,18.7767657 0.671427776,18.814499 C0.717921874,18.8522322 0.766174076,18.8876211 0.816184381,18.9206655 C0.866194563,18.9537105 0.917722069,18.9842522 0.9707669,19.0122904 C1.02381167,19.0403287 1.07811828,19.0657285 1.13368673,19.0884899 C1.18925511,19.111252 1.24581775,19.1312657 1.30337466,19.1485312 C1.36093161,19.1657966 1.41920565,19.1802314 1.47819678,19.1918355 C1.53718788,19.2034397 1.59661203,19.2121569 1.65646925,19.2179871 C1.71632646,19.2238179 1.77632848,19.2267333 1.83647531,19.2267333 C1.92942596,19.2267333 2.02184392,19.2197948 2.11372919,19.2059176 L2.11378459,19.2062764 C80.1242926,7.4246392 142.104798,2.3275565 188.055301,3.91502827 C233.267822,5.62881521 276.859838,8.89021812 318.831348,13.699237 C343.317201,16.504781 374.913101,20.9216736 413.619048,26.9499149 C437.038007,30.59729 454.099106,33.102451 464.802345,34.4653981 C482.22015,36.6833758 497.803142,38.0446284 511.551321,38.5491558 C554.460839,40.6043171 599.358005,40.1622764 646.242818,37.2230338 C673.600384,35.5079687 710.697208,32.0908401 757.53329,26.9716479 C782.764019,24.2139265 800.967098,22.3572375 812.142528,21.4015811 C830.34036,19.8454131 845.617766,19.1032608 857.974745,19.1751241 C857.991827,19.1752234 858.008889,19.1750866 858.025928,19.1747136 C889.138044,18.4973598 918.960524,21.2171009 947.493369,27.333937 C964.714503,31.0257904 988.774876,38.0505098 1019.67449,48.4080949 C1046.06753,57.2550738 1066.67338,63.5477878 1081.49205,67.2862371 C1106.31146,73.5476832 1131.47768,77.6783649 1156.99069,79.6782822 C1157.00446,79.6793582 1157.01824,79.6802843 1157.03201,79.6810605 C1176.12771,80.751591 1200.03522,79.1271693 1228.75456,74.8077954 C1246.14322,72.1925527 1273.93752,67.0006386 1312.13748,59.2320531 C1365.54772,48.3701924 1406.03568,41.2285331 1433.60136,37.8070753 C1480.0976,32.0359452 1520.9889,31.3459697 1556.27526,35.7371489 C1579.67113,38.8617024 1606.33831,43.8648434 1636.27683,50.746572 C1653.21852,54.6408183 1675.14439,60.1462795 1702.05444,67.2629555 Z" id="路径" fill="color(display-p3 1.000 1.000 1.000)"></path>
     </g>
-</svg>`, Xr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, $r = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>9A0B8A72-6C93-5474-BA13-05861FCF6C7B</title>
     <g id="weather-asset-traffic" stroke="none" fill="none" fill-rule="evenodd">
@@ -11177,7 +11177,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M22.2159112,22.7458337 C22.2159112,21.9349533 22.8733516,21.2776049 23.6843465,21.2776049 C24.4953392,21.2776049 25.1527807,21.9349533 25.1527807,22.7458337 L25.1527807,26.4164063 C25.1527807,27.2272866 24.4953392,27.8846362 23.6843465,27.8846362 C22.8733516,27.8846362 22.2159112,27.2272866 22.2159112,26.4164063 L22.2159112,22.7458337 Z M22.2159112,32.2893237 C22.2159112,31.4784433 22.8733516,30.8210938 23.6843465,30.8210938 C24.4953392,30.8210938 25.1527807,31.4784433 25.1527807,32.2893237 L25.1527807,35.9598973 C25.1527807,36.7707755 24.4953392,37.428125 23.6843465,37.428125 C22.8733516,37.428125 22.2159112,36.7707755 22.2159112,35.9598973 L22.2159112,32.2893237 Z M22.2159112,13.2023438 C22.2159112,12.3914632 22.8733516,11.7341146 23.6843465,11.7341146 C24.4953392,11.7341146 25.1527807,12.3914632 25.1527807,13.2023438 L25.1527807,16.8729169 C25.1527807,17.6837972 24.4953392,18.3411462 23.6843465,18.3411462 C22.8733516,18.3411462 22.2159112,17.6837972 22.2159112,16.8729169 L22.2159112,13.2023438 Z M32.494954,12.4682292 C32.494954,12.5286631 32.4986847,12.5890389 32.5061291,12.6490127 L35.4171852,36.1078816 C35.5084339,36.8432155 36.1333725,37.3953266 36.8744454,37.3953266 C37.6854392,37.3953266 38.3428807,36.7379771 38.3428807,35.9270989 C38.3428807,35.8666638 38.3391499,35.8062882 38.3317055,35.7463135 L35.4206472,12.2874457 C35.3294007,11.5521122 34.7044643,11 33.9633893,11 C33.1523954,11 32.494954,11.6573487 32.494954,12.4682292 Z M14.8737385,12.4682292 C14.8737385,12.5291091 14.8699516,12.5899308 14.8623992,12.6503409 L11.9255302,36.1420075 C11.8336737,36.8767534 11.2089999,37.428125 10.4684346,37.428125 C9.65743993,37.428125 9,36.7707755 9,35.9598973 C9,35.8990152 9.0037867,35.8381963 9.01133911,35.7777849 L11.9481761,12.286378 C12.0400647,11.5513736 12.6647386,11 13.4053037,11 C14.2162977,11 14.8737385,11.6573487 14.8737385,12.4682292 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, $r = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Kr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>9E945746-FA85-5A15-AC38-4F0C8D056D6B</title>
     <g id="weather-asset-uv" stroke="none" fill="none" fill-rule="evenodd">
@@ -11185,7 +11185,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M37.3619786,29.1039913 C38.0499122,27.3665574 38.3938767,25.5635215 38.3938767,23.6948836 C38.3938767,21.8262457 38.0499107,20.0232096 37.3619786,18.2857753 C36.6150274,16.3992862 35.5241141,14.738705 34.0892389,13.304032 C32.654357,11.8693523 30.9935446,10.7785926 29.1068017,10.0317528 C27.3691218,9.3439176 25.565834,9 23.6969384,9 C21.8280398,9 20.0247511,9.34391755 18.2870723,10.0317527 C16.4003234,10.7785953 14.7395104,11.8693548 13.3046331,13.3040312 C11.8697564,14.7387076 10.7788444,16.3992889 10.031897,18.2857753 C9.34396567,20.0232118 9,21.8262483 9,23.6948847 C9,25.5635189 9.34396567,27.3665545 10.031897,29.1039913 C10.7788435,30.9904769 11.8697555,32.6510584 13.3046331,34.0857359 C14.7395097,35.5204126 16.4003228,36.6111726 18.2870723,37.3580157 C20.0247452,38.04585 21.8280339,38.3897672 23.6969384,38.3897672 C25.5658414,38.3897672 27.3691292,38.04585 29.1068017,37.3580157 C30.993552,36.6111726 32.6543643,35.5204126 34.0892389,34.0857359 C35.5241192,32.6510562 36.6150325,30.9904747 37.3619786,29.1039913 Z M34.6289688,19.3675976 C35.1793148,20.7575468 35.4544877,22.1999755 35.4544877,23.6948836 C35.4544877,25.189791 35.1793148,26.6322204 34.6289688,28.0221718 C34.0314112,29.5313604 33.1586817,30.8598251 32.0107803,32.0075659 C30.862876,33.1553089 29.5342262,34.027917 28.0248308,34.6253904 C26.6346894,35.1756578 25.1920586,35.4507916 23.6969384,35.4507916 C22.2018167,35.4507916 20.7591859,35.1756578 19.369046,34.6253904 C17.8596467,34.0279126 16.530996,33.1553045 15.3830939,32.0075659 C14.2351917,30.8598236 13.3624622,29.5313589 12.7649054,28.0221718 C12.2145602,26.6322218 11.9393876,25.1897928 11.9393876,23.6948847 C11.9393876,22.1999751 12.2145602,20.7575454 12.7649054,19.3675955 C13.3624632,17.8584067 14.2351927,16.5299419 15.3830939,15.382201 C16.530995,14.2344608 17.8596457,13.3618534 19.369046,12.7643787 C20.7591896,12.2141105 22.2018204,11.9389764 23.6969384,11.9389764 C25.1920549,11.9389764 26.6346857,12.2141105 28.0248308,12.7643787 C29.5342291,13.3618516 30.8628789,14.2344592 32.0107803,15.3822014 C33.1586787,16.5299417 34.0314082,17.8584071 34.6289688,19.3675976 Z M31.8959634,26.9403467 C32.3087218,25.8978859 32.5151009,24.8160645 32.5151009,23.6948825 C32.5151009,22.5736998 32.3087218,21.4918784 31.8959634,20.4494183 C31.4477957,19.3175288 30.7932485,18.3211799 29.9323217,17.4603717 C29.0713942,16.5995649 28.0749059,15.9451092 26.9428566,15.4970046 C25.9002492,15.0843035 24.8182765,14.8779529 23.6969384,14.8779529 C22.5756002,14.8779529 21.4936275,15.0843035 20.4510201,15.4970046 C19.3189701,15.9451099 18.3224819,16.5995656 17.4615553,17.4603717 C16.6006288,18.3211778 15.9460816,19.3175267 15.4979135,20.4494183 C15.0851547,21.4918798 14.8787752,22.5737012 14.8787752,23.6948825 C14.8787752,24.8160638 15.0851547,25.8978852 15.4979135,26.9403467 C15.9460816,28.0722376 16.6006288,29.0685866 17.4615553,29.9293937 C18.3224846,30.7902015 19.3189729,31.4446571 20.4510201,31.8927606 C21.493626,32.3054613 22.5755988,32.5118116 23.6969384,32.5118116 C24.8182772,32.5118116 25.90025,32.3054613 26.9428566,31.8927606 C28.0749029,31.4446571 29.0713913,30.7902015 29.9323217,29.9293937 C30.79325,29.0685836 31.4477972,28.0722347 31.8959634,26.9403467 Z M29.1629558,21.531239 C29.438128,22.2262136 29.5757141,22.9474281 29.5757141,23.6948825 C29.5757141,24.4423362 29.438128,25.1635503 29.1629558,25.8585249 C28.8641773,26.6131203 28.427812,27.2773529 27.8538599,27.8512225 C27.2799099,28.4250944 26.6155845,28.8613987 25.8608835,29.1601353 C25.1658131,29.4352691 24.4444981,29.5728359 23.6969384,29.5728359 C22.9493794,29.5728359 22.228064,29.4352691 21.5329921,29.1601353 C20.7782934,28.8613987 20.1139681,28.4250944 19.5400163,27.8512225 C18.9660658,27.2773529 18.5297007,26.6131203 18.230921,25.8585249 C17.9557487,25.1635503 17.8181626,24.4423362 17.8181626,23.6948825 C17.8181626,22.9474281 17.9557487,22.2262136 18.230921,21.531239 C18.5297,20.776645 18.9660651,20.1124127 19.5400163,19.5385419 C20.1139673,18.9646717 20.7782926,18.5283676 21.5329921,18.2296298 C22.228064,17.954496 22.9493794,17.8169291 23.6969384,17.8169291 C24.4444966,17.8169291 25.1658117,17.954496 25.8608835,18.2296298 C26.6155845,18.5283676 27.2799099,18.9646717 27.8538599,19.5385419 C28.427812,20.1124134 28.8641773,20.7766458 29.1629558,21.531239 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Kr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Jr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>D6C9BE68-AB6B-5EBB-872D-44C0429DEAB5</title>
     <g id="weather-asset-visibility" stroke="none" fill="none" fill-rule="evenodd">
@@ -11193,7 +11193,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M39.4481537,22.9619404 C34.891643,15.6539801 29.7297151,12 23.9623701,12 C18.1950272,12 13.0330989,15.6539801 8.47658509,22.9619404 C7.84113775,23.9811001 7.8411383,25.0002592 8.47658674,26.0194176 C13.0331037,33.3273395 18.1950315,36.9813005 23.9623701,36.9813005 C29.7297034,36.9813005 34.8916313,33.3273391 39.4481537,26.0194165 C40.0836,25.0002625 40.0836,23.9811038 39.4481537,22.9619404 Z M10.9872262,24.4906767 C14.963916,18.1228765 19.2889643,14.9389764 23.9623712,14.9389764 C28.6357791,14.9389764 32.9608258,18.1228761 36.9375115,24.4906756 C32.9608325,30.8584447 28.6357853,34.0423249 23.9623701,34.0423249 C19.2889611,34.0423249 14.9639132,30.8584421 10.9872262,24.4906767 Z M18.81854,24.4906502 C18.81854,27.3311661 21.1215549,29.6338581 23.9624671,29.6338581 C26.8033814,29.6338581 29.1063967,27.3311661 29.1063967,24.4906502 C29.1063967,21.6501336 26.8033814,19.3474413 23.9624671,19.3474413 C21.1215549,19.3474413 18.81854,21.6501336 18.81854,24.4906502 Z M21.7579264,24.4906502 C21.7579264,23.2732858 22.7449334,22.286418 23.9624671,22.286418 C25.1800029,22.286418 26.1670077,23.2732858 26.1670077,24.4906502 C26.1670077,25.7080136 25.1800029,26.6948825 23.9624671,26.6948825 C22.7449334,26.6948825 21.7579264,25.7080136 21.7579264,24.4906502 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Jr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Wr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>808D0C83-013B-5071-9FF2-0EC88D2D3280</title>
     <g id="functional-svg-0DC665B8-3664-494B-A5E6-EE61FF44C7BF" stroke="none" fill="none" fill-rule="evenodd" stroke-opacity="0.6" stroke-width="1">
@@ -11202,7 +11202,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <line x1="15" y1="29.4669638" x2="15" y2="37.315113" id="路径" stroke-width="2.5" stroke-linecap="round"></line>
         </g>
     </g>
-</svg>`, Wr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Ir = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>CF44BB44-1FE4-5D56-9FAE-23E83AC0224A</title>
     <defs>
@@ -11220,7 +11220,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Ir = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Pr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>A90E6D15-9A2F-5554-BC9B-0C77B9B60405</title>
     <defs>
@@ -11238,7 +11238,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Pr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, eo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="80px" height="80px" viewBox="0 0 80 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>128182DC-8379-545F-833E-9C2A787F275C</title>
     <defs>
@@ -11252,7 +11252,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
         <g id="矩形"></g>
         <path d="M55,58 L25,58 C23.8954401,58 23,57.104599 23,56 L23,38 L22.359417,38 C20.5082541,38 19.650578,35.701677 21.04918,34.488947 L38.6546,19.22325 C39.4174,18.52975 40.5826,18.52975 41.3454,19.22325 L58.950821,34.488948 C60.349422,35.701677 59.491745,38 57.640583,38 L57,38 L57,56 C57,57.104599 56.104599,58 55,58 Z M42,54.000252 L53,54.000252 L53,34.31543 L40,23.4060497 L27,34.31543 L27,54.000252 L38,54.000252 L38,44.00025 C38,42.895679 38.89543,42.00025 40,42.00025 C41.10457,42.00025 42,42.895679 42,44.00025 L42,54.000252 Z" id="形状" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="nonzero" mask="url(#mask-3)"></path>
     </g>
-</svg>`, eo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, to = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>44154751-6296-5F7C-AE8B-4EF8E4A973FA</title>
     <g id="functional-svg-56EDA33C-1AED-4C50-B5A0-018B852EEAA1" stroke="none" fill="none" fill-rule="nonzero">
@@ -11260,7 +11260,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M10.032636,18.5483721 L10.1333743,18.6581758 C10.3871925,18.9242109 10.5712995,19.0843881 11.4759396,19.8252803 L18.6290165,25.0725938 L18.6414581,25.0817206 L18.6534158,25.091463 C20.4752668,26.5757935 21.1397165,27.6394657 21.1397165,29.2447524 C21.1397165,31.3412185 19.4260587,32.5 16.764395,32.5 L7.29066067,32.5 C6.48580101,32.5 5.83333333,31.8528262 5.83333333,31.0544968 C5.83333333,30.2561675 6.48580101,29.6089936 7.29066067,29.6089936 L16.764395,29.6089936 C17.3913035,29.6089936 17.8218161,29.5379174 18.0557734,29.4201666 C18.176483,29.3594134 18.1978436,29.3265895 18.1978436,29.2447524 C18.1978436,28.6454292 17.945435,28.271019 16.8208226,27.3524658 L9.66757598,22.1049467 L9.6547718,22.0955537 L9.6424806,22.0855091 C8.57824734,21.2158023 8.35595182,21.02202 7.98724338,20.6355647 C7.04648262,19.649523 6.63516166,18.6125741 6.63516166,17.2030304 C6.63516166,14.7043378 8.91473466,13.0201751 11.8819855,13.0201751 L14.8244306,13.0200781 C15.5065536,9.83863963 18.3941004,7.5 21.791693,7.5 L28.5896245,7.5 C29.4057635,7.5 30.0671171,8.15614172 30.0669255,8.9656589 L30.0665823,10.4153141 L32.7094603,10.4158351 C33.5143,10.4159938 34.1666667,11.063196 34.1666667,11.8615056 C34.1666667,12.6598548 33.514098,13.3070001 32.7092184,13.3068414 L30.0664395,13.3063204 L30.0664395,15.6241607 L32.7093544,15.6242259 C33.5142116,15.6242457 34.1666667,16.2714231 34.1666667,17.06975 C34.1666667,17.8680818 33.5141864,18.5152521 32.7093242,18.5152322 L30.0665823,18.5151671 L30.0669256,19.9656978 C30.0671171,20.7752149 29.4057634,21.4313567 28.5896245,21.4313567 L21.791693,21.4313567 C18.3940986,21.4313567 15.5065507,19.0927147 14.8244306,15.9112786 L11.8820057,15.9111815 C10.4706633,15.9111815 9.57703456,16.4964052 9.57703456,17.2030304 C9.57703456,17.8242163 9.68534713,18.1528329 10.032636,18.5483721 Z M21.791693,10.3910064 C19.5409397,10.3910064 17.6984151,12.1250109 17.6113927,14.3039916 L17.6081681,14.4673081 C17.608999,16.7146511 19.4797045,18.5403503 21.7916756,18.5403503 L27.1249116,18.5401991 L27.1249116,10.3910064 L21.791693,10.3910064 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, to = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, ao = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>E9A17D7A-097D-506B-8F9F-7B6A447E5E9F</title>
     <defs>
@@ -11279,7 +11279,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
         <g id="矩形"></g>
         <path d="M25.1633609,7.27061493 C25.9444095,8.05166351 25.9444095,9.31799347 25.1633609,10.0990421 L15.2632931,19.9976829 L25.1633609,29.8980319 C25.9444095,30.6790805 25.9444095,31.9454105 25.1633609,32.7264591 C24.3823123,33.5075076 23.1159824,33.5075076 22.3349338,32.7264591 L11.0212253,21.4127506 C10.2812845,20.6728098 10.2423403,19.4973256 10.9043925,18.7115382 L11.0212253,18.5843234 L22.3349338,7.27061493 C23.1159824,6.48956634 24.3823123,6.48956634 25.1633609,7.27061493 Z" id="形状结合" fill-opacity="0.6" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd" mask="url(#mask-5)"></path>
     </g>
-</svg>`, ao = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, no = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>5944C1A4-2D63-51B1-9CE3-5D59DEB08843</title>
     <defs>
@@ -11291,7 +11291,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
         <path d="M15.6753494,17.145068 C14.157392,18.9991114 13.2466038,21.3694998 13.2466038,23.9526142 C13.2466038,26.5597345 14.1743993,28.9501567 15.7178275,30.8117175 M32.300828,30.7891545 C33.8330738,28.9308599 34.7533962,26.5492134 34.7533962,23.9526142 C34.7533962,21.3870428 33.8549371,19.0313179 32.3554939,17.1829143" id="形状" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3" stroke-linecap="round"></path>
         <path d="M10.4178486,12.8585237 C7.93970031,15.8842823 6.4527114,19.7531752 6.4527114,23.9693731 C6.4527114,28.2023087 7.95153011,32.0851765 10.4474094,35.1162183 M37.5675669,35.0980061 C40.0544644,32.0696302 41.5472886,28.1938355 41.5472886,23.9693731 C41.5472886,19.7648273 40.0685074,15.9056694 37.6026748,12.8836293" id="形状" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3" stroke-linecap="round"></path>
     </g>
-</svg>`, no = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, io = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>1AE72C8E-5BAA-58AF-AF21-E55D1366D77A</title>
     <defs>
@@ -11309,7 +11309,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, io = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, lo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>1054C99C-EF8E-5EB8-B086-B6D3347E87DE</title>
     <defs>
@@ -11338,7 +11338,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, lo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, so = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>9691E526-B76C-5ED7-B795-E6CA3A26F390</title>
     <defs>
@@ -11351,7 +11351,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M27.8263891,19.4540662 C27.996971,19.8753014 28.0909091,20.3357714 28.0909091,20.8181818 C28.0909091,21.3006331 27.9969551,21.7611402 27.8263458,22.1824044 L23.5454545,22.1818182 C20.7840308,22.1818182 18.5454545,24.4203944 18.5454545,27.1818182 C18.5454545,29.9432419 20.7840308,32.1818182 23.5454545,32.1818182 L32.6363636,32.1818182 C35.3977874,32.1818182 37.6363636,29.9432419 37.6363636,27.1818182 C37.6363636,24.6915995 35.8159052,22.6265716 33.4332239,22.2449701 C33.5073684,21.780644 33.5454545,21.3038607 33.5454545,20.8181818 C33.5454545,20.369724 33.5129823,19.9288504 33.4502609,19.4977841 C37.3350798,19.9032902 40.3636364,23.1888756 40.3636364,27.1818182 C40.3636364,31.4494731 36.9040185,34.9090909 32.6363636,34.9090909 L23.5454545,34.9090909 C19.2777997,34.9090909 15.8181818,31.4494731 15.8181818,27.1818182 C15.8181818,22.9141633 19.2777997,19.4545455 23.5454545,19.4545455 Z" id="形状结合" fill-rule="nonzero"></path>
         </g>
     </g>
-</svg>`, so = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, co = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>0E9A0347-655F-57FB-A363-D2438BC9EB85</title>
     <defs>
@@ -11369,7 +11369,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, co = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, ro = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="10px" height="80px" viewBox="0 0 10 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>DEF6FBDE-29A2-5303-9E53-C175A846E19B</title>
     <defs>
@@ -11380,7 +11380,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <rect x="0.25" y="0.25" width="9.5" height="79.5" rx="4"></rect>
         </g>
     </g>
-</svg>`, ro = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, oo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>C31F52CE-00B2-55AC-97F0-36D087C278FA</title>
     <defs>
@@ -11391,7 +11391,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M8,19.3235956 C8,14.1743178 12.282464,10 17.601056,10 L30.39888,10 C35.70144,10 40,14.19188 40,19.3235956 L40,34.4444444 C40,36.4081236 38.4081236,38 36.4444444,38 L17.601056,38 C12.298544,38 8,33.8080889 8,28.6764667 L8,19.3235956 Z M36.8,34 L36.8,19.3235956 C36.8,15.90394 33.92784,13.1111111 30.39888,13.1111111 L17.601056,13.1111111 C14.055328,13.1111111 11.2,15.8871244 11.2,19.3235956 L11.2,28.6764667 C11.2,32.0960444 14.072192,34.8888889 17.601056,34.8888889 L35.9111111,34.8888889 C36.4020309,34.8888889 36.8,34.4909198 36.8,34 Z M28.0888889,22.4444444 L29.5111111,22.4444444 C30.0020309,22.4444444 30.4,22.8424136 30.4,23.3333333 L30.4,24.6666667 C30.4,25.1575864 30.0020309,25.5555556 29.5111111,25.5555556 L28.0888889,25.5555556 C27.5979691,25.5555556 27.2,25.1575864 27.2,24.6666667 L27.2,23.3333333 C27.2,22.8424136 27.5979691,22.4444444 28.0888889,22.4444444 Z M18.4888889,22.4444444 L19.9111111,22.4444444 C20.4020309,22.4444444 20.8,22.8424136 20.8,23.3333333 L20.8,24.6666667 C20.8,25.1575864 20.4020309,25.5555556 19.9111111,25.5555556 L18.4888889,25.5555556 C17.9979691,25.5555556 17.6,25.1575864 17.6,24.6666667 L17.6,23.3333333 C17.6,22.8424136 17.9979691,22.4444444 18.4888889,22.4444444 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, oo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, uo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="80px" height="80px" viewBox="0 0 80 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>F5C993C9-B90B-5F04-A3CD-01A46DD5E115</title>
     <defs>
@@ -11402,7 +11402,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M32.5238519,54.6953712 L56.0794379,54.6953712 L57.5744029,51.4214042 C48.7399062,47.7366176 40.3897225,48.8279399 32.5238519,54.6953712 Z M29.3506859,52.0871902 C38.7324165,44.7154002 48.7478229,43.3026566 59.3969049,47.8489592 C60.3741969,48.2661852 61.0484712,48.9747266 61.4197279,49.9745832 C61.7822792,50.9509912 61.7464845,51.9145766 61.3123439,52.8653392 L59.6673939,56.4677712 C58.9892779,57.9528379 57.8377642,58.6953712 56.2128529,58.6953712 L31.2505489,58.6953712 C30.2420035,58.6953712 29.3862932,58.3536216 28.6834181,57.6701222 C24.3414641,53.4478629 20.9458282,44.2160069 18.4965104,29.9745541 C18.2654665,28.6311621 18.4492584,27.323813 19.0478862,26.052507 C19.6303943,24.8154331 20.2659347,23.3788126 20.9545074,21.7426455 C21.5121536,20.4175821 22.4574126,19.8481771 23.7902842,20.0344306 C25.0469174,20.2100307 25.8070184,20.9673117 26.070587,22.3062735 C27.8966946,31.583124 31.2953479,38.4149186 36.2665469,42.8016572 L36.2662839,42.8019562 C36.3726059,42.8957789 36.4678702,42.9997339 36.5520769,43.1138212 C36.6362842,43.2279086 36.7075485,43.3495769 36.7658699,43.4788262 C36.8241912,43.6080762 36.8682669,43.7420142 36.8980969,43.8806402 C36.9279255,44.0192649 36.9428399,44.1594759 36.9428399,44.3012732 C36.9428399,44.3667626 36.9396295,44.4320949 36.9332089,44.4972702 C36.9267902,44.5624436 36.9171925,44.6271449 36.9044159,44.6913742 C36.8916405,44.7556056 36.8757472,44.8190559 36.8567359,44.8817252 C36.8377259,44.9443946 36.8156895,45.0059809 36.7906269,45.0664842 C36.7655655,45.1269909 36.7375995,45.1861226 36.7067289,45.2438792 C36.6758562,45.3016352 36.6422282,45.3577386 36.6058449,45.4121892 C36.5694615,45.4666446 36.5304965,45.5191839 36.4889499,45.5698072 C36.4474052,45.6204306 36.4034782,45.6688956 36.3571689,45.7152022 C36.3108609,45.7615116 36.2623945,45.8054392 36.2117699,45.8469852 C36.1611465,45.8885312 36.1086082,45.9274952 36.0541549,45.9638772 C35.9997035,46.0002612 35.9435992,46.0338889 35.8858419,46.0647602 C35.8280865,46.0956316 35.7689562,46.1235979 35.7084509,46.1486592 C35.6479475,46.1737226 35.5863612,46.1957599 35.5236919,46.2147712 C35.4610225,46.2337826 35.3975722,46.2496752 35.3333409,46.2624492 C35.2691102,46.2752259 35.2044082,46.2848242 35.1392349,46.2912442 C35.0740609,46.2976636 35.0087289,46.3008732 34.9432389,46.3008732 C34.8224295,46.3008719 34.7026045,46.2900119 34.5837639,46.2682932 C34.4649232,46.2465752 34.3490032,46.2143526 34.2360039,46.1716252 C34.1230032,46.1288952 34.0147642,46.0763572 33.9112869,46.0140112 C33.8078089,45.9516652 33.7107785,45.8805256 33.6201959,45.8005922 L33.6199299,45.8008942 C28.7167025,41.4741336 25.1878323,35.1963411 23.0333193,26.9675169 C22.9090893,27.2383891 22.7869027,27.5013996 22.6667593,27.7565484 C22.4260274,28.2677907 22.3499855,28.7811306 22.4386337,29.296568 C24.2861615,40.0389402 26.5901789,47.6358142 29.3506859,52.0871902 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, uo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, fo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="80px" height="80px" viewBox="0 0 80 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>C1DA117C-0A28-5DAD-B89E-DF67EFC585E7</title>
     <defs>
@@ -11418,7 +11418,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, fo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, ho = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>FD4E7427-3D95-551D-A84C-C42722139D73</title>
     <defs>
@@ -11440,7 +11440,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, ho = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, mo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>EDE64869-8CBC-5AC1-B60D-860F2DF3C1EE</title>
     <defs>
@@ -11454,7 +11454,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, mo = `<?xml version='1.0' encoding='UTF-8'?>
+</svg>`, po = `<?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48px" height="48px" viewBox="0 0 48 48" version="1.1">
     <title>DB638D8F-1604-5F4F-9B7C-457880BD01C8</title>
     <defs>
@@ -11476,7 +11476,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, po = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, go = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>19E2145B-8C6F-5D12-B30D-6D8C75214D77</title>
     <defs>
@@ -11494,7 +11494,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, go = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, vo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>1054C99C-EF8E-5EB8-B086-B6D3347E87DE</title>
     <defs>
@@ -11523,7 +11523,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, vo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, yo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="24px" height="26px" viewBox="1 0 24 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>51B5942B-416C-454C-B603-7FB9FFD20950</title>
     <defs>
@@ -11555,7 +11555,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, yo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Co = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>DF99A1DD-152A-5A36-A6ED-4A10E1439052</title>
     <defs>
@@ -11566,7 +11566,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M29.000002,18.999998 L29.000002,9.2409277 C29.000002,7.53846023 28.1893757,6.42744897 26.568123,5.9078939 C24.946871,5.38833897 23.6414753,5.82123883 22.651936,7.2065935 L11.0383126,23.465664 C10.2109769,24.6239347 10.1229701,25.8358913 10.7742924,27.101534 C11.4256145,28.3671767 12.4629768,28.999998 13.8863795,28.999998 L19,28.999998 L19,38.759068 C19,40.4615367 19.8106257,41.5725493 21.431877,42.092106 C23.053129,42.6116627 24.3585257,42.178762 25.348067,40.793404 L36.961689,24.53433 C37.7890243,23.3760607 37.8770307,22.1641047 37.225708,20.898462 C36.5743853,19.6328193 35.537023,18.999998 34.113621,18.999998 L29.000002,18.999998 Z M25.652591,8.76478 C25.8841983,8.83900227 26.000002,8.99771833 26.000002,9.2409282 L26.000002,19.499998 C26.000002,21.1666647 26.8333353,21.999998 28.500002,21.999998 L34.113621,21.999998 C34.316963,21.999998 34.4651577,22.0904013 34.558205,22.271208 C34.6512517,22.4520147 34.6386797,22.625151 34.520489,22.790617 L22.906867,39.04969 C22.7655043,39.2475967 22.5790193,39.3094393 22.347412,39.235218 C22.115804,39.1609967 22,39.00228 22,38.759068 L22,28.499998 C22,26.8333313 21.1666667,25.999998 19.5,25.999998 L13.8863795,25.999998 C13.6830362,25.999998 13.5348415,25.9095947 13.4417953,25.728788 C13.3487493,25.547982 13.3613219,25.374845 13.4795132,25.209377 L25.093136,8.9503088 C25.2344993,8.75240107 25.4209843,8.69055813 25.652591,8.76478 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Co = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, bo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>CD8FA425-A741-5842-A321-3860AF853E79</title>
     <defs>
@@ -11580,7 +11580,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, bo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, xo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>6A36D63C-F965-5568-990C-D904A13C5BD7</title>
     <g id="navigation-search" stroke="none" fill="none" fill-rule="evenodd" stroke-opacity="0.6" stroke-width="1">
@@ -11589,7 +11589,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             <line x1="15" y1="29.4669638" x2="15" y2="37.315113" id="路径" stroke-width="3.5" stroke-linecap="round"></line>
         </g>
     </g>
-</svg>`, xo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, wo = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>A46B7354-31C5-595C-A480-9E9755442402</title>
     <defs>
@@ -11604,7 +11604,7 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
         <path d="M21.2500003,7.85566223 L11.3935933,13.5462618 C9.56025998,14.6047367 8.64359341,16.1924497 8.64359341,18.309401 L8.64359341,29.690599 C8.64359341,31.8075503 9.56026038,33.3952637 11.3935935,34.453739 L21.2500003,40.144337 C23.0833336,41.202811 24.916667,41.202811 26.7500003,40.144337 L36.6064053,34.453739 C38.4397386,33.3952637 39.3564053,31.8075503 39.3564053,29.690599 L39.3564053,18.309401 C39.3564053,16.1924503 38.4397386,14.6047371 36.6064053,13.5462613 L26.7500003,7.85566258 C24.916667,6.79718679 23.0833336,6.79718668 21.2500003,7.85566223 Z M11.6435934,18.309401 C11.6435934,17.3471516 12.0602597,16.6254648 12.8935923,16.1443405 L22.7500003,10.4537382 C23.5833336,9.97261307 24.416667,9.97261317 25.2500003,10.4537385 L35.1064053,16.1443377 C35.9397386,16.6254626 36.3564053,17.3471503 36.3564053,18.309401 L36.3564053,29.690599 C36.3564053,30.6528503 35.9397386,31.3745383 35.1064053,31.855663 L25.2500003,37.546261 C24.416667,38.0273857 23.5833336,38.0273857 22.7500003,37.546261 L12.8935931,31.855663 C12.0602603,31.3745383 11.6435934,30.6528503 11.6435934,29.690599 L11.6435934,18.309401 Z" id="形状" fill-opacity="0.6" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd" mask="url(#mask-3)"></path>
         <circle id="椭圆形" stroke-opacity="0.6" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3" mask="url(#mask-3)" cx="24" cy="24" r="5.25"></circle>
     </g>
-</svg>`, wo = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Ao = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>4B480616-F28D-5D31-A959-976626EF4B6C</title>
     <defs>
@@ -11631,71 +11631,71 @@ const yr = `<?xml version="1.0" encoding="UTF-8"?>
             </g>
         </g>
     </g>
-</svg>`, Ao = /* @__PURE__ */ Object.assign({
-  "../../public/hmi-assets/apps-20261112/surround/auto-park.svg": yr,
-  "../../public/hmi-assets/apps-20261112/surround/camera-front-selected.svg": Cr,
-  "../../public/hmi-assets/apps-20261112/surround/camera-front.svg": br,
-  "../../public/hmi-assets/apps-20261112/surround/camera-rear-selected.svg": xr,
-  "../../public/hmi-assets/apps-20261112/surround/camera-rear.svg": wr,
-  "../../public/hmi-assets/apps-20261112/surround/corner.svg": Ar,
-  "../../public/hmi-assets/apps-20261112/surround/mirror.svg": Lr,
-  "../../public/hmi-assets/apps-20261112/surround/settings.svg": Sr,
-  "../../public/hmi-assets/apps-20261112/surround/top-view.svg": Er,
-  "../../public/hmi-assets/apps-20261112/surround/wheel-front-selected.svg": jr,
-  "../../public/hmi-assets/apps-20261112/surround/wheel-front.svg": Dr,
-  "../../public/hmi-assets/apps-20261112/surround/wheel-rear-selected.svg": kr,
-  "../../public/hmi-assets/apps-20261112/surround/wheel-rear.svg": Mr,
-  "../../public/hmi-assets/apps-20261112/weather/air.svg": Br,
-  "../../public/hmi-assets/apps-20261112/weather/car-wash.svg": Tr,
-  "../../public/hmi-assets/apps-20261112/weather/clothing.svg": _r,
-  "../../public/hmi-assets/apps-20261112/weather/cold.svg": zr,
-  "../../public/hmi-assets/apps-20261112/weather/daily.svg": Nr,
-  "../../public/hmi-assets/apps-20261112/weather/dropdown.svg": Rr,
-  "../../public/hmi-assets/apps-20261112/weather/exercise.svg": Or,
-  "../../public/hmi-assets/apps-20261112/weather/hourly.svg": Ur,
-  "../../public/hmi-assets/apps-20261112/weather/lifestyle.svg": qr,
-  "../../public/hmi-assets/apps-20261112/weather/location.svg": Hr,
-  "../../public/hmi-assets/apps-20261112/weather/pm.svg": Zr,
-  "../../public/hmi-assets/apps-20261112/weather/refresh.svg": Qr,
-  "../../public/hmi-assets/apps-20261112/weather/search.svg": Gr,
-  "../../public/hmi-assets/apps-20261112/weather/sunrise.svg": Fr,
-  "../../public/hmi-assets/apps-20261112/weather/sunset.svg": Yr,
-  "../../public/hmi-assets/apps-20261112/weather/temperature-curve.svg": Vr,
-  "../../public/hmi-assets/apps-20261112/weather/traffic.svg": Xr,
-  "../../public/hmi-assets/apps-20261112/weather/uv.svg": $r,
-  "../../public/hmi-assets/apps-20261112/weather/visibility.svg": Kr,
-  "../../public/hmi-assets/icons/0DC665B8-3664-494B-A5E6-EE61FF44C7BF.svg": Jr,
-  "../../public/hmi-assets/icons/35ABACF6-B1E5-4057-9ED4-CC166C8D75DB.svg": Wr,
-  "../../public/hmi-assets/icons/3A02D405-99C2-42DF-9CCA-B56804B457F3.svg": Ir,
-  "../../public/hmi-assets/icons/509A478C-6CDC-491D-AE25-4DC4E4B0E0D3.svg": Pr,
-  "../../public/hmi-assets/icons/56EDA33C-1AED-4C50-B5A0-018B852EEAA1.svg": eo,
-  "../../public/hmi-assets/icons/5E89F55E-C012-4530-B245-E48B005016EA.svg": to,
-  "../../public/hmi-assets/icons/5E948316-B439-45E2-AAF3-511882F33ED0.svg": ao,
-  "../../public/hmi-assets/icons/7E594BFB-2DD2-42D3-BE0B-4C42557FE070.svg": no,
-  "../../public/hmi-assets/icons/947DCB8D-5B50-4AA1-827A-FC04446DBB4B.svg": io,
-  "../../public/hmi-assets/icons/AAF01DB1-486D-491A-B65D-CC16EAFA9DD1.svg": lo,
-  "../../public/hmi-assets/icons/AE4351BB-7D2C-468F-8586-58626D7348D2.svg": so,
-  "../../public/hmi-assets/icons/AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A.svg": co,
-  "../../public/hmi-assets/icons/C11B68B1-4C37-4B2A-8415-673BFE18A4A5.svg": ro,
-  "../../public/hmi-assets/icons/C626371D-5590-4361-A7E6-47CA6EA72606.svg": oo,
-  "../../public/hmi-assets/icons/D12E0B1E-7EB7-42FA-AAA5-061B6CC78F25.svg": uo,
-  "../../public/hmi-assets/icons/DCA6F526-E052-4D5F-A177-8CEB7AAC38AC.svg": fo,
-  "../../public/hmi-assets/icons/E9F2086B-1BFB-4DA4-8461-E200A0360D10.svg": ho,
-  "../../public/hmi-assets/icons/ED812415-BFAD-4A52-B2BE-2ED601289075.svg": mo,
-  "../../public/hmi-assets/icons/FA7BB3B0-A69A-4682-810F-68C9180218FD.svg": po,
-  "../../public/hmi-assets/icons/battery-light.svg": go,
-  "../../public/hmi-assets/icons/login-avatar.svg": vo,
-  "../../public/hmi-assets/navigation-20261112/charge.svg": yo,
-  "../../public/hmi-assets/navigation-20261112/north.svg": Co,
-  "../../public/hmi-assets/navigation-20261112/search.svg": bo,
-  "../../public/hmi-assets/navigation-20261112/settings.svg": xo,
-  "../../public/hmi-assets/navigation-20261112/traffic.svg": wo
+</svg>`, Lo = /* @__PURE__ */ Object.assign({
+  "../../public/hmi-assets/apps-20261112/surround/auto-park.svg": Cr,
+  "../../public/hmi-assets/apps-20261112/surround/camera-front-selected.svg": br,
+  "../../public/hmi-assets/apps-20261112/surround/camera-front.svg": xr,
+  "../../public/hmi-assets/apps-20261112/surround/camera-rear-selected.svg": wr,
+  "../../public/hmi-assets/apps-20261112/surround/camera-rear.svg": Ar,
+  "../../public/hmi-assets/apps-20261112/surround/corner.svg": Lr,
+  "../../public/hmi-assets/apps-20261112/surround/mirror.svg": Sr,
+  "../../public/hmi-assets/apps-20261112/surround/settings.svg": Er,
+  "../../public/hmi-assets/apps-20261112/surround/top-view.svg": jr,
+  "../../public/hmi-assets/apps-20261112/surround/wheel-front-selected.svg": Dr,
+  "../../public/hmi-assets/apps-20261112/surround/wheel-front.svg": kr,
+  "../../public/hmi-assets/apps-20261112/surround/wheel-rear-selected.svg": Mr,
+  "../../public/hmi-assets/apps-20261112/surround/wheel-rear.svg": Br,
+  "../../public/hmi-assets/apps-20261112/weather/air.svg": Tr,
+  "../../public/hmi-assets/apps-20261112/weather/car-wash.svg": _r,
+  "../../public/hmi-assets/apps-20261112/weather/clothing.svg": zr,
+  "../../public/hmi-assets/apps-20261112/weather/cold.svg": Nr,
+  "../../public/hmi-assets/apps-20261112/weather/daily.svg": Rr,
+  "../../public/hmi-assets/apps-20261112/weather/dropdown.svg": Or,
+  "../../public/hmi-assets/apps-20261112/weather/exercise.svg": Ur,
+  "../../public/hmi-assets/apps-20261112/weather/hourly.svg": qr,
+  "../../public/hmi-assets/apps-20261112/weather/lifestyle.svg": Hr,
+  "../../public/hmi-assets/apps-20261112/weather/location.svg": Zr,
+  "../../public/hmi-assets/apps-20261112/weather/pm.svg": Qr,
+  "../../public/hmi-assets/apps-20261112/weather/refresh.svg": Gr,
+  "../../public/hmi-assets/apps-20261112/weather/search.svg": Fr,
+  "../../public/hmi-assets/apps-20261112/weather/sunrise.svg": Yr,
+  "../../public/hmi-assets/apps-20261112/weather/sunset.svg": Vr,
+  "../../public/hmi-assets/apps-20261112/weather/temperature-curve.svg": Xr,
+  "../../public/hmi-assets/apps-20261112/weather/traffic.svg": $r,
+  "../../public/hmi-assets/apps-20261112/weather/uv.svg": Kr,
+  "../../public/hmi-assets/apps-20261112/weather/visibility.svg": Jr,
+  "../../public/hmi-assets/icons/0DC665B8-3664-494B-A5E6-EE61FF44C7BF.svg": Wr,
+  "../../public/hmi-assets/icons/35ABACF6-B1E5-4057-9ED4-CC166C8D75DB.svg": Ir,
+  "../../public/hmi-assets/icons/3A02D405-99C2-42DF-9CCA-B56804B457F3.svg": Pr,
+  "../../public/hmi-assets/icons/509A478C-6CDC-491D-AE25-4DC4E4B0E0D3.svg": eo,
+  "../../public/hmi-assets/icons/56EDA33C-1AED-4C50-B5A0-018B852EEAA1.svg": to,
+  "../../public/hmi-assets/icons/5E89F55E-C012-4530-B245-E48B005016EA.svg": ao,
+  "../../public/hmi-assets/icons/5E948316-B439-45E2-AAF3-511882F33ED0.svg": no,
+  "../../public/hmi-assets/icons/7E594BFB-2DD2-42D3-BE0B-4C42557FE070.svg": io,
+  "../../public/hmi-assets/icons/947DCB8D-5B50-4AA1-827A-FC04446DBB4B.svg": lo,
+  "../../public/hmi-assets/icons/AAF01DB1-486D-491A-B65D-CC16EAFA9DD1.svg": so,
+  "../../public/hmi-assets/icons/AE4351BB-7D2C-468F-8586-58626D7348D2.svg": co,
+  "../../public/hmi-assets/icons/AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A.svg": ro,
+  "../../public/hmi-assets/icons/C11B68B1-4C37-4B2A-8415-673BFE18A4A5.svg": oo,
+  "../../public/hmi-assets/icons/C626371D-5590-4361-A7E6-47CA6EA72606.svg": uo,
+  "../../public/hmi-assets/icons/D12E0B1E-7EB7-42FA-AAA5-061B6CC78F25.svg": fo,
+  "../../public/hmi-assets/icons/DCA6F526-E052-4D5F-A177-8CEB7AAC38AC.svg": ho,
+  "../../public/hmi-assets/icons/E9F2086B-1BFB-4DA4-8461-E200A0360D10.svg": mo,
+  "../../public/hmi-assets/icons/ED812415-BFAD-4A52-B2BE-2ED601289075.svg": po,
+  "../../public/hmi-assets/icons/FA7BB3B0-A69A-4682-810F-68C9180218FD.svg": go,
+  "../../public/hmi-assets/icons/battery-light.svg": vo,
+  "../../public/hmi-assets/icons/login-avatar.svg": yo,
+  "../../public/hmi-assets/navigation-20261112/charge.svg": Co,
+  "../../public/hmi-assets/navigation-20261112/north.svg": bo,
+  "../../public/hmi-assets/navigation-20261112/search.svg": xo,
+  "../../public/hmi-assets/navigation-20261112/settings.svg": wo,
+  "../../public/hmi-assets/navigation-20261112/traffic.svg": Ao
 }), Rs = /* @__PURE__ */ new Map();
 function j3(c) {
-  const r = Ao["../../public" + c];
+  const r = Lo["../../public" + c];
   return r ? (Rs.has(c) || Rs.set(c, "data:image/svg+xml;charset=utf-8," + encodeURIComponent(r)), Rs.get(c)) : c;
 }
-const B9 = {
+const T9 = {
   "/hmi-assets/app-center/background@2x.png": ["/hmi-assets/screen-images/app-center-background@2x-05fda7d11a.webp", 2560],
   "/hmi-assets/apps-20261112/climate/background-light.webp": ["/hmi-assets/screen-images/apps-20261112-climate-background-light-0596e4e88e.avif", 2880],
   "/hmi-assets/apps-20261112/climate/background-light.webp?size=screen": ["/hmi-assets/screen-images/apps-20261112-climate-background-light-63395ca61d.avif", 1536],
@@ -11862,8 +11862,8 @@ function c4(c, r) {
   var u;
   return ((u = c[r]) == null ? void 0 : u[0]) ?? r;
 }
-const Lo = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAIm1kYXQSAAoFGAA2BCAyDxQAAwwwxAAAeUzf04wubQ==";
-function So(c) {
+const So = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAIm1kYXQSAAoFGAA2BCAyDxQAAwwwxAAAeUzf04wubQ==";
+function Eo(c) {
   return new Promise((r) => {
     const u = new Image(), o = (h) => {
       clearTimeout(f), u.onload = u.onerror = null, r(h);
@@ -11871,39 +11871,39 @@ function So(c) {
     u.onload = () => o(u.naturalWidth > 0), u.onerror = () => o(!1), u.src = c;
   });
 }
-function Eo(c) {
+function jo(c) {
   return Object.fromEntries(Object.entries(c).filter(([, [r]]) => !r.endsWith(".avif")));
 }
-function T9(c, r) {
+function _9(c, r) {
   return r == null ? void 0 : r.map(([u, o]) => {
     var f;
     return `${c4(c, u)} ${((f = c[u]) == null ? void 0 : f[1]) ?? o}w`;
   }).join(", ");
 }
-function jo(c, { src: r, candidates: u, designWidth: o, sizes: f }) {
+function Do(c, { src: r, candidates: u, designWidth: o, sizes: f }) {
   const h = `${r}?size=screen`, p = o && c[h] && c[r] ? [[h, c[h][1]], [r, c[r][1]]] : u;
   return {
     src: c4(c, r),
-    srcset: T9(c, p),
+    srcset: _9(c, p),
     sizes: f ?? (p && o ? `min(${o / 19.2}vw, ${o / 10.8}vh)` : void 0)
   };
 }
-const _9 = R.createContext(!1);
-let vi = B9;
-async function Do() {
-  await (window.hmiAvifSupport ?? So(Lo)) || (vi = Eo(B9));
+const z9 = R.createContext(!1);
+let vi = T9;
+async function ko() {
+  await (window.hmiAvifSupport ?? Eo(So)) || (vi = jo(T9));
 }
 function N0(c, r) {
-  return R.useContext(_9) && r ? r : c;
+  return R.useContext(z9) && r ? r : c;
 }
 function ba(c) {
   return c4(vi, c);
 }
-function z9(c) {
-  return jo(vi, c);
+function N9(c) {
+  return Do(vi, c);
 }
-function ko(c) {
-  return T9(vi, c);
+function Mo(c) {
+  return _9(vi, c);
 }
 function a9(c, r = "high") {
   const u = new Image(), o = () => typeof u.decode == "function" ? u.decode() : u.complete ? u.naturalWidth ? Promise.resolve() : Promise.reject(new Error("图片不可用")) : new Promise((f, h) => {
@@ -11915,15 +11915,15 @@ function a9(c, r = "high") {
   }).then(() => u);
 }
 const ii = /* @__PURE__ */ new Map();
-function N9() {
+function R9() {
   const c = navigator.connection;
   return (c == null ? void 0 : c.saveData) || ["slow-2g", "2g"].includes(c == null ? void 0 : c.effectiveType);
 }
 function xa(c, r = "low", u) {
-  if (r === "low" && N9() || u != null && u.aborted) return Promise.resolve();
+  if (r === "low" && R9() || u != null && u.aborted) return Promise.resolve();
   const o = r === "low" ? c.slice(0, 1) : c;
   return Promise.all(o.map((f) => {
-    const { src: h, srcset: p, sizes: y } = z9(f), g = JSON.stringify([h, p, y]), v = r === "high" ? f.priority ?? "high" : r, w = ii.get(g);
+    const { src: h, srcset: p, sizes: y } = N9(f), g = JSON.stringify([h, p, y]), v = r === "high" ? f.priority ?? "high" : r, w = ii.get(g);
     if (w)
       return (w.image.fetchPriority === "low" || v === "high") && (w.image.fetchPriority = v), r !== "low" && (w.keep = !0), w.ready;
     const b = new Image();
@@ -11942,7 +11942,7 @@ function xa(c, r = "low", u) {
 }
 function ha(c, r, u = 150) {
   var p;
-  if (!r.length || document.hidden || navigator.onLine === !1 || N9() || ((p = navigator.connection) == null ? void 0 : p.effectiveType) === "3g") return;
+  if (!r.length || document.hidden || navigator.onLine === !1 || R9() || ((p = navigator.connection) == null ? void 0 : p.effectiveType) === "3g") return;
   const o = new AbortController(), f = () => o.signal.aborted || document.hidden || navigator.onLine === !1;
   let h;
   return xa(c, "auto", o.signal).then(() => {
@@ -11955,7 +11955,7 @@ function ha(c, r, u = 150) {
   };
 }
 function Re({ src: c, srcSet: r, sizes: u, candidates: o, designWidth: f, ...h }) {
-  const p = z9({ src: c, sizes: u, candidates: o, designWidth: f }), y = R.useRef(null);
+  const p = N9({ src: c, sizes: u, candidates: o, designWidth: f }), y = R.useRef(null);
   R.useEffect(() => {
     const v = y.current, w = () => {
       !v || v.naturalWidth || !v.complete || ((r ?? p.srcset) && (v.srcset = r ?? p.srcset), v.src = p.src);
@@ -11978,7 +11978,7 @@ function Re({ src: c, srcSet: r, sizes: u, candidates: o, designWidth: f, ...h }
     }
   );
 }
-const n9 = (c) => `/hmi-assets/bitmaps/${c}.png`, w0 = (c) => j3(`/hmi-assets/navigation-20261112/${c}.svg`), i9 = (c) => Math.max(0, Math.min(1, c || 0)), Mo = R.memo(function({ pane: r, onFeedback: u }) {
+const n9 = (c) => `/hmi-assets/bitmaps/${c}.png`, w0 = (c) => j3(`/hmi-assets/navigation-20261112/${c}.svg`), i9 = (c) => Math.max(0, Math.min(1, c || 0)), Bo = R.memo(function({ pane: r, onFeedback: u }) {
   const [o, f] = R.useState(""), [h, p] = R.useState(!0), y = N0(n9("map"), "/hmi-assets/bitmaps/map-light.webp"), g = i9((r.width - 628) / 646), v = i9((r.width - 1274) / 646), w = v > 0.98, b = g > 0.98;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-navigation-pane", "data-map-full": w, children: [
     /* @__PURE__ */ l.jsx(
@@ -12040,7 +12040,7 @@ const n9 = (c) => `/hmi-assets/bitmaps/${c}.png`, w0 = (c) => j3(`/hmi-assets/na
       }
     )
   ] });
-}), l9 = (c, r = "png") => `/hmi-assets/apps-20261112/music/images/${c}.${r}`, Bo = [
+}), l9 = (c, r = "png") => `/hmi-assets/apps-20261112/music/images/${c}.${r}`, To = [
   "华语佳作200首让听歌成为享受",
   `百首精选粤语歌
 经典仍依旧`,
@@ -12055,7 +12055,7 @@ const n9 = (c) => `/hmi-assets/bitmaps/${c}.png`, w0 = (c) => j3(`/hmi-assets/na
   "车载DJ：假期神曲一路好心情",
   "国语经典|带你回到老歌时代",
   "抖音热门精选：每首都超级好听"
-], To = [
+], _o = [
   [0, 0, 180, 180],
   [-4.00049425287398, -4, 188, 188],
   [-4, -4, 188, 188],
@@ -12064,8 +12064,8 @@ const n9 = (c) => `/hmi-assets/bitmaps/${c}.png`, w0 = (c) => j3(`/hmi-assets/na
   [0, 0, 180, 180]
 ], a1 = Object.freeze([
   Object.freeze({ id: 0, kind: "track", title: "The Clouds In Camarillo", artist: "Arkins / Epiik / Christopher", image: l9("current-cover"), durationSeconds: 299, vip: !0, artworkSize: 360, artworkRect: Object.freeze([0, 0, 360, 360]) }),
-  ...Bo.map((c, r) => Object.freeze({ id: r + 1, kind: "playlist", title: c, artist: "", image: l9(`playlist-${String(r + 1).padStart(2, "0")}`, r < 6 ? "png" : "jpg"), durationSeconds: null, vip: !1, artworkSize: 180, artworkRect: Object.freeze(To[r] || [0, 0, 180, 180]) }))
-]), Js = "/hmi-assets/apps-20261112/music/icons/", A0 = "/hmi-assets/settings/", O1 = "/hmi-assets/apps-20261112/", Zt = (c, r) => ({ src: c, ...r }), ma = (c, r) => Zt(c, { priority: "auto", ...r }), _o = ["music", "weather", "surround", "seat", "climate", "apps"], R9 = "(min-aspect-ratio: 16/9) 159.63vh, 89.8vw", fi = [1724, 3840].map((c) => [`${O1}seat/seats-${c}.png`, c]), O9 = "min(117.4vw, 208.7vh)", hi = [2254, 4508, 8360].map((c) => [
+  ...To.map((c, r) => Object.freeze({ id: r + 1, kind: "playlist", title: c, artist: "", image: l9(`playlist-${String(r + 1).padStart(2, "0")}`, r < 6 ? "png" : "jpg"), durationSeconds: null, vip: !1, artworkSize: 180, artworkRect: Object.freeze(_o[r] || [0, 0, 180, 180]) }))
+]), Js = "/hmi-assets/apps-20261112/music/icons/", A0 = "/hmi-assets/settings/", O1 = "/hmi-assets/apps-20261112/", Zt = (c, r) => ({ src: c, ...r }), ma = (c, r) => Zt(c, { priority: "auto", ...r }), zo = ["music", "weather", "surround", "seat", "climate", "apps"], O9 = "(min-aspect-ratio: 16/9) 159.63vh, 89.8vw", fi = [1724, 3840].map((c) => [`${O1}seat/seats-${c}.png`, c]), U9 = "min(117.4vw, 208.7vh)", hi = [2254, 4508, 8360].map((c) => [
   `${O1}weather/${c === 8360 ? "background.png" : `background-${c}.png`}`,
   c
 ]);
@@ -12092,7 +12092,7 @@ function b1(c, r, u, o) {
       return [];
   }
 }
-function zo(c, r, u, o) {
+function No(c, r, u, o) {
   switch (c) {
     case "quick":
       return [
@@ -12130,7 +12130,7 @@ function R1(c, r) {
     case "seat":
       return [r ? Zt(`${O1}seat/seats-light.webp`) : Zt(fi[0][0], {
         candidates: fi,
-        sizes: R9
+        sizes: O9
       }), Zt(`${O1}seat/background${r ? "-light.webp" : ".png"}`)];
     case "climate":
       return [
@@ -12144,29 +12144,29 @@ function R1(c, r) {
         ...["camera-front", "wheel-left-ground", "wheel-right-ground"].map((u) => ma(`${O1}surround/${u}.png`))
       ];
     case "weather":
-      return [Zt(hi[0][0], { candidates: hi, sizes: O9 })];
+      return [Zt(hi[0][0], { candidates: hi, sizes: U9 })];
     case "apps":
       return [Zt("/hmi-assets/app-center/background@2x.png")];
     default:
       return [];
   }
 }
-const k0 = "/hmi-assets/apps-20261112/seat/", s9 = /* @__PURE__ */ new WeakMap(), No = [
+const k0 = "/hmi-assets/apps-20261112/seat/", s9 = /* @__PURE__ */ new WeakMap(), Ro = [
   ["ventilation", "座椅通风"],
   ["heating", "座椅加热"],
   ["massage", "座椅按摩"],
   ["adjust", "座椅调节"]
-], U9 = [
+], q9 = [
   { key: "frontRight", name: "副驾", x: 708, y: 326 },
   { key: "frontLeft", name: "主驾", x: 708, y: 700 },
   { key: "rearRight", name: "右后排", x: 1158, y: 346 },
   { key: "rearLeft", name: "左后排", x: 1158, y: 686 }
-], Ro = () => Object.fromEntries(U9.map((c) => [c.key, { automatic: !1, level: 0 }]));
+], Oo = () => Object.fromEntries(q9.map((c) => [c.key, { automatic: !1, level: 0 }]));
 function Os({ name: c }) {
   return /* @__PURE__ */ l.jsx("img", { src: `${k0}${c}.svg`, alt: "", draggable: "false" });
 }
-function Oo({ settings: c, onClimate: r, onFeedback: u }) {
-  const o = N0(`${k0}background.png`, `${k0}background-light.webp`), f = N0(`${k0}seats-1724.png`, `${k0}seats-light.webp`), [h, p] = R.useState(() => s9.get(c) || Ro()), y = (b, _) => {
+function Uo({ settings: c, onClimate: r, onFeedback: u }) {
+  const o = N0(`${k0}background.png`, `${k0}background-light.webp`), f = N0(`${k0}seats-1724.png`, `${k0}seats-light.webp`), [h, p] = R.useState(() => s9.get(c) || Oo()), y = (b, _) => {
     p((D) => {
       const G = { ...D, [b.key]: { ...D[b.key], ..._ } };
       return c && typeof c == "object" && s9.set(c, G), G;
@@ -12185,7 +12185,7 @@ function Oo({ settings: c, onClimate: r, onFeedback: u }) {
       {
         src: f,
         candidates: f === fi[0][0] ? fi : void 0,
-        sizes: R9,
+        sizes: O9,
         alt: "",
         draggable: "false",
         fetchPriority: "high"
@@ -12196,7 +12196,7 @@ function Oo({ settings: c, onClimate: r, onFeedback: u }) {
       /* @__PURE__ */ l.jsx("button", { type: "button", role: "tab", "aria-selected": "true", "aria-controls": "hmi-seat-ventilation", id: "hmi-seat-tab", onClick: () => u == null ? void 0 : u("当前为座椅通风界面。"), children: "座椅" }),
       /* @__PURE__ */ l.jsx("button", { type: "button", role: "tab", "aria-selected": "false", onClick: () => w("香氛"), children: "香氛" })
     ] }),
-    /* @__PURE__ */ l.jsx("div", { className: "hmi-seat-menu", role: "group", "aria-label": "座椅功能", children: No.map(([b, _], D) => /* @__PURE__ */ l.jsxs(
+    /* @__PURE__ */ l.jsx("div", { className: "hmi-seat-menu", role: "group", "aria-label": "座椅功能", children: Ro.map(([b, _], D) => /* @__PURE__ */ l.jsxs(
       "button",
       {
         type: "button",
@@ -12210,7 +12210,7 @@ function Oo({ settings: c, onClimate: r, onFeedback: u }) {
       },
       b
     )) }),
-    /* @__PURE__ */ l.jsx("div", { className: "hmi-seat-controls", id: "hmi-seat-ventilation", role: "tabpanel", "aria-labelledby": "hmi-seat-tab", children: U9.map((b) => /* @__PURE__ */ l.jsxs("div", { className: "hmi-seat-control-pair", role: "group", "aria-label": `${b.name}座椅通风`, style: { left: b.x, top: b.y }, children: [
+    /* @__PURE__ */ l.jsx("div", { className: "hmi-seat-controls", id: "hmi-seat-ventilation", role: "tabpanel", "aria-labelledby": "hmi-seat-tab", children: q9.map((b) => /* @__PURE__ */ l.jsxs("div", { className: "hmi-seat-control-pair", role: "group", "aria-label": `${b.name}座椅通风`, style: { left: b.x, top: b.y }, children: [
       /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-seat-auto", "aria-label": `${b.name}座椅自动通风`, "aria-pressed": h[b.key].automatic, onClick: () => g(b), children: /* @__PURE__ */ l.jsx(Os, { name: "auto" }) }),
       /* @__PURE__ */ l.jsx(
         "button",
@@ -12229,7 +12229,7 @@ function Oo({ settings: c, onClimate: r, onFeedback: u }) {
   ] });
 }
 const pa = "/hmi-assets/apps-20261112/climate/", c9 = [18, 109.5, 201, 292.25, 384], li = ({ name: c, className: r = "" }) => /* @__PURE__ */ l.jsx("img", { className: r, src: `${pa}${c}.svg`, alt: "", draggable: "false" });
-function Uo({ store: c, snapshot: r, onSeat: u, onFeedback: o }) {
+function qo({ store: c, snapshot: r, onSeat: u, onFeedback: o }) {
   const f = N0(`${pa}background.png`, `${pa}background-light.webp`), h = N0(`${pa}overlay.svg`, `${pa}overlay-light.webp`), [p, y] = R.useState(!0), [g, v] = R.useState(3), [w, b] = R.useState({ left: !1, right: !1 }), [_, D] = R.useState(!1), [G, W] = R.useState(!1), [Y, H] = R.useState(null), { values: N, session: ae } = r;
   R.useEffect(() => {
     Y && ae.temperature !== (Y === "cool" ? 16 : 30) && H(null);
@@ -12308,20 +12308,20 @@ function Uo({ store: c, snapshot: r, onSeat: u, onFeedback: o }) {
     ] })
   ] });
 }
-const qo = /* @__PURE__ */ JSON.parse('{"dock-settings":{"name":"车辆设置","category":"dock","symbolID":"941BD5D6-556F-4A9E-9FD1-20793E26223E","sourceSymbolName":"首页/dock/icon/设置","sourceMasterLayerId":"C00AEBCD-235E-40DF-BFF7-306E43759ABC","sourceInstanceLayerId":"009AD800-A16B-4028-B407-E16DB3169044","nativeSize":[56,56],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"1116C118-8A23-4361-85D9-DD09FD8A2E1A","archiveRef":"images/cca12c120cf619285fd067d72103412ff14d831e.png","pixelSize":[1000,1000],"nativeLayerSize":[56,56],"sha256":"71003c36419dca5e4448000c967d0d54a8637306185097b98e54b673ecce253e"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/dock-settings@4x.png","size":[224,224],"scale":4,"bytes":25591,"colorProfile":"Display P3","sha256":"31b63fdee5a0cbd6ff92dff711e0bb7d2b12937b69a7a9d255b1d03cb32d6172"},"8":{"url":"/hmi-assets/apps/dock-settings@8x.png","size":[448,448],"scale":8,"bytes":72013,"colorProfile":"Display P3","sha256":"b0c30fd52a1fa839bac22243ec43ceae645851dcb406bc917046019ebf0250bf"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-settings@4x.png","srcSet":"/hmi-assets/apps/dock-settings@4x.png 4x, /hmi-assets/apps/dock-settings@8x.png 8x"},"dock-navigation":{"name":"导航","category":"dock","symbolID":"BA118CA5-5B6D-4170-95A5-64C0E64B9DBB","sourceSymbolName":"首页/dock/icon/导航","sourceMasterLayerId":"3A23AC17-A8F5-4FDE-856D-E69F94C4A4CB","sourceInstanceLayerId":"6A06EE1E-0F7D-42BA-9688-1F79587D45E7","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":11,"variants":{"4":{"url":"/hmi-assets/apps/dock-navigation@4x.png","size":[224,224],"scale":4,"bytes":26642,"colorProfile":"Display P3","sha256":"01dcc63f9308e6e4bfa932ee5e1f53be50a90cfebe10550fa2686330c1b72d57"},"8":{"url":"/hmi-assets/apps/dock-navigation@8x.png","size":[448,448],"scale":8,"bytes":75454,"colorProfile":"Display P3","sha256":"8575ca89a6a3145e4c3a7f52f7a36cb6b9817311233a9e0e4573f416c3575aa1"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-navigation@4x.png","srcSet":"/hmi-assets/apps/dock-navigation@4x.png 4x, /hmi-assets/apps/dock-navigation@8x.png 8x"},"dock-360":{"name":"360全景","category":"dock","symbolID":"6477060D-1E4D-48AE-AEA9-DA77A2890256","sourceSymbolName":"首页/dock/icon/360","sourceMasterLayerId":"163455B2-E48D-44C0-ADC9-AB9BCF147C23","sourceInstanceLayerId":"D87B9023-6541-432E-B987-C36A129CCD63","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":22,"variants":{"4":{"url":"/hmi-assets/apps/dock-360@4x.png","size":[224,224],"scale":4,"bytes":38777,"colorProfile":"Display P3","sha256":"0f83697ceb8df399049e3843d90f942d3af0cc5d83de94bbc437b0edf2c8a1e3"},"8":{"url":"/hmi-assets/apps/dock-360@8x.png","size":[448,448],"scale":8,"bytes":118539,"colorProfile":"Display P3","sha256":"d9421917821ab2432defbf374b5e356e17f9752faf644c6afc6855de63dd1e45"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-360@4x.png","srcSet":"/hmi-assets/apps/dock-360@4x.png 4x, /hmi-assets/apps/dock-360@8x.png 8x"},"dock-qq-music":{"name":"QQ音乐","category":"dock","symbolID":"ADE0DF51-5487-426D-8C46-252E17F36DC0","sourceSymbolName":"首页/dock/icon/QQ音乐","sourceMasterLayerId":"C3D61FEA-8492-4813-8140-AD66D690AFFC","sourceInstanceLayerId":"CD58ED0B-6BAA-4D35-9FF0-412E26CB0987","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":5,"variants":{"4":{"url":"/hmi-assets/apps/dock-qq-music@4x.png","size":[224,224],"scale":4,"bytes":12132,"colorProfile":"Display P3","sha256":"0cc3c417209a19f1adf73a1e7d98462859224cbbf7e9afdbc58b7658eb332509"},"8":{"url":"/hmi-assets/apps/dock-qq-music@8x.png","size":[448,448],"scale":8,"bytes":26606,"colorProfile":"Display P3","sha256":"f1048df0676157c8e3704b795bd7179af5ee1a0750805f8b094bd29a38a8b588"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-qq-music@4x.png","srcSet":"/hmi-assets/apps/dock-qq-music@4x.png 4x, /hmi-assets/apps/dock-qq-music@8x.png 8x"},"dock-weather":{"name":"天气","category":"dock","symbolID":"491D6CFD-3BFB-4818-896D-6DE17401B5D5","sourceSymbolName":"首页/dock/icon/天气","sourceMasterLayerId":"A926EA74-86B8-4CC2-B942-07F88D4FF8E1","sourceInstanceLayerId":"5570B04A-60D3-4BF6-82A9-DF6C20A80205","nativeSize":[56,56],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"A1341AA1-98A2-420C-879C-BF62BCA939E4","archiveRef":"images/8467a77d90e963e38f1947b75cdd5add8e70aa81.png","pixelSize":[1000,1000],"nativeLayerSize":[56,56],"sha256":"eb7867a51b70bb9c48f36c10b8daf3be16a14408e7e67d3b4c275d34d30ac747"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/dock-weather@4x.png","size":[224,224],"scale":4,"bytes":19032,"colorProfile":"Display P3","sha256":"f2420df95baf567a84c56353f69fa95fcded87ded789c5398db77ba6c5b1541c"},"8":{"url":"/hmi-assets/apps/dock-weather@8x.png","size":[448,448],"scale":8,"bytes":50742,"colorProfile":"Display P3","sha256":"5aab6eaaab8b5e6ed880aa4e93de206e05777b0a47f8bb3ffbe5387c9542ced7"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-weather@4x.png","srcSet":"/hmi-assets/apps/dock-weather@4x.png 4x, /hmi-assets/apps/dock-weather@8x.png 8x"},"dock-apps":{"name":"应用中心","category":"dock","symbolID":"AB9FE2EF-376F-468A-A9C3-5B4B9F7F31A4","sourceSymbolName":"首页/dock/icon/融合","sourceMasterLayerId":"0FD87AF1-C496-41DD-A1AF-BA33DEB88C3F","sourceInstanceLayerId":"BCE75B5E-A04E-4992-B41B-1B805690EB07","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":28,"variants":{"4":{"url":"/hmi-assets/apps/dock-apps@4x.png","size":[224,224],"scale":4,"bytes":25970,"colorProfile":"Display P3","sha256":"0509973e40ec7b590f7d55093a39ad3eccb3e4aed9c5dcdaf654219d7f8a6ea7"},"8":{"url":"/hmi-assets/apps/dock-apps@8x.png","size":[448,448],"scale":8,"bytes":69915,"colorProfile":"Display P3","sha256":"5ef15396b8db5ea60bf9e50e6e821725dee94372e9af76dc337d501c629b4ab0"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-apps@4x.png","srcSet":"/hmi-assets/apps/dock-apps@4x.png 4x, /hmi-assets/apps/dock-apps@8x.png 8x"},"media-qq-music":{"name":"QQ音乐品牌","category":"media","symbolID":"C42661EE-6C64-4E2D-A496-E1057D4C49D7","sourceSymbolName":"icon/图标库/听服务/QQ音乐","sourceMasterLayerId":"39FD11F4-41AD-4A67-BBAD-8517E43F5D3F","sourceInstanceLayerId":"5EE85545-800C-4444-BEB4-05F5912B67EB","nativeSize":[40,40],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":4,"variants":{"4":{"url":"/hmi-assets/apps/media-qq-music@4x.png","size":[160,160],"scale":4,"bytes":7637,"colorProfile":"Display P3","sha256":"d5fb4085fb1094ad91e842c4aeccfe9b89677bc189f2ea4473dc1a0de8d56830"},"8":{"url":"/hmi-assets/apps/media-qq-music@8x.png","size":[320,320],"scale":8,"bytes":16486,"colorProfile":"Display P3","sha256":"dd2029bb8aec0370b8ab482d626b8d297a24f664d1db26e3acf2a6456a15c0aa"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/media-qq-music@4x.png","srcSet":"/hmi-assets/apps/media-qq-music@4x.png 4x, /hmi-assets/apps/media-qq-music@8x.png 8x"},"center-settings":{"name":"设置","category":"app-center","symbolID":"6546099E-70B8-4AA7-B660-C44A07CE833E","sourceSymbolName":"首页/应用中心图标/设置","sourceMasterLayerId":"90769081-BB8E-418B-B0AA-50CDD1030E7A","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"F882E690-370D-4BDE-867A-420DB1B705D7","archiveRef":"images/6e310096ed3271a0a0d7b1ddc1fedc53633a10e3.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"55c498ea364274d094d8fde285608f3455652a05880ee96d6d23080c86bec813"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-settings@4x.png","size":[400,400],"scale":4,"bytes":59694,"colorProfile":"Display P3","sha256":"9872f1bc8c5b1ae5f0b83aa491aa698a2c590c829d4a30dc8f38e4e9d5a28452"},"8":{"url":"/hmi-assets/apps/center-settings@8x.png","size":[800,800],"scale":8,"bytes":180425,"colorProfile":"Display P3","sha256":"c897adb61adfe5bc64066bbe9448a343a85c1a5d4f38481f474b1c8d9d8f9078"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":0},"url":"/hmi-assets/apps/center-settings@4x.png","srcSet":"/hmi-assets/apps/center-settings@4x.png 4x, /hmi-assets/apps/center-settings@8x.png 8x"},"center-navigation":{"name":"导航","category":"app-center","symbolID":"3483D304-7F38-4B9B-B286-33AD42CF3E0B","sourceSymbolName":"首页/应用中心图标/导航","sourceMasterLayerId":"B7D5723D-F39F-4C4A-802C-76320704305E","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":10,"variants":{"4":{"url":"/hmi-assets/apps/center-navigation@4x.png","size":[400,400],"scale":4,"bytes":63821,"colorProfile":"Display P3","sha256":"26fcd781249bfcd1d762d44cc08d25a6e93baf40cb7b8b4a567bdb97e96317e1"},"8":{"url":"/hmi-assets/apps/center-navigation@8x.png","size":[800,800],"scale":8,"bytes":190206,"colorProfile":"Display P3","sha256":"8fec5e5f0efe6175cf116bb937810610551305a16bbd3a40e8e88d9a382b24b3"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":1},"url":"/hmi-assets/apps/center-navigation@4x.png","srcSet":"/hmi-assets/apps/center-navigation@4x.png 4x, /hmi-assets/apps/center-navigation@8x.png 8x"},"center-phone":{"name":"电话","category":"app-center","symbolID":"DA1ADD93-702C-4BAA-AC00-388CBDA6692D","sourceSymbolName":"首页/应用中心图标/电话","sourceMasterLayerId":"09DB8646-9367-43EC-9BD3-FEDA15AFBD59","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"5A607305-2B21-4A87-BD38-E7C43FDF02F5","archiveRef":"images/ab968d0e81d011f779fa9af1278e4a754d3288ce.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"42dfaa6993ab59fae78b6e5bedf28dbfdbc17baaefcab0315e8fff1252c554f2"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-phone@4x.png","size":[400,400],"scale":4,"bytes":25477,"colorProfile":"Display P3","sha256":"cf49c26d72dcfd77f256933370f5c3c5da0cf5e8c5c7f9fb8712551fd1b8c10c"},"8":{"url":"/hmi-assets/apps/center-phone@8x.png","size":[800,800],"scale":8,"bytes":70031,"colorProfile":"Display P3","sha256":"d4512e40d65fde54dab0a9b686d9f5e227bb4ffa4c8a133331c472ed31bcc004"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":2},"url":"/hmi-assets/apps/center-phone@4x.png","srcSet":"/hmi-assets/apps/center-phone@4x.png 4x, /hmi-assets/apps/center-phone@8x.png 8x"},"center-weather":{"name":"天气","category":"app-center","symbolID":"89670628-F628-4BC4-99EC-9E5C013208AB","sourceSymbolName":"首页/应用中心图标/天气","sourceMasterLayerId":"11434DAA-9526-46C7-A896-4F22C79474E7","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"5E03D3E2-D4AC-4E0E-896C-5C7BD6DA75FF","archiveRef":"images/3c253d0a2e7c1375e691eec71a054ae5e3310baa.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"cdd81bcc5aef11ac7ead546d592ec8cc294dd5a7a0cdc9296fa62b4cd6b56968"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-weather@4x.png","size":[400,400],"scale":4,"bytes":42023,"colorProfile":"Display P3","sha256":"7af3363f93824e0b068dbdbb4011243639bd78bfad0a396b873ee945e49b0519"},"8":{"url":"/hmi-assets/apps/center-weather@8x.png","size":[800,800],"scale":8,"bytes":115815,"colorProfile":"Display P3","sha256":"71cfa585a77527709ae08cf691e009a976ca208269d26a9fd71529b5bf54215b"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":3},"url":"/hmi-assets/apps/center-weather@4x.png","srcSet":"/hmi-assets/apps/center-weather@4x.png 4x, /hmi-assets/apps/center-weather@8x.png 8x"},"center-album":{"name":"相册","category":"app-center","symbolID":"B8F1A305-CCE7-4253-B82B-3E5493355702","sourceSymbolName":"首页/应用中心图标/相册","sourceMasterLayerId":"40405BB6-27D9-4A1F-A635-DF97BF00576E","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"39CF9EE9-5780-468B-BD6D-6435940F17BC","archiveRef":"images/f625b6380f3a539ba325952ba2e834bb10baf712.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"bdf9aaa9e7e2a8230af3f8d0d6db3e00ef1ef08b7a5a7ac9c948e0211eab1cc6"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-album@4x.png","size":[400,400],"scale":4,"bytes":90600,"colorProfile":"Display P3","sha256":"cf5a4ac64e6b312f9e12f8a9e1fa2f4576f41b51fa1394fd2b3322329c9b3b82"},"8":{"url":"/hmi-assets/apps/center-album@8x.png","size":[800,800],"scale":8,"bytes":280318,"colorProfile":"Display P3","sha256":"b859d6ebdd38dc0843bcd948914ebc1dac62fcb96762acf6f079a26fd5a44a12"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":4},"url":"/hmi-assets/apps/center-album@4x.png","srcSet":"/hmi-assets/apps/center-album@4x.png 4x, /hmi-assets/apps/center-album@8x.png 8x"},"center-energy":{"name":"能量中心","category":"app-center","symbolID":"7EA5D0F1-5E42-4D05-9BE8-4F06F1320AA1","sourceSymbolName":"首页/应用中心图标/能量中心","sourceMasterLayerId":"80FE737E-56A3-46A2-BD68-DEEB8BCBAA60","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"F96F2BDE-A9FE-4382-978B-3CF13A8E8A15","archiveRef":"images/67c0e5776f83828c81c1a5a4b6a906b4b7f2943c.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"d4bbd19931e544b05531948d696799012a52d971fd1f1c63b03e5d0f439dcae5"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-energy@4x.png","size":[400,400],"scale":4,"bytes":27353,"colorProfile":"Display P3","sha256":"46c5131d6f9b87f264d649b0ac43bd5eaf4cb64c0c7b6b894e9aa676a879b78f"},"8":{"url":"/hmi-assets/apps/center-energy@8x.png","size":[800,800],"scale":8,"bytes":74939,"colorProfile":"Display P3","sha256":"011c715958889122cde00614a950919769006420925d68d2ecfd6097b490be4a"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":0},"url":"/hmi-assets/apps/center-energy@4x.png","srcSet":"/hmi-assets/apps/center-energy@4x.png 4x, /hmi-assets/apps/center-energy@8x.png 8x"},"center-karaoke":{"name":"全民K歌","category":"app-center","symbolID":"7E348343-BE96-47BD-A776-1542243A99A7","sourceSymbolName":"首页/应用中心图标/全民K歌","sourceMasterLayerId":"D453C095-22C9-4927-9362-BB272CB4310C","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"1841D042-B6B3-4156-B597-E4951EB1B77B","archiveRef":"images/b346c43edaf1f052d1768392724101216fe52495.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"b912902d6942e4c4f79f586cdfd1c61567cb9debfc798d314573b5730b009022"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-karaoke@4x.png","size":[400,400],"scale":4,"bytes":62656,"colorProfile":"Display P3","sha256":"690f171473257af08600ef3c0745b2365948380120cf6bc137dd6dce2123ed08"},"8":{"url":"/hmi-assets/apps/center-karaoke@8x.png","size":[800,800],"scale":8,"bytes":167820,"colorProfile":"Display P3","sha256":"9a3f7da69e546470d1c09092e450dccffb7d79f05670ee50d63423ef598a4a34"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":1},"url":"/hmi-assets/apps/center-karaoke@4x.png","srcSet":"/hmi-assets/apps/center-karaoke@4x.png 4x, /hmi-assets/apps/center-karaoke@8x.png 8x"},"center-driving-assist":{"name":"全域智驾","category":"app-center","symbolID":"82F87378-7131-415F-8F5F-4D0E12CBD456","sourceSymbolName":"首页/应用中心图标/全域智驾","sourceMasterLayerId":"75B38FDC-6E39-4D03-84A1-95C7346BF068","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"0C9B0BE2-5760-4DB6-AFB3-14ABE13092A3","archiveRef":"images/7b8fe87cb77057cf16e859a0311d9a0de17a9984.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"a94dc9a2c65d78e1102f4d49b2fbddadfad0ee8e66c5ec2d69d39de2bad1311a"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-driving-assist@4x.png","size":[400,400],"scale":4,"bytes":92386,"colorProfile":"Display P3","sha256":"b07b4fc5cac90ed106204219e34f7cf750cf6edf341c3ad641d4bed6e0a5237e"},"8":{"url":"/hmi-assets/apps/center-driving-assist@8x.png","size":[800,800],"scale":8,"bytes":293738,"colorProfile":"Display P3","sha256":"bb26406329cbbd12fc4e3c242e0f3203fcdd00e67ad5e80c31b8b49b91ee1469"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":2},"url":"/hmi-assets/apps/center-driving-assist@4x.png","srcSet":"/hmi-assets/apps/center-driving-assist@4x.png 4x, /hmi-assets/apps/center-driving-assist@8x.png 8x"},"center-games":{"name":"游戏大厅","category":"app-center","symbolID":"4624BD47-8803-4A1F-A1DB-1C2B83EF3CD0","sourceSymbolName":"首页/应用中心图标/游戏大厅","sourceMasterLayerId":"B96FEE68-5F09-4D83-8532-AAA032B7B761","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"13ABBADC-8DAD-49A2-AEC7-9E886EF0AD7E","archiveRef":"images/db152416f209c02ad7b2366342581b5604aef205.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"6c799ef5a6692299aed97af0d610ae4fc4638a4636122793cc365f395bab5d33"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-games@4x.png","size":[400,400],"scale":4,"bytes":70827,"colorProfile":"Display P3","sha256":"12aea92b3de3604e059b91fe1193afa13852007ed349c9daa0ee2d99b6c244e3"},"8":{"url":"/hmi-assets/apps/center-games@8x.png","size":[800,800],"scale":8,"bytes":211617,"colorProfile":"Display P3","sha256":"fc5f3909d02e86c2a71850c2c75a73d796c8bdf339279920aea96949b0f4b7eb"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":3},"url":"/hmi-assets/apps/center-games@4x.png","srcSet":"/hmi-assets/apps/center-games@4x.png 4x, /hmi-assets/apps/center-games@8x.png 8x"},"center-netease-music":{"name":"网易云音乐","category":"app-center","symbolID":"7141A2BF-2105-476B-9C0D-EFF6BEBAC60A","sourceSymbolName":"首页/应用中心图标/网易云音乐","sourceMasterLayerId":"1B474B63-946B-4CBB-86BA-4AA13121A246","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"279C4F8A-91B0-4450-90A0-BE464241831E","archiveRef":"images/542db066c88b2a486fdb7b62372fb81a847b7614.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"a626d04ec480c3935b1be487cf228347a7e9fb50ced9a7086f94bb01d97dbb7d"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-netease-music@4x.png","size":[400,400],"scale":4,"bytes":60137,"colorProfile":"Display P3","sha256":"019cdd20162b9d42ab3d60b7bf39eefb72c5505da907fb6c7cfc7cab7fa40985"},"8":{"url":"/hmi-assets/apps/center-netease-music@8x.png","size":[800,800],"scale":8,"bytes":184634,"colorProfile":"Display P3","sha256":"8b88ccacb9ea57e6fac23556a3420d16c125d160422439011baee476e293a0b9"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":4},"url":"/hmi-assets/apps/center-netease-music@4x.png","srcSet":"/hmi-assets/apps/center-netease-music@4x.png 4x, /hmi-assets/apps/center-netease-music@8x.png 8x"},"center-qq-music":{"name":"QQ音乐","category":"app-center","symbolID":"43402E51-DE44-44BD-9C81-D164155E6D7F","sourceSymbolName":"首页/应用中心图标/QQ音乐","sourceMasterLayerId":"D9A5CD48-158F-4D14-AF76-05A127CD05A4","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"4E3CBD72-C853-4053-85B0-80FF67216A56","archiveRef":"images/6e1ad8ca362b383d70d200a76b99e80e30ce2a98.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"332ba19cbec87c5e5990777e849687c437e0d747e7964d6990fcc431d6a3129a"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-qq-music@4x.png","size":[400,400],"scale":4,"bytes":32048,"colorProfile":"Display P3","sha256":"a5faa0273b7c2c9ced9eddb5529bc1c5557b228672224f57dabce7a43c8698f2"},"8":{"url":"/hmi-assets/apps/center-qq-music@8x.png","size":[800,800],"scale":8,"bytes":74579,"colorProfile":"Display P3","sha256":"86b9c488a7d9c3871c63bb8f7563fdcd2fbe800ab4b566db02022a6552b70d3a"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":0},"url":"/hmi-assets/apps/center-qq-music@4x.png","srcSet":"/hmi-assets/apps/center-qq-music@4x.png 4x, /hmi-assets/apps/center-qq-music@8x.png 8x"},"center-scene-mode":{"name":"情景模式","category":"app-center","symbolID":"D1881AF3-BFC3-496B-8A31-3C501FB70AB6","sourceSymbolName":"首页/应用中心图标/情景模式","sourceMasterLayerId":"C167A7D7-9BC2-48FD-AFF4-CEAB12771AF7","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"834652B9-E088-4177-A45C-F81A680A4663","archiveRef":"images/bdc0d0e5b124f48c85b5dbea2658e796ded0b3df.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"8f2e4f1d2d1f1792be25e9af711ea05faa30b73cd52ae49cf553f6b047134c60"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-scene-mode@4x.png","size":[400,400],"scale":4,"bytes":62108,"colorProfile":"Display P3","sha256":"061a52565d0b24b93866476d9209c2e854301a7e0378e4943e180277c0134c10"},"8":{"url":"/hmi-assets/apps/center-scene-mode@8x.png","size":[800,800],"scale":8,"bytes":187719,"colorProfile":"Display P3","sha256":"9d2bc3b3b8a846d64ebb7d65bdff715d0d2dfe9fe2f1aa496e1d4c8fce6e7e74"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":1},"url":"/hmi-assets/apps/center-scene-mode@4x.png","srcSet":"/hmi-assets/apps/center-scene-mode@4x.png 4x, /hmi-assets/apps/center-scene-mode@8x.png 8x"},"center-360":{"name":"360全景","category":"app-center","symbolID":"9F73E896-A87C-4FC1-AF81-4D7366C2621F","sourceSymbolName":"首页/应用中心图标/360","sourceMasterLayerId":"E1B0804F-D5B7-4956-A5DE-9321FABD5C21","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"107DF804-D86E-4117-8309-C0D0736A4729","archiveRef":"images/f77814ed41639fd32a48b8cbc911134c0b461e41.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"c865de5a2385a4dd69690be778fb3575caf321b18c3b1c9ab5457c14f765361d"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-360@4x.png","size":[400,400],"scale":4,"bytes":57910,"colorProfile":"Display P3","sha256":"0ae8e9479c354c0a0c8247dd427fa81ea71c03820ac7520c02221e8352f98539"},"8":{"url":"/hmi-assets/apps/center-360@8x.png","size":[800,800],"scale":8,"bytes":156173,"colorProfile":"Display P3","sha256":"21eac315015577f2251fd14bd133e9d2a660358411821fbefd58cd97cdee3881"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":2},"url":"/hmi-assets/apps/center-360@4x.png","srcSet":"/hmi-assets/apps/center-360@4x.png 4x, /hmi-assets/apps/center-360@8x.png 8x"},"center-wechat":{"name":"微信","category":"app-center","symbolID":"9621B9D7-DB91-4639-BDF7-C09DE44216C2","sourceSymbolName":"首页/应用中心图标/微信","sourceMasterLayerId":"D16FC9C4-CB0F-4110-BB28-1E7D3925071C","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"4A688346-6931-4620-B081-6E60EB28DAE5","archiveRef":"images/34967030284b0c892a5772a5b7b4b46e69a356e0.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"967e7ffedb62ff53f36fb2b6eb46d6ad9fce86d29e873859239d0db746961d61"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-wechat@4x.png","size":[400,400],"scale":4,"bytes":31849,"colorProfile":"Display P3","sha256":"c4078664c5d30adbb4542ad9db8b24da6990b6397b2922a398051c257afb3d3d"},"8":{"url":"/hmi-assets/apps/center-wechat@8x.png","size":[800,800],"scale":8,"bytes":83223,"colorProfile":"Display P3","sha256":"5bfb3785e30a35801f4e5b151574fa03eeb4d856c3579a57945f31214019e3ac"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":3},"url":"/hmi-assets/apps/center-wechat@4x.png","srcSet":"/hmi-assets/apps/center-wechat@4x.png 4x, /hmi-assets/apps/center-wechat@8x.png 8x"},"center-dashcam":{"name":"行车记录仪","category":"app-center","symbolID":"6E42A1E5-358D-4027-9308-922281979D68","sourceSymbolName":"首页/应用中心图标/行车记录仪","sourceMasterLayerId":"628782C4-281C-4F22-8A94-59DD69794795","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"02E91D80-3728-45B4-BFEB-9A6A71BBC0B3","archiveRef":"images/d05f2f460a56bd3302aac711172909fc9842cb38.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"7a551ac7d51b44383e4916658812809dfad781ef3007a7e3e5e7d2c2c2421afa"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-dashcam@4x.png","size":[400,400],"scale":4,"bytes":73804,"colorProfile":"Display P3","sha256":"f6fbbce70c62a4c1d913a66a0213a2406ba304bfa1025198d7de29608b769a3a"},"8":{"url":"/hmi-assets/apps/center-dashcam@8x.png","size":[800,800],"scale":8,"bytes":247568,"colorProfile":"Display P3","sha256":"8583245ce50604e1a8b7882109b189f1090caa927e3295dbfeac2c9a175e17fc"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":4},"url":"/hmi-assets/apps/center-dashcam@4x.png","srcSet":"/hmi-assets/apps/center-dashcam@4x.png 4x, /hmi-assets/apps/center-dashcam@8x.png 8x"}}'), Ho = { "941BD5D6-556F-4A9E-9FD1-20793E26223E": { name: "dock-settings", url: "/hmi-assets/apps/dock-settings@4x.png", srcSet: "/hmi-assets/apps/dock-settings@4x.png 4x, /hmi-assets/apps/dock-settings@8x.png 8x", nativeSize: [56, 56] }, "BA118CA5-5B6D-4170-95A5-64C0E64B9DBB": { name: "dock-navigation", url: "/hmi-assets/apps/dock-navigation@4x.png", srcSet: "/hmi-assets/apps/dock-navigation@4x.png 4x, /hmi-assets/apps/dock-navigation@8x.png 8x", nativeSize: [56, 56] }, "6477060D-1E4D-48AE-AEA9-DA77A2890256": { name: "dock-360", url: "/hmi-assets/apps/dock-360@4x.png", srcSet: "/hmi-assets/apps/dock-360@4x.png 4x, /hmi-assets/apps/dock-360@8x.png 8x", nativeSize: [56, 56] }, "ADE0DF51-5487-426D-8C46-252E17F36DC0": { name: "dock-qq-music", url: "/hmi-assets/apps/dock-qq-music@4x.png", srcSet: "/hmi-assets/apps/dock-qq-music@4x.png 4x, /hmi-assets/apps/dock-qq-music@8x.png 8x", nativeSize: [56, 56] }, "491D6CFD-3BFB-4818-896D-6DE17401B5D5": { name: "dock-weather", url: "/hmi-assets/apps/dock-weather@4x.png", srcSet: "/hmi-assets/apps/dock-weather@4x.png 4x, /hmi-assets/apps/dock-weather@8x.png 8x", nativeSize: [56, 56] }, "AB9FE2EF-376F-468A-A9C3-5B4B9F7F31A4": { name: "dock-apps", url: "/hmi-assets/apps/dock-apps@4x.png", srcSet: "/hmi-assets/apps/dock-apps@4x.png 4x, /hmi-assets/apps/dock-apps@8x.png 8x", nativeSize: [56, 56] }, "C42661EE-6C64-4E2D-A496-E1057D4C49D7": { name: "media-qq-music", url: "/hmi-assets/apps/media-qq-music@4x.png", srcSet: "/hmi-assets/apps/media-qq-music@4x.png 4x, /hmi-assets/apps/media-qq-music@8x.png 8x", nativeSize: [40, 40] }, "6546099E-70B8-4AA7-B660-C44A07CE833E": { name: "center-settings", url: "/hmi-assets/apps/center-settings@4x.png", srcSet: "/hmi-assets/apps/center-settings@4x.png 4x, /hmi-assets/apps/center-settings@8x.png 8x", nativeSize: [100, 100] }, "3483D304-7F38-4B9B-B286-33AD42CF3E0B": { name: "center-navigation", url: "/hmi-assets/apps/center-navigation@4x.png", srcSet: "/hmi-assets/apps/center-navigation@4x.png 4x, /hmi-assets/apps/center-navigation@8x.png 8x", nativeSize: [100, 100] }, "DA1ADD93-702C-4BAA-AC00-388CBDA6692D": { name: "center-phone", url: "/hmi-assets/apps/center-phone@4x.png", srcSet: "/hmi-assets/apps/center-phone@4x.png 4x, /hmi-assets/apps/center-phone@8x.png 8x", nativeSize: [100, 100] }, "89670628-F628-4BC4-99EC-9E5C013208AB": { name: "center-weather", url: "/hmi-assets/apps/center-weather@4x.png", srcSet: "/hmi-assets/apps/center-weather@4x.png 4x, /hmi-assets/apps/center-weather@8x.png 8x", nativeSize: [100, 100] }, "B8F1A305-CCE7-4253-B82B-3E5493355702": { name: "center-album", url: "/hmi-assets/apps/center-album@4x.png", srcSet: "/hmi-assets/apps/center-album@4x.png 4x, /hmi-assets/apps/center-album@8x.png 8x", nativeSize: [100, 100] }, "7EA5D0F1-5E42-4D05-9BE8-4F06F1320AA1": { name: "center-energy", url: "/hmi-assets/apps/center-energy@4x.png", srcSet: "/hmi-assets/apps/center-energy@4x.png 4x, /hmi-assets/apps/center-energy@8x.png 8x", nativeSize: [100, 100] }, "7E348343-BE96-47BD-A776-1542243A99A7": { name: "center-karaoke", url: "/hmi-assets/apps/center-karaoke@4x.png", srcSet: "/hmi-assets/apps/center-karaoke@4x.png 4x, /hmi-assets/apps/center-karaoke@8x.png 8x", nativeSize: [100, 100] }, "82F87378-7131-415F-8F5F-4D0E12CBD456": { name: "center-driving-assist", url: "/hmi-assets/apps/center-driving-assist@4x.png", srcSet: "/hmi-assets/apps/center-driving-assist@4x.png 4x, /hmi-assets/apps/center-driving-assist@8x.png 8x", nativeSize: [100, 100] }, "4624BD47-8803-4A1F-A1DB-1C2B83EF3CD0": { name: "center-games", url: "/hmi-assets/apps/center-games@4x.png", srcSet: "/hmi-assets/apps/center-games@4x.png 4x, /hmi-assets/apps/center-games@8x.png 8x", nativeSize: [100, 100] }, "7141A2BF-2105-476B-9C0D-EFF6BEBAC60A": { name: "center-netease-music", url: "/hmi-assets/apps/center-netease-music@4x.png", srcSet: "/hmi-assets/apps/center-netease-music@4x.png 4x, /hmi-assets/apps/center-netease-music@8x.png 8x", nativeSize: [100, 100] }, "43402E51-DE44-44BD-9C81-D164155E6D7F": { name: "center-qq-music", url: "/hmi-assets/apps/center-qq-music@4x.png", srcSet: "/hmi-assets/apps/center-qq-music@4x.png 4x, /hmi-assets/apps/center-qq-music@8x.png 8x", nativeSize: [100, 100] }, "D1881AF3-BFC3-496B-8A31-3C501FB70AB6": { name: "center-scene-mode", url: "/hmi-assets/apps/center-scene-mode@4x.png", srcSet: "/hmi-assets/apps/center-scene-mode@4x.png 4x, /hmi-assets/apps/center-scene-mode@8x.png 8x", nativeSize: [100, 100] }, "9F73E896-A87C-4FC1-AF81-4D7366C2621F": { name: "center-360", url: "/hmi-assets/apps/center-360@4x.png", srcSet: "/hmi-assets/apps/center-360@4x.png 4x, /hmi-assets/apps/center-360@8x.png 8x", nativeSize: [100, 100] }, "9621B9D7-DB91-4639-BDF7-C09DE44216C2": { name: "center-wechat", url: "/hmi-assets/apps/center-wechat@4x.png", srcSet: "/hmi-assets/apps/center-wechat@4x.png 4x, /hmi-assets/apps/center-wechat@8x.png 8x", nativeSize: [100, 100] }, "6E42A1E5-358D-4027-9308-922281979D68": { name: "center-dashcam", url: "/hmi-assets/apps/center-dashcam@4x.png", srcSet: "/hmi-assets/apps/center-dashcam@4x.png 4x, /hmi-assets/apps/center-dashcam@8x.png 8x", nativeSize: [100, 100] } }, r9 = {
-  icons: qo,
-  symbolMap: Ho
+const Ho = /* @__PURE__ */ JSON.parse('{"dock-settings":{"name":"车辆设置","category":"dock","symbolID":"941BD5D6-556F-4A9E-9FD1-20793E26223E","sourceSymbolName":"首页/dock/icon/设置","sourceMasterLayerId":"C00AEBCD-235E-40DF-BFF7-306E43759ABC","sourceInstanceLayerId":"009AD800-A16B-4028-B407-E16DB3169044","nativeSize":[56,56],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"1116C118-8A23-4361-85D9-DD09FD8A2E1A","archiveRef":"images/cca12c120cf619285fd067d72103412ff14d831e.png","pixelSize":[1000,1000],"nativeLayerSize":[56,56],"sha256":"71003c36419dca5e4448000c967d0d54a8637306185097b98e54b673ecce253e"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/dock-settings@4x.png","size":[224,224],"scale":4,"bytes":25591,"colorProfile":"Display P3","sha256":"31b63fdee5a0cbd6ff92dff711e0bb7d2b12937b69a7a9d255b1d03cb32d6172"},"8":{"url":"/hmi-assets/apps/dock-settings@8x.png","size":[448,448],"scale":8,"bytes":72013,"colorProfile":"Display P3","sha256":"b0c30fd52a1fa839bac22243ec43ceae645851dcb406bc917046019ebf0250bf"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-settings@4x.png","srcSet":"/hmi-assets/apps/dock-settings@4x.png 4x, /hmi-assets/apps/dock-settings@8x.png 8x"},"dock-navigation":{"name":"导航","category":"dock","symbolID":"BA118CA5-5B6D-4170-95A5-64C0E64B9DBB","sourceSymbolName":"首页/dock/icon/导航","sourceMasterLayerId":"3A23AC17-A8F5-4FDE-856D-E69F94C4A4CB","sourceInstanceLayerId":"6A06EE1E-0F7D-42BA-9688-1F79587D45E7","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":11,"variants":{"4":{"url":"/hmi-assets/apps/dock-navigation@4x.png","size":[224,224],"scale":4,"bytes":26642,"colorProfile":"Display P3","sha256":"01dcc63f9308e6e4bfa932ee5e1f53be50a90cfebe10550fa2686330c1b72d57"},"8":{"url":"/hmi-assets/apps/dock-navigation@8x.png","size":[448,448],"scale":8,"bytes":75454,"colorProfile":"Display P3","sha256":"8575ca89a6a3145e4c3a7f52f7a36cb6b9817311233a9e0e4573f416c3575aa1"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-navigation@4x.png","srcSet":"/hmi-assets/apps/dock-navigation@4x.png 4x, /hmi-assets/apps/dock-navigation@8x.png 8x"},"dock-360":{"name":"360全景","category":"dock","symbolID":"6477060D-1E4D-48AE-AEA9-DA77A2890256","sourceSymbolName":"首页/dock/icon/360","sourceMasterLayerId":"163455B2-E48D-44C0-ADC9-AB9BCF147C23","sourceInstanceLayerId":"D87B9023-6541-432E-B987-C36A129CCD63","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":22,"variants":{"4":{"url":"/hmi-assets/apps/dock-360@4x.png","size":[224,224],"scale":4,"bytes":38777,"colorProfile":"Display P3","sha256":"0f83697ceb8df399049e3843d90f942d3af0cc5d83de94bbc437b0edf2c8a1e3"},"8":{"url":"/hmi-assets/apps/dock-360@8x.png","size":[448,448],"scale":8,"bytes":118539,"colorProfile":"Display P3","sha256":"d9421917821ab2432defbf374b5e356e17f9752faf644c6afc6855de63dd1e45"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-360@4x.png","srcSet":"/hmi-assets/apps/dock-360@4x.png 4x, /hmi-assets/apps/dock-360@8x.png 8x"},"dock-qq-music":{"name":"QQ音乐","category":"dock","symbolID":"ADE0DF51-5487-426D-8C46-252E17F36DC0","sourceSymbolName":"首页/dock/icon/QQ音乐","sourceMasterLayerId":"C3D61FEA-8492-4813-8140-AD66D690AFFC","sourceInstanceLayerId":"CD58ED0B-6BAA-4D35-9FF0-412E26CB0987","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":5,"variants":{"4":{"url":"/hmi-assets/apps/dock-qq-music@4x.png","size":[224,224],"scale":4,"bytes":12132,"colorProfile":"Display P3","sha256":"0cc3c417209a19f1adf73a1e7d98462859224cbbf7e9afdbc58b7658eb332509"},"8":{"url":"/hmi-assets/apps/dock-qq-music@8x.png","size":[448,448],"scale":8,"bytes":26606,"colorProfile":"Display P3","sha256":"f1048df0676157c8e3704b795bd7179af5ee1a0750805f8b094bd29a38a8b588"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-qq-music@4x.png","srcSet":"/hmi-assets/apps/dock-qq-music@4x.png 4x, /hmi-assets/apps/dock-qq-music@8x.png 8x"},"dock-weather":{"name":"天气","category":"dock","symbolID":"491D6CFD-3BFB-4818-896D-6DE17401B5D5","sourceSymbolName":"首页/dock/icon/天气","sourceMasterLayerId":"A926EA74-86B8-4CC2-B942-07F88D4FF8E1","sourceInstanceLayerId":"5570B04A-60D3-4BF6-82A9-DF6C20A80205","nativeSize":[56,56],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"A1341AA1-98A2-420C-879C-BF62BCA939E4","archiveRef":"images/8467a77d90e963e38f1947b75cdd5add8e70aa81.png","pixelSize":[1000,1000],"nativeLayerSize":[56,56],"sha256":"eb7867a51b70bb9c48f36c10b8daf3be16a14408e7e67d3b4c275d34d30ac747"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/dock-weather@4x.png","size":[224,224],"scale":4,"bytes":19032,"colorProfile":"Display P3","sha256":"f2420df95baf567a84c56353f69fa95fcded87ded789c5398db77ba6c5b1541c"},"8":{"url":"/hmi-assets/apps/dock-weather@8x.png","size":[448,448],"scale":8,"bytes":50742,"colorProfile":"Display P3","sha256":"5aab6eaaab8b5e6ed880aa4e93de206e05777b0a47f8bb3ffbe5387c9542ced7"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-weather@4x.png","srcSet":"/hmi-assets/apps/dock-weather@4x.png 4x, /hmi-assets/apps/dock-weather@8x.png 8x"},"dock-apps":{"name":"应用中心","category":"dock","symbolID":"AB9FE2EF-376F-468A-A9C3-5B4B9F7F31A4","sourceSymbolName":"首页/dock/icon/融合","sourceMasterLayerId":"0FD87AF1-C496-41DD-A1AF-BA33DEB88C3F","sourceInstanceLayerId":"BCE75B5E-A04E-4992-B41B-1B805690EB07","nativeSize":[56,56],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":28,"variants":{"4":{"url":"/hmi-assets/apps/dock-apps@4x.png","size":[224,224],"scale":4,"bytes":25970,"colorProfile":"Display P3","sha256":"0509973e40ec7b590f7d55093a39ad3eccb3e4aed9c5dcdaf654219d7f8a6ea7"},"8":{"url":"/hmi-assets/apps/dock-apps@8x.png","size":[448,448],"scale":8,"bytes":69915,"colorProfile":"Display P3","sha256":"5ef15396b8db5ea60bf9e50e6e821725dee94372e9af76dc337d501c629b4ab0"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/dock-apps@4x.png","srcSet":"/hmi-assets/apps/dock-apps@4x.png 4x, /hmi-assets/apps/dock-apps@8x.png 8x"},"media-qq-music":{"name":"QQ音乐品牌","category":"media","symbolID":"C42661EE-6C64-4E2D-A496-E1057D4C49D7","sourceSymbolName":"icon/图标库/听服务/QQ音乐","sourceMasterLayerId":"39FD11F4-41AD-4A67-BBAD-8517E43F5D3F","sourceInstanceLayerId":"5EE85545-800C-4444-BEB4-05F5912B67EB","nativeSize":[40,40],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":4,"variants":{"4":{"url":"/hmi-assets/apps/media-qq-music@4x.png","size":[160,160],"scale":4,"bytes":7637,"colorProfile":"Display P3","sha256":"d5fb4085fb1094ad91e842c4aeccfe9b89677bc189f2ea4473dc1a0de8d56830"},"8":{"url":"/hmi-assets/apps/media-qq-music@8x.png","size":[320,320],"scale":8,"bytes":16486,"colorProfile":"Display P3","sha256":"dd2029bb8aec0370b8ab482d626b8d297a24f664d1db26e3acf2a6456a15c0aa"}},"runtimeStatus":"replacement-for-existing-icon","url":"/hmi-assets/apps/media-qq-music@4x.png","srcSet":"/hmi-assets/apps/media-qq-music@4x.png 4x, /hmi-assets/apps/media-qq-music@8x.png 8x"},"center-settings":{"name":"设置","category":"app-center","symbolID":"6546099E-70B8-4AA7-B660-C44A07CE833E","sourceSymbolName":"首页/应用中心图标/设置","sourceMasterLayerId":"90769081-BB8E-418B-B0AA-50CDD1030E7A","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"F882E690-370D-4BDE-867A-420DB1B705D7","archiveRef":"images/6e310096ed3271a0a0d7b1ddc1fedc53633a10e3.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"55c498ea364274d094d8fde285608f3455652a05880ee96d6d23080c86bec813"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-settings@4x.png","size":[400,400],"scale":4,"bytes":59694,"colorProfile":"Display P3","sha256":"9872f1bc8c5b1ae5f0b83aa491aa698a2c590c829d4a30dc8f38e4e9d5a28452"},"8":{"url":"/hmi-assets/apps/center-settings@8x.png","size":[800,800],"scale":8,"bytes":180425,"colorProfile":"Display P3","sha256":"c897adb61adfe5bc64066bbe9448a343a85c1a5d4f38481f474b1c8d9d8f9078"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":0},"url":"/hmi-assets/apps/center-settings@4x.png","srcSet":"/hmi-assets/apps/center-settings@4x.png 4x, /hmi-assets/apps/center-settings@8x.png 8x"},"center-navigation":{"name":"导航","category":"app-center","symbolID":"3483D304-7F38-4B9B-B286-33AD42CF3E0B","sourceSymbolName":"首页/应用中心图标/导航","sourceMasterLayerId":"B7D5723D-F39F-4C4A-802C-76320704305E","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"vector","sourceBitmaps":[],"vectorLayerCount":10,"variants":{"4":{"url":"/hmi-assets/apps/center-navigation@4x.png","size":[400,400],"scale":4,"bytes":63821,"colorProfile":"Display P3","sha256":"26fcd781249bfcd1d762d44cc08d25a6e93baf40cb7b8b4a567bdb97e96317e1"},"8":{"url":"/hmi-assets/apps/center-navigation@8x.png","size":[800,800],"scale":8,"bytes":190206,"colorProfile":"Display P3","sha256":"8fec5e5f0efe6175cf116bb937810610551305a16bbd3a40e8e88d9a382b24b3"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":1},"url":"/hmi-assets/apps/center-navigation@4x.png","srcSet":"/hmi-assets/apps/center-navigation@4x.png 4x, /hmi-assets/apps/center-navigation@8x.png 8x"},"center-phone":{"name":"电话","category":"app-center","symbolID":"DA1ADD93-702C-4BAA-AC00-388CBDA6692D","sourceSymbolName":"首页/应用中心图标/电话","sourceMasterLayerId":"09DB8646-9367-43EC-9BD3-FEDA15AFBD59","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"5A607305-2B21-4A87-BD38-E7C43FDF02F5","archiveRef":"images/ab968d0e81d011f779fa9af1278e4a754d3288ce.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"42dfaa6993ab59fae78b6e5bedf28dbfdbc17baaefcab0315e8fff1252c554f2"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-phone@4x.png","size":[400,400],"scale":4,"bytes":25477,"colorProfile":"Display P3","sha256":"cf49c26d72dcfd77f256933370f5c3c5da0cf5e8c5c7f9fb8712551fd1b8c10c"},"8":{"url":"/hmi-assets/apps/center-phone@8x.png","size":[800,800],"scale":8,"bytes":70031,"colorProfile":"Display P3","sha256":"d4512e40d65fde54dab0a9b686d9f5e227bb4ffa4c8a133331c472ed31bcc004"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":2},"url":"/hmi-assets/apps/center-phone@4x.png","srcSet":"/hmi-assets/apps/center-phone@4x.png 4x, /hmi-assets/apps/center-phone@8x.png 8x"},"center-weather":{"name":"天气","category":"app-center","symbolID":"89670628-F628-4BC4-99EC-9E5C013208AB","sourceSymbolName":"首页/应用中心图标/天气","sourceMasterLayerId":"11434DAA-9526-46C7-A896-4F22C79474E7","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"5E03D3E2-D4AC-4E0E-896C-5C7BD6DA75FF","archiveRef":"images/3c253d0a2e7c1375e691eec71a054ae5e3310baa.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"cdd81bcc5aef11ac7ead546d592ec8cc294dd5a7a0cdc9296fa62b4cd6b56968"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-weather@4x.png","size":[400,400],"scale":4,"bytes":42023,"colorProfile":"Display P3","sha256":"7af3363f93824e0b068dbdbb4011243639bd78bfad0a396b873ee945e49b0519"},"8":{"url":"/hmi-assets/apps/center-weather@8x.png","size":[800,800],"scale":8,"bytes":115815,"colorProfile":"Display P3","sha256":"71cfa585a77527709ae08cf691e009a976ca208269d26a9fd71529b5bf54215b"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":3},"url":"/hmi-assets/apps/center-weather@4x.png","srcSet":"/hmi-assets/apps/center-weather@4x.png 4x, /hmi-assets/apps/center-weather@8x.png 8x"},"center-album":{"name":"相册","category":"app-center","symbolID":"B8F1A305-CCE7-4253-B82B-3E5493355702","sourceSymbolName":"首页/应用中心图标/相册","sourceMasterLayerId":"40405BB6-27D9-4A1F-A635-DF97BF00576E","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"39CF9EE9-5780-468B-BD6D-6435940F17BC","archiveRef":"images/f625b6380f3a539ba325952ba2e834bb10baf712.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"bdf9aaa9e7e2a8230af3f8d0d6db3e00ef1ef08b7a5a7ac9c948e0211eab1cc6"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-album@4x.png","size":[400,400],"scale":4,"bytes":90600,"colorProfile":"Display P3","sha256":"cf5a4ac64e6b312f9e12f8a9e1fa2f4576f41b51fa1394fd2b3322329c9b3b82"},"8":{"url":"/hmi-assets/apps/center-album@8x.png","size":[800,800],"scale":8,"bytes":280318,"colorProfile":"Display P3","sha256":"b859d6ebdd38dc0843bcd948914ebc1dac62fcb96762acf6f079a26fd5a44a12"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":0,"column":4},"url":"/hmi-assets/apps/center-album@4x.png","srcSet":"/hmi-assets/apps/center-album@4x.png 4x, /hmi-assets/apps/center-album@8x.png 8x"},"center-energy":{"name":"能量中心","category":"app-center","symbolID":"7EA5D0F1-5E42-4D05-9BE8-4F06F1320AA1","sourceSymbolName":"首页/应用中心图标/能量中心","sourceMasterLayerId":"80FE737E-56A3-46A2-BD68-DEEB8BCBAA60","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"F96F2BDE-A9FE-4382-978B-3CF13A8E8A15","archiveRef":"images/67c0e5776f83828c81c1a5a4b6a906b4b7f2943c.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"d4bbd19931e544b05531948d696799012a52d971fd1f1c63b03e5d0f439dcae5"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-energy@4x.png","size":[400,400],"scale":4,"bytes":27353,"colorProfile":"Display P3","sha256":"46c5131d6f9b87f264d649b0ac43bd5eaf4cb64c0c7b6b894e9aa676a879b78f"},"8":{"url":"/hmi-assets/apps/center-energy@8x.png","size":[800,800],"scale":8,"bytes":74939,"colorProfile":"Display P3","sha256":"011c715958889122cde00614a950919769006420925d68d2ecfd6097b490be4a"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":0},"url":"/hmi-assets/apps/center-energy@4x.png","srcSet":"/hmi-assets/apps/center-energy@4x.png 4x, /hmi-assets/apps/center-energy@8x.png 8x"},"center-karaoke":{"name":"全民K歌","category":"app-center","symbolID":"7E348343-BE96-47BD-A776-1542243A99A7","sourceSymbolName":"首页/应用中心图标/全民K歌","sourceMasterLayerId":"D453C095-22C9-4927-9362-BB272CB4310C","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"1841D042-B6B3-4156-B597-E4951EB1B77B","archiveRef":"images/b346c43edaf1f052d1768392724101216fe52495.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"b912902d6942e4c4f79f586cdfd1c61567cb9debfc798d314573b5730b009022"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-karaoke@4x.png","size":[400,400],"scale":4,"bytes":62656,"colorProfile":"Display P3","sha256":"690f171473257af08600ef3c0745b2365948380120cf6bc137dd6dce2123ed08"},"8":{"url":"/hmi-assets/apps/center-karaoke@8x.png","size":[800,800],"scale":8,"bytes":167820,"colorProfile":"Display P3","sha256":"9a3f7da69e546470d1c09092e450dccffb7d79f05670ee50d63423ef598a4a34"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":1},"url":"/hmi-assets/apps/center-karaoke@4x.png","srcSet":"/hmi-assets/apps/center-karaoke@4x.png 4x, /hmi-assets/apps/center-karaoke@8x.png 8x"},"center-driving-assist":{"name":"全域智驾","category":"app-center","symbolID":"82F87378-7131-415F-8F5F-4D0E12CBD456","sourceSymbolName":"首页/应用中心图标/全域智驾","sourceMasterLayerId":"75B38FDC-6E39-4D03-84A1-95C7346BF068","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"0C9B0BE2-5760-4DB6-AFB3-14ABE13092A3","archiveRef":"images/7b8fe87cb77057cf16e859a0311d9a0de17a9984.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"a94dc9a2c65d78e1102f4d49b2fbddadfad0ee8e66c5ec2d69d39de2bad1311a"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-driving-assist@4x.png","size":[400,400],"scale":4,"bytes":92386,"colorProfile":"Display P3","sha256":"b07b4fc5cac90ed106204219e34f7cf750cf6edf341c3ad641d4bed6e0a5237e"},"8":{"url":"/hmi-assets/apps/center-driving-assist@8x.png","size":[800,800],"scale":8,"bytes":293738,"colorProfile":"Display P3","sha256":"bb26406329cbbd12fc4e3c242e0f3203fcdd00e67ad5e80c31b8b49b91ee1469"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":2},"url":"/hmi-assets/apps/center-driving-assist@4x.png","srcSet":"/hmi-assets/apps/center-driving-assist@4x.png 4x, /hmi-assets/apps/center-driving-assist@8x.png 8x"},"center-games":{"name":"游戏大厅","category":"app-center","symbolID":"4624BD47-8803-4A1F-A1DB-1C2B83EF3CD0","sourceSymbolName":"首页/应用中心图标/游戏大厅","sourceMasterLayerId":"B96FEE68-5F09-4D83-8532-AAA032B7B761","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"13ABBADC-8DAD-49A2-AEC7-9E886EF0AD7E","archiveRef":"images/db152416f209c02ad7b2366342581b5604aef205.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"6c799ef5a6692299aed97af0d610ae4fc4638a4636122793cc365f395bab5d33"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-games@4x.png","size":[400,400],"scale":4,"bytes":70827,"colorProfile":"Display P3","sha256":"12aea92b3de3604e059b91fe1193afa13852007ed349c9daa0ee2d99b6c244e3"},"8":{"url":"/hmi-assets/apps/center-games@8x.png","size":[800,800],"scale":8,"bytes":211617,"colorProfile":"Display P3","sha256":"fc5f3909d02e86c2a71850c2c75a73d796c8bdf339279920aea96949b0f4b7eb"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":3},"url":"/hmi-assets/apps/center-games@4x.png","srcSet":"/hmi-assets/apps/center-games@4x.png 4x, /hmi-assets/apps/center-games@8x.png 8x"},"center-netease-music":{"name":"网易云音乐","category":"app-center","symbolID":"7141A2BF-2105-476B-9C0D-EFF6BEBAC60A","sourceSymbolName":"首页/应用中心图标/网易云音乐","sourceMasterLayerId":"1B474B63-946B-4CBB-86BA-4AA13121A246","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"279C4F8A-91B0-4450-90A0-BE464241831E","archiveRef":"images/542db066c88b2a486fdb7b62372fb81a847b7614.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"a626d04ec480c3935b1be487cf228347a7e9fb50ced9a7086f94bb01d97dbb7d"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-netease-music@4x.png","size":[400,400],"scale":4,"bytes":60137,"colorProfile":"Display P3","sha256":"019cdd20162b9d42ab3d60b7bf39eefb72c5505da907fb6c7cfc7cab7fa40985"},"8":{"url":"/hmi-assets/apps/center-netease-music@8x.png","size":[800,800],"scale":8,"bytes":184634,"colorProfile":"Display P3","sha256":"8b88ccacb9ea57e6fac23556a3420d16c125d160422439011baee476e293a0b9"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":1,"column":4},"url":"/hmi-assets/apps/center-netease-music@4x.png","srcSet":"/hmi-assets/apps/center-netease-music@4x.png 4x, /hmi-assets/apps/center-netease-music@8x.png 8x"},"center-qq-music":{"name":"QQ音乐","category":"app-center","symbolID":"43402E51-DE44-44BD-9C81-D164155E6D7F","sourceSymbolName":"首页/应用中心图标/QQ音乐","sourceMasterLayerId":"D9A5CD48-158F-4D14-AF76-05A127CD05A4","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"4E3CBD72-C853-4053-85B0-80FF67216A56","archiveRef":"images/6e1ad8ca362b383d70d200a76b99e80e30ce2a98.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"332ba19cbec87c5e5990777e849687c437e0d747e7964d6990fcc431d6a3129a"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-qq-music@4x.png","size":[400,400],"scale":4,"bytes":32048,"colorProfile":"Display P3","sha256":"a5faa0273b7c2c9ced9eddb5529bc1c5557b228672224f57dabce7a43c8698f2"},"8":{"url":"/hmi-assets/apps/center-qq-music@8x.png","size":[800,800],"scale":8,"bytes":74579,"colorProfile":"Display P3","sha256":"86b9c488a7d9c3871c63bb8f7563fdcd2fbe800ab4b566db02022a6552b70d3a"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":0},"url":"/hmi-assets/apps/center-qq-music@4x.png","srcSet":"/hmi-assets/apps/center-qq-music@4x.png 4x, /hmi-assets/apps/center-qq-music@8x.png 8x"},"center-scene-mode":{"name":"情景模式","category":"app-center","symbolID":"D1881AF3-BFC3-496B-8A31-3C501FB70AB6","sourceSymbolName":"首页/应用中心图标/情景模式","sourceMasterLayerId":"C167A7D7-9BC2-48FD-AFF4-CEAB12771AF7","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"834652B9-E088-4177-A45C-F81A680A4663","archiveRef":"images/bdc0d0e5b124f48c85b5dbea2658e796ded0b3df.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"8f2e4f1d2d1f1792be25e9af711ea05faa30b73cd52ae49cf553f6b047134c60"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-scene-mode@4x.png","size":[400,400],"scale":4,"bytes":62108,"colorProfile":"Display P3","sha256":"061a52565d0b24b93866476d9209c2e854301a7e0378e4943e180277c0134c10"},"8":{"url":"/hmi-assets/apps/center-scene-mode@8x.png","size":[800,800],"scale":8,"bytes":187719,"colorProfile":"Display P3","sha256":"9d2bc3b3b8a846d64ebb7d65bdff715d0d2dfe9fe2f1aa496e1d4c8fce6e7e74"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":1},"url":"/hmi-assets/apps/center-scene-mode@4x.png","srcSet":"/hmi-assets/apps/center-scene-mode@4x.png 4x, /hmi-assets/apps/center-scene-mode@8x.png 8x"},"center-360":{"name":"360全景","category":"app-center","symbolID":"9F73E896-A87C-4FC1-AF81-4D7366C2621F","sourceSymbolName":"首页/应用中心图标/360","sourceMasterLayerId":"E1B0804F-D5B7-4956-A5DE-9321FABD5C21","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"107DF804-D86E-4117-8309-C0D0736A4729","archiveRef":"images/f77814ed41639fd32a48b8cbc911134c0b461e41.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"c865de5a2385a4dd69690be778fb3575caf321b18c3b1c9ab5457c14f765361d"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-360@4x.png","size":[400,400],"scale":4,"bytes":57910,"colorProfile":"Display P3","sha256":"0ae8e9479c354c0a0c8247dd427fa81ea71c03820ac7520c02221e8352f98539"},"8":{"url":"/hmi-assets/apps/center-360@8x.png","size":[800,800],"scale":8,"bytes":156173,"colorProfile":"Display P3","sha256":"21eac315015577f2251fd14bd133e9d2a660358411821fbefd58cd97cdee3881"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":2},"url":"/hmi-assets/apps/center-360@4x.png","srcSet":"/hmi-assets/apps/center-360@4x.png 4x, /hmi-assets/apps/center-360@8x.png 8x"},"center-wechat":{"name":"微信","category":"app-center","symbolID":"9621B9D7-DB91-4639-BDF7-C09DE44216C2","sourceSymbolName":"首页/应用中心图标/微信","sourceMasterLayerId":"D16FC9C4-CB0F-4110-BB28-1E7D3925071C","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"4A688346-6931-4620-B081-6E60EB28DAE5","archiveRef":"images/34967030284b0c892a5772a5b7b4b46e69a356e0.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"967e7ffedb62ff53f36fb2b6eb46d6ad9fce86d29e873859239d0db746961d61"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-wechat@4x.png","size":[400,400],"scale":4,"bytes":31849,"colorProfile":"Display P3","sha256":"c4078664c5d30adbb4542ad9db8b24da6990b6397b2922a398051c257afb3d3d"},"8":{"url":"/hmi-assets/apps/center-wechat@8x.png","size":[800,800],"scale":8,"bytes":83223,"colorProfile":"Display P3","sha256":"5bfb3785e30a35801f4e5b151574fa03eeb4d856c3579a57945f31214019e3ac"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":3},"url":"/hmi-assets/apps/center-wechat@4x.png","srcSet":"/hmi-assets/apps/center-wechat@4x.png 4x, /hmi-assets/apps/center-wechat@8x.png 8x"},"center-dashcam":{"name":"行车记录仪","category":"app-center","symbolID":"6E42A1E5-358D-4027-9308-922281979D68","sourceSymbolName":"首页/应用中心图标/行车记录仪","sourceMasterLayerId":"628782C4-281C-4F22-8A94-59DD69794795","sourceInstanceLayerId":null,"nativeSize":[100,100],"sourceType":"bitmap","sourceBitmaps":[{"layerId":"02E91D80-3728-45B4-BFEB-9A6A71BBC0B3","archiveRef":"images/d05f2f460a56bd3302aac711172909fc9842cb38.png","pixelSize":[1000,1000],"nativeLayerSize":[100,100],"sha256":"7a551ac7d51b44383e4916658812809dfad781ef3007a7e3e5e7d2c2c2421afa"}],"vectorLayerCount":0,"variants":{"4":{"url":"/hmi-assets/apps/center-dashcam@4x.png","size":[400,400],"scale":4,"bytes":73804,"colorProfile":"Display P3","sha256":"f6fbbce70c62a4c1d913a66a0213a2406ba304bfa1025198d7de29608b769a3a"},"8":{"url":"/hmi-assets/apps/center-dashcam@8x.png","size":[800,800],"scale":8,"bytes":247568,"colorProfile":"Display P3","sha256":"8583245ce50604e1a8b7882109b189f1090caa927e3295dbfeac2c9a175e17fc"}},"runtimeStatus":"implemented-source-app-center","sourceGrid":{"row":2,"column":4},"url":"/hmi-assets/apps/center-dashcam@4x.png","srcSet":"/hmi-assets/apps/center-dashcam@4x.png 4x, /hmi-assets/apps/center-dashcam@8x.png 8x"}}'), Zo = { "941BD5D6-556F-4A9E-9FD1-20793E26223E": { name: "dock-settings", url: "/hmi-assets/apps/dock-settings@4x.png", srcSet: "/hmi-assets/apps/dock-settings@4x.png 4x, /hmi-assets/apps/dock-settings@8x.png 8x", nativeSize: [56, 56] }, "BA118CA5-5B6D-4170-95A5-64C0E64B9DBB": { name: "dock-navigation", url: "/hmi-assets/apps/dock-navigation@4x.png", srcSet: "/hmi-assets/apps/dock-navigation@4x.png 4x, /hmi-assets/apps/dock-navigation@8x.png 8x", nativeSize: [56, 56] }, "6477060D-1E4D-48AE-AEA9-DA77A2890256": { name: "dock-360", url: "/hmi-assets/apps/dock-360@4x.png", srcSet: "/hmi-assets/apps/dock-360@4x.png 4x, /hmi-assets/apps/dock-360@8x.png 8x", nativeSize: [56, 56] }, "ADE0DF51-5487-426D-8C46-252E17F36DC0": { name: "dock-qq-music", url: "/hmi-assets/apps/dock-qq-music@4x.png", srcSet: "/hmi-assets/apps/dock-qq-music@4x.png 4x, /hmi-assets/apps/dock-qq-music@8x.png 8x", nativeSize: [56, 56] }, "491D6CFD-3BFB-4818-896D-6DE17401B5D5": { name: "dock-weather", url: "/hmi-assets/apps/dock-weather@4x.png", srcSet: "/hmi-assets/apps/dock-weather@4x.png 4x, /hmi-assets/apps/dock-weather@8x.png 8x", nativeSize: [56, 56] }, "AB9FE2EF-376F-468A-A9C3-5B4B9F7F31A4": { name: "dock-apps", url: "/hmi-assets/apps/dock-apps@4x.png", srcSet: "/hmi-assets/apps/dock-apps@4x.png 4x, /hmi-assets/apps/dock-apps@8x.png 8x", nativeSize: [56, 56] }, "C42661EE-6C64-4E2D-A496-E1057D4C49D7": { name: "media-qq-music", url: "/hmi-assets/apps/media-qq-music@4x.png", srcSet: "/hmi-assets/apps/media-qq-music@4x.png 4x, /hmi-assets/apps/media-qq-music@8x.png 8x", nativeSize: [40, 40] }, "6546099E-70B8-4AA7-B660-C44A07CE833E": { name: "center-settings", url: "/hmi-assets/apps/center-settings@4x.png", srcSet: "/hmi-assets/apps/center-settings@4x.png 4x, /hmi-assets/apps/center-settings@8x.png 8x", nativeSize: [100, 100] }, "3483D304-7F38-4B9B-B286-33AD42CF3E0B": { name: "center-navigation", url: "/hmi-assets/apps/center-navigation@4x.png", srcSet: "/hmi-assets/apps/center-navigation@4x.png 4x, /hmi-assets/apps/center-navigation@8x.png 8x", nativeSize: [100, 100] }, "DA1ADD93-702C-4BAA-AC00-388CBDA6692D": { name: "center-phone", url: "/hmi-assets/apps/center-phone@4x.png", srcSet: "/hmi-assets/apps/center-phone@4x.png 4x, /hmi-assets/apps/center-phone@8x.png 8x", nativeSize: [100, 100] }, "89670628-F628-4BC4-99EC-9E5C013208AB": { name: "center-weather", url: "/hmi-assets/apps/center-weather@4x.png", srcSet: "/hmi-assets/apps/center-weather@4x.png 4x, /hmi-assets/apps/center-weather@8x.png 8x", nativeSize: [100, 100] }, "B8F1A305-CCE7-4253-B82B-3E5493355702": { name: "center-album", url: "/hmi-assets/apps/center-album@4x.png", srcSet: "/hmi-assets/apps/center-album@4x.png 4x, /hmi-assets/apps/center-album@8x.png 8x", nativeSize: [100, 100] }, "7EA5D0F1-5E42-4D05-9BE8-4F06F1320AA1": { name: "center-energy", url: "/hmi-assets/apps/center-energy@4x.png", srcSet: "/hmi-assets/apps/center-energy@4x.png 4x, /hmi-assets/apps/center-energy@8x.png 8x", nativeSize: [100, 100] }, "7E348343-BE96-47BD-A776-1542243A99A7": { name: "center-karaoke", url: "/hmi-assets/apps/center-karaoke@4x.png", srcSet: "/hmi-assets/apps/center-karaoke@4x.png 4x, /hmi-assets/apps/center-karaoke@8x.png 8x", nativeSize: [100, 100] }, "82F87378-7131-415F-8F5F-4D0E12CBD456": { name: "center-driving-assist", url: "/hmi-assets/apps/center-driving-assist@4x.png", srcSet: "/hmi-assets/apps/center-driving-assist@4x.png 4x, /hmi-assets/apps/center-driving-assist@8x.png 8x", nativeSize: [100, 100] }, "4624BD47-8803-4A1F-A1DB-1C2B83EF3CD0": { name: "center-games", url: "/hmi-assets/apps/center-games@4x.png", srcSet: "/hmi-assets/apps/center-games@4x.png 4x, /hmi-assets/apps/center-games@8x.png 8x", nativeSize: [100, 100] }, "7141A2BF-2105-476B-9C0D-EFF6BEBAC60A": { name: "center-netease-music", url: "/hmi-assets/apps/center-netease-music@4x.png", srcSet: "/hmi-assets/apps/center-netease-music@4x.png 4x, /hmi-assets/apps/center-netease-music@8x.png 8x", nativeSize: [100, 100] }, "43402E51-DE44-44BD-9C81-D164155E6D7F": { name: "center-qq-music", url: "/hmi-assets/apps/center-qq-music@4x.png", srcSet: "/hmi-assets/apps/center-qq-music@4x.png 4x, /hmi-assets/apps/center-qq-music@8x.png 8x", nativeSize: [100, 100] }, "D1881AF3-BFC3-496B-8A31-3C501FB70AB6": { name: "center-scene-mode", url: "/hmi-assets/apps/center-scene-mode@4x.png", srcSet: "/hmi-assets/apps/center-scene-mode@4x.png 4x, /hmi-assets/apps/center-scene-mode@8x.png 8x", nativeSize: [100, 100] }, "9F73E896-A87C-4FC1-AF81-4D7366C2621F": { name: "center-360", url: "/hmi-assets/apps/center-360@4x.png", srcSet: "/hmi-assets/apps/center-360@4x.png 4x, /hmi-assets/apps/center-360@8x.png 8x", nativeSize: [100, 100] }, "9621B9D7-DB91-4639-BDF7-C09DE44216C2": { name: "center-wechat", url: "/hmi-assets/apps/center-wechat@4x.png", srcSet: "/hmi-assets/apps/center-wechat@4x.png 4x, /hmi-assets/apps/center-wechat@8x.png 8x", nativeSize: [100, 100] }, "6E42A1E5-358D-4027-9308-922281979D68": { name: "center-dashcam", url: "/hmi-assets/apps/center-dashcam@4x.png", srcSet: "/hmi-assets/apps/center-dashcam@4x.png 4x, /hmi-assets/apps/center-dashcam@8x.png 8x", nativeSize: [100, 100] } }, r9 = {
+  icons: Ho,
+  symbolMap: Zo
 };
-function Zo(c, r) {
+function Qo(c, r) {
   const u = Number.isFinite(c) && c > 0 ? c : 1, o = Number.isFinite(r) && r > 0 ? r : 1;
   return u * o > 4 ? 8 : 4;
 }
-const q9 = R.createContext({ scale: 1, pixelRatio: 1 });
+const H9 = R.createContext({ scale: 1, pixelRatio: 1 });
 function yi({ name: c, symbolId: r, className: u = "", ...o }) {
   var w;
-  const { scale: f, pixelRatio: h } = R.useContext(q9), p = c || ((w = r9.symbolMap[r]) == null ? void 0 : w.name), y = r9.icons[p];
+  const { scale: f, pixelRatio: h } = R.useContext(H9), p = c || ((w = r9.symbolMap[r]) == null ? void 0 : w.name), y = r9.icons[p];
   if (!y) throw new Error(`Missing source App icon: ${c || r}`);
-  const g = Zo(f, h), v = y.variants[g];
+  const g = Qo(f, h), v = y.variants[g];
   return /* @__PURE__ */ l.jsx(
     Re,
     {
@@ -12335,12 +12335,12 @@ function yi({ name: c, symbolId: r, className: u = "", ...o }) {
       width: y.nativeSize[0],
       height: y.nativeSize[1],
       src: v.url,
-      srcSet: ko([[v.url, v.size[0]]]),
+      srcSet: Mo([[v.url, v.size[0]]]),
       sizes: `${y.nativeSize[0] * f}px`
     }
   );
 }
-const Qo = [
+const Go = [
   ["settings", "设置", "settings", "quick"],
   ["navigation", "导航", "map"],
   ["phone", "电话"],
@@ -12357,7 +12357,7 @@ const Qo = [
   ["wechat", "微信"],
   ["dashcam", "行车记录仪"]
 ];
-function Go({ onOpenApp: c, onOpenSettings: r, onMap: u, onFeedback: o }) {
+function Fo({ onOpenApp: c, onOpenSettings: r, onMap: u, onFeedback: o }) {
   const f = ([, h, p, y]) => {
     p === "app" ? c(y) : p === "settings" ? r(y) : p === "map" ? u() : o(`${h}服务待接入`);
   };
@@ -12368,7 +12368,7 @@ function Go({ onOpenApp: c, onOpenSettings: r, onMap: u, onFeedback: o }) {
       "aria-label": "应用中心",
       style: { backgroundImage: `url('${ba("/hmi-assets/app-center/background@2x.png")}')` },
       children: [
-        /* @__PURE__ */ l.jsx("div", { className: "hmi-app-center-grid", children: Qo.map((h) => /* @__PURE__ */ l.jsxs(
+        /* @__PURE__ */ l.jsx("div", { className: "hmi-app-center-grid", children: Go.map((h) => /* @__PURE__ */ l.jsxs(
           "button",
           {
             type: "button",
@@ -12386,7 +12386,7 @@ function Go({ onOpenApp: c, onOpenSettings: r, onMap: u, onFeedback: o }) {
     }
   );
 }
-const L0 = (c) => `/hmi-assets/control-center/${c}.svg`, o9 = /* @__PURE__ */ new WeakMap(), Fo = [
+const L0 = (c) => `/hmi-assets/control-center/${c}.svg`, o9 = /* @__PURE__ */ new WeakMap(), Yo = [
   ["lock", "车锁", 200, 128],
   ["charge", "充电口", 432, 128],
   ["windows", "门窗锁", 664, 128, !0],
@@ -12401,13 +12401,13 @@ const L0 = (c) => `/hmi-assets/control-center/${c}.svg`, o9 = /* @__PURE__ */ ne
   ["clean", "屏幕清洁", 896, 512],
   ["fragrance", "香氛", 200, 704],
   ["rear-screen", "后排娱乐屏", 432, 704]
-], Yo = [
+], Vo = [
   ["off", "关闭车外灯光", "OFF"],
   ["position", "位置灯", null, "position-light"],
   ["lowBeam", "近光灯", null, "low-beam"],
   ["auto", "自动灯光", "AUTO"]
 ];
-function Vo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: f, onOpenApp: h, progress: p = 1 }) {
+function Xo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: f, onOpenApp: h, progress: p = 1 }) {
   const { values: y } = R.useSyncExternalStore(c.subscribe, c.getSnapshot), [g, v] = R.useState(() => o9.get(c) || {
     "rear-screen": !1
   }), w = (Y) => o == null ? void 0 : o(Y), b = (Y, H) => {
@@ -12430,7 +12430,7 @@ function Vo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: 
   return /* @__PURE__ */ l.jsxs("section", { className: "hmi-control-center", "aria-label": "负一屏快捷控制", "data-progress": p, children: [
     /* @__PURE__ */ l.jsx("div", { className: "hmi-control-center-backdrop", "aria-hidden": "true", children: /* @__PURE__ */ l.jsx(Re, { src: "/hmi-assets/control-center/background.png", alt: "", draggable: "false" }) }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-control-center-content", children: [
-      Fo.map(([Y, H, N, ae, ne]) => /* @__PURE__ */ l.jsxs(
+      Yo.map(([Y, H, N, ae, ne]) => /* @__PURE__ */ l.jsxs(
         "button",
         {
           type: "button",
@@ -12462,7 +12462,7 @@ function Vo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: 
       ),
       /* @__PURE__ */ l.jsxs("div", { className: "hmi-control-wide hmi-control-lights", role: "group", "aria-label": "灯光调节", children: [
         /* @__PURE__ */ l.jsx("span", { children: "灯光调节" }),
-        /* @__PURE__ */ l.jsx("div", { className: "hmi-control-light-options", children: Yo.map(([Y, H, N, ae], ne) => /* @__PURE__ */ l.jsx(
+        /* @__PURE__ */ l.jsx("div", { className: "hmi-control-light-options", children: Vo.map(([Y, H, N, ae], ne) => /* @__PURE__ */ l.jsx(
           "button",
           {
             type: "button",
@@ -12515,7 +12515,7 @@ function Vo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: 
     ] })
   ] });
 }
-const Xo = [
+const $o = [
   ["frontLeft", "DoorFrLeft", "y", -62, 10],
   ["frontRight", "DoorFrRight", "y", 62, 10],
   ["rearLeft", "DoorRearLeft", "y", -65, 11],
@@ -12523,8 +12523,8 @@ const Xo = [
   ["chargePort", "ChargingCover", "z", 100, 14],
   ["trunk", "DoorTrunk", "x", 90, 7]
 ];
-function $o(c) {
-  const r = Xo.map(([f, h, p, y, g]) => ({
+function Ko(c) {
+  const r = $o.map(([f, h, p, y, g]) => ({
     key: f,
     name: h,
     axis: p,
@@ -12571,8 +12571,8 @@ function $o(c) {
     }
   };
 }
-const T0 = 120, mi = (c) => (c % T0 + T0) % T0, si = (c) => mi(Math.round(c * T0 / (2 * Math.PI))), pi = (c, r) => Math.min(mi(c - r), mi(r - c)), Ws = [1, 119], Ci = [3, 117, 6, 114, 9, 111, 12, 108, 15, 105, 18, 102], Us = [...Ws, ...Ci], Is = [30, 90, 60, 45, 75, 24, 96, 38, 82, 52, 68], Ko = { lead: Ci, ring: Is };
-function u9(c, r, u = 0) {
+const T0 = 120, mi = (c) => (c % T0 + T0) % T0, si = (c) => mi(Math.round(c * T0 / (2 * Math.PI))), pi = (c, r) => Math.min(mi(c - r), mi(r - c)), Ws = [1, 119], Ci = [3, 117, 6, 114, 9, 111, 12, 108, 15, 105, 18, 102], Us = [...Ws, ...Ci], Is = [30, 90, 60, 45, 75, 24, 96, 38, 82, 52, 68], u9 = { lead: Ci, ring: Is };
+function d9(c, r, u = 0) {
   let o = u;
   for (const f of r)
     pi(f, c) < pi(o, c) && (o = f);
@@ -12627,7 +12627,7 @@ function Io(c, r) {
   const Y = ((k = navigator.connection) == null ? void 0 : k.saveData) || ((P = (O = navigator.connection) == null ? void 0 : O.effectiveType) == null ? void 0 : P.endsWith("2g")), H = innerWidth * Math.min(devicePixelRatio || 1, 1.5) > 1440 ? 2880 : 1440;
   function N() {
     if (G || !_ || !D) return;
-    const K = si(p), ce = u9(K, [0, ...o.keys()], g);
+    const K = si(p), ce = d9(K, [0, ...o.keys()], g);
     ce !== g && (g = ce, c.replaceChildren(...ce ? [o.get(ce)] : []), c.dataset.frame = String(ce), W && (W = !1, performance.mark("hmi-orbit-first-turn")));
   }
   const ae = /* @__PURE__ */ new Set();
@@ -12648,17 +12648,17 @@ function Io(c, r) {
     if (G || !_ || document.hidden) return;
     const K = si(p), ce = (te) => mi(K + y * te), B = w ? [K, ce(1), ce(3), ce(6), ce(-1), ce(2)] : [];
     if (D && !Y)
-      for (const te of w ? ["lead", "ring"] : ["lead"])
+      for (const te of Object.keys(u9))
         b.has(te) || (b.add(te), pe(te, !0));
     const J = w ? [...B, ...Us, ...Is] : D ? Us : Ws;
     if (v || (ne(1), ne(119)), w) {
-      const te = u9(K, u.keys(), g);
+      const te = d9(K, u.keys(), g);
       ne(te);
       for (const fe of B.slice(0, 3)) ae.size < 3 && ne(fe);
     } else D && (ne(3), ne(117));
     N();
     for (const te of J) {
-      if (f.size >= (w ? 5 : 4)) break;
+      if (f.size >= (f.has("ring") || f.has("lead") ? 4 : w ? 5 : 4)) break;
       if (!te || u.has(te) || f.has(te) || h.has(te) || f.has("lead") && Ci.includes(te) || f.has("ring") && Is.includes(te) || Y && (!D || !Ws.includes(te) && !B.includes(te))) continue;
       const fe = B.includes(te) || Us.includes(te);
       if (!fe && f.size >= 2) break;
@@ -12667,7 +12667,7 @@ function Io(c, r) {
   }
   async function pe(K, ce) {
     var le, ie;
-    const B = Ko[K], J = K + (B ? ".bin" : ".webp"), te = "/hmi-assets/orbit-v1/" + H + "/" + J, fe = (le = window.hmiOrbitHead) == null ? void 0 : le.get(te);
+    const B = u9[K], J = K + (B ? ".bin" : ".webp"), te = "/hmi-assets/orbit-v1/" + H + "/" + J, fe = (le = window.hmiOrbitHead) == null ? void 0 : le.get(te);
     (ie = window.hmiOrbitHead) == null || ie.delete(te);
     const he = (fe == null ? void 0 : fe.controller) ?? new AbortController();
     f.set(K, he);
@@ -12756,7 +12756,7 @@ const pt = (c) => JSON.parse(JSON.stringify(c)), ui = (c, r, u) => Math.max(r, M
   sunroofVent: !1,
   sunshade: 0.5,
   trunkHeight: 0.6
-}), H9 = {
+}), Z9 = {
   "lights.mode": ["off", "lowBeam", "position", "auto"],
   "lights.ambientMode": ["static", "music"],
   "lights.ambientColorMode": ["single", "multiple"]
@@ -12766,20 +12766,20 @@ function Ps(c, r, u = "") {
   for (const [f, h] of Object.entries(r || {})) {
     if (!Object.prototype.hasOwnProperty.call(c, f)) continue;
     const p = u ? `${u}.${f}` : f;
-    c[f] && typeof c[f] == "object" && !Array.isArray(c[f]) ? Ps(c[f], h, p) : typeof c[f] == "number" && Number.isFinite(h) ? c[f] = ui(h, 0, 1) : (typeof c[f] == "boolean" && typeof h == "boolean" || typeof c[f] == "string" && ((o = H9[p]) != null && o.includes(h))) && (c[f] = h);
+    c[f] && typeof c[f] == "object" && !Array.isArray(c[f]) ? Ps(c[f], h, p) : typeof c[f] == "number" && Number.isFinite(h) ? c[f] = ui(h, 0, 1) : (typeof c[f] == "boolean" && typeof h == "boolean" || typeof c[f] == "string" && ((o = Z9[p]) != null && o.includes(h))) && (c[f] = h);
   }
 }
-function d9(c, r) {
+function f9(c, r) {
   if (!(r != null && r.lights)) return;
   const u = c.lights;
-  if (Object.prototype.hasOwnProperty.call(r.lights, "mode") && H9["lights.mode"].includes(r.lights.mode)) {
+  if (Object.prototype.hasOwnProperty.call(r.lights, "mode") && Z9["lights.mode"].includes(r.lights.mode)) {
     if (u.mode === "auto") return;
     u.lowBeam = u.mode === "lowBeam", u.position = u.mode === "position", u.highBeam = !1;
   } else u.mode !== "auto" && (Object.prototype.hasOwnProperty.call(r.lights, "lowBeam") || Object.prototype.hasOwnProperty.call(r.lights, "position")) && (u.mode = u.lowBeam ? "lowBeam" : u.position ? "position" : "off");
 }
-class f9 {
+class h9 {
   constructor({ initialState: r, invalidate: u = null } = {}) {
-    this.id = `hmi-vehicle-scene-${Po++}`, this.state = eu(), Ps(this.state, r), d9(this.state, r), this.environment = {
+    this.id = `hmi-vehicle-scene-${Po++}`, this.state = eu(), Ps(this.state, r), f9(this.state, r), this.environment = {
       sky: null,
       ground: null,
       reflections: null,
@@ -12814,7 +12814,7 @@ class f9 {
   setState(r) {
     var u, o;
     if (!this.disposed)
-      return Ps(this.state, r), d9(this.state, r), (o = (u = this.adapter) == null ? void 0 : u.setVehicleState) == null || o.call(u, pt(this.state)), this.notify(), this.requestRender(), pt(this.state);
+      return Ps(this.state, r), f9(this.state, r), (o = (u = this.adapter) == null ? void 0 : u.setVehicleState) == null || o.call(u, pt(this.state)), this.notify(), this.requestRender(), pt(this.state);
   }
   setEnvironment(r = {}) {
     var o, f;
@@ -12860,7 +12860,7 @@ class f9 {
     this.disposed || (this.disposed = !0, (u = (r = this.adapter) == null ? void 0 : r.dispose) == null || u.call(r), this.adapter = null, this.notify(), this.listeners.clear(), this.invalidate = null);
   }
 }
-const ya = "/hmi-assets/", h9 = {
+const ya = "/hmi-assets/", m9 = {
   home: "509A478C-6CDC-491D-AE25-4DC4E4B0E0D3",
   arrow: "5E89F55E-C012-4530-B245-E48B005016EA",
   vehicle: "941BD5D6-556F-4A9E-9FD1-20793E26223E",
@@ -12883,7 +12883,7 @@ const ya = "/hmi-assets/", h9 = {
 };
 function gi({ name: c, className: r = "" }) {
   const u = `hmi-source-icon ${r}`;
-  return c === "pause" ? /* @__PURE__ */ l.jsx("img", { draggable: "false", className: u, "data-chrome-icon": c, src: "/hmi-assets/apps-20261112/music/icons/pause.svg", alt: "" }) : ["vehicle", "map", "surround", "music", "weather", "apps"].includes(c) ? /* @__PURE__ */ l.jsx(yi, { symbolId: h9[c], className: u }) : /* @__PURE__ */ l.jsx("img", { draggable: "false", className: u, "data-chrome-icon": c, src: j3(`${ya}icons/${h9[c]}.svg`), alt: "" });
+  return c === "pause" ? /* @__PURE__ */ l.jsx("img", { draggable: "false", className: u, "data-chrome-icon": c, src: "/hmi-assets/apps-20261112/music/icons/pause.svg", alt: "" }) : ["vehicle", "map", "surround", "music", "weather", "apps"].includes(c) ? /* @__PURE__ */ l.jsx(yi, { symbolId: m9[c], className: u }) : /* @__PURE__ */ l.jsx("img", { draggable: "false", className: u, "data-chrome-icon": c, src: j3(`${ya}icons/${m9[c]}.svg`), alt: "" });
 }
 function U1({ name: c, label: r, x: u, y: o, size: f, onClick: h, children: p, ...y }) {
   return /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-chrome-button", style: { left: u, top: o, width: f, height: f }, "aria-label": r, onClick: h, ...y, children: p || /* @__PURE__ */ l.jsx(gi, { name: c }) });
@@ -12971,7 +12971,7 @@ function au({ singleWeight: c = 1, wirelessEnabled: r = !0, darkArtwork: u = !1,
     ) })
   ] });
 }
-const Z9 = "/hmi-assets/", nu = {
+const Q9 = "/hmi-assets/", nu = {
   qq: "C42661EE-6C64-4E2D-A496-E1057D4C49D7",
   dropdown: "7E594BFB-2DD2-42D3-BE0B-4C42557FE070",
   play: "3A02D405-99C2-42DF-9CCA-B56804B457F3",
@@ -12988,7 +12988,7 @@ const Z9 = "/hmi-assets/", nu = {
 ];
 function S0({ name: c, className: r = "" }) {
   const u = `hmi-media-icon ${r}`;
-  return c === "pause" ? /* @__PURE__ */ l.jsx("img", { className: u, src: "/hmi-assets/apps-20261112/music/icons/pause.svg", alt: "", draggable: "false" }) : c === "qq" ? /* @__PURE__ */ l.jsx(yi, { name: "media-qq-music", className: u }) : /* @__PURE__ */ l.jsx("img", { className: u, src: `${Z9}icons/${nu[c]}.svg`, alt: "", draggable: "false" });
+  return c === "pause" ? /* @__PURE__ */ l.jsx("img", { className: u, src: "/hmi-assets/apps-20261112/music/icons/pause.svg", alt: "", draggable: "false" }) : c === "qq" ? /* @__PURE__ */ l.jsx(yi, { name: "media-qq-music", className: u }) : /* @__PURE__ */ l.jsx("img", { className: u, src: `${Q9}icons/${nu[c]}.svg`, alt: "", draggable: "false" });
 }
 function lu({ playing: c = !1, onTogglePlay: r, onSelectTrack: u, trackIndex: o = 0, onExpand: f, onFeedback: h }) {
   const [p, y] = R.useState("推荐"), g = Math.max(0, Math.min(a1.length - 1, o)), v = a1[g], w = (D) => {
@@ -13043,7 +13043,7 @@ function lu({ playing: c = !1, onTogglePlay: r, onSelectTrack: u, trackIndex: o 
 `, " ")}`,
           "aria-pressed": g === G + 1,
           children: [
-            /* @__PURE__ */ l.jsx("span", { className: "hmi-media-artwork", children: /* @__PURE__ */ l.jsx(Re, { src: `${Z9}bitmaps/${D.image}`, alt: "", draggable: "false", style: { left: D.rect[0], top: D.rect[1], width: D.rect[2], height: D.rect[3] } }) }),
+            /* @__PURE__ */ l.jsx("span", { className: "hmi-media-artwork", children: /* @__PURE__ */ l.jsx(Re, { src: `${Q9}bitmaps/${D.image}`, alt: "", draggable: "false", style: { left: D.rect[0], top: D.rect[1], width: D.rect[2], height: D.rect[3] } }) }),
             /* @__PURE__ */ l.jsx("span", { className: "hmi-media-album-title", children: D.title })
           ]
         },
@@ -13075,7 +13075,7 @@ function wa(c, r) {
 function Qt({ name: c, common: r = !1, ...u }) {
   return /* @__PURE__ */ l.jsx("img", { "data-settings-icon": !0, src: su(c, r), alt: "", draggable: "false", ...u });
 }
-function Q9({ src: c, lightSrc: r, x: u, y: o, width: f, height: h, style: p, ...y }) {
+function G9({ src: c, lightSrc: r, x: u, y: o, width: f, height: h, style: p, ...y }) {
   const g = wa(c, r);
   return /* @__PURE__ */ l.jsx(Re, { alt: "", draggable: "false", src: g, style: { ...Oe(u, o, f, h), ...p }, ...y });
 }
@@ -15356,7 +15356,7 @@ function yu({ snapshot: c, store: r, discharge: u }) {
     ] })
   ] });
 }
-function G9({ snapshot: c, store: r, onFeedback: u, discharge: o = !1 }) {
+function F9({ snapshot: c, store: r, onFeedback: u, discharge: o = !1 }) {
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
     /* @__PURE__ */ l.jsx(La, { y: 232, height: o ? 832 : 866, children: /* @__PURE__ */ l.jsx(o4, { name: o ? "discharge" : "charge", label: o ? "放电车辆示意" : "充电车辆示意" }) }),
     /* @__PURE__ */ l.jsx("div", { className: "hmi-le-cltc", style: Oe(468, 288, 64, 30), children: "CLTC" }),
@@ -15378,7 +15378,7 @@ function G9({ snapshot: c, store: r, onFeedback: u, discharge: o = !1 }) {
 }
 function Cu({ snapshot: c, store: r, onFeedback: u }) {
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-page", children: [
-    /* @__PURE__ */ l.jsx(G9, { snapshot: c, store: r, onFeedback: u }),
+    /* @__PURE__ */ l.jsx(F9, { snapshot: c, store: r, onFeedback: u }),
     /* @__PURE__ */ l.jsx(La, { y: 1154, height: 1024 }),
     /* @__PURE__ */ l.jsx(Aa, { y: 1186, title: "定时充电", field: "scheduledCharging", snapshot: c, store: r }),
     /* @__PURE__ */ l.jsx(W2, { y: 1314, width: 321, corner: !0, disabled: !c.values.scheduledCharging, onClick: () => u == null ? void 0 : u("原稿仅给出每天19:23–23:24，未提供时间选择面板。"), children: /* @__PURE__ */ l.jsxs("span", { className: "hmi-le-schedule", children: [
@@ -15398,7 +15398,7 @@ function Cu({ snapshot: c, store: r, onFeedback: u }) {
 }
 function bu({ snapshot: c, store: r, onFeedback: u }) {
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-page", children: [
-    /* @__PURE__ */ l.jsx(G9, { snapshot: c, store: r, onFeedback: u, discharge: !0 }),
+    /* @__PURE__ */ l.jsx(F9, { snapshot: c, store: r, onFeedback: u, discharge: !0 }),
     /* @__PURE__ */ l.jsx(La, { y: 1120, height: 320 }),
     /* @__PURE__ */ l.jsx(Aa, { y: 1152, title: "对车放电", field: "vehicleToVehicleDischarge", snapshot: c, store: r, withInfo: !0 }),
     /* @__PURE__ */ l.jsx(Aa, { y: 1296, title: "电源插座", field: "powerSocket", snapshot: c, store: r, withInfo: !0 })
@@ -15938,7 +15938,7 @@ function Bu({ image: c, mode: r, visible: u, wheelPeriod: o, wheelRise: f, light
     };
   }, []), /* @__PURE__ */ l.jsx("canvas", { ref: p, className: "hmi-mode-light", "aria-hidden": "true" });
 }
-const F9 = {
+const Y9 = {
   sport: { period: 0.068, rise: 0.19, reflection: 0.13, axles: [[418, 671.5, 56.5, 56, 805], [1015.5, 673.5, 56.5, 56, 805]] },
   eco: { period: 3.45, rise: 1.9, reflection: 0.09, axles: [[421, 675, 58, 56, 798], [1033.5, 676, 56.5, 56, 798]] },
   comfort: { period: 2.42, rise: 1.45, reflection: 0.055, axles: [[418, 673, 56.5, 54.5, 797], [1023, 674.5, 56, 55.5, 799]] },
@@ -15948,7 +15948,7 @@ const F9 = {
 let ci;
 function Tu(c) {
   if (ci) return ci;
-  const r = c.naturalWidth / 4, u = 2 * Math.PI / (80 * F9.sport.period);
+  const r = c.naturalWidth / 4, u = 2 * Math.PI / (80 * Y9.sport.period);
   return ci = [0, 1].map((o) => {
     const f = document.createElement("canvas");
     f.width = f.height = r;
@@ -15971,7 +15971,7 @@ function _u({ surface: c }) {
     /* @__PURE__ */ l.jsx("i", { className: "hmi-wheel-launch-detail" })
   ] });
 }
-function m9({ axle: c, rear: r, reflected: u, shutter: o }) {
+function p9({ axle: c, rear: r, reflected: u, shutter: o }) {
   const [f, h, p, y, g] = c, v = {
     left: `${(f + 0.5 - p) / 2172 * 100}%`,
     top: `${((u ? g : h) + 0.5) / 1044 * 100}%`,
@@ -16014,7 +16014,7 @@ function zu({ mode: c }) {
       Y.disconnect(), document.removeEventListener("visibilitychange", W);
     };
   }, []);
-  const { key: g, title: v } = p.mode, { axles: w, period: b, rise: _, reflection: D } = F9[g];
+  const { key: g, title: v } = p.mode, { axles: w, period: b, rise: _, reflection: D } = Y9[g];
   return /* @__PURE__ */ l.jsxs("div", { ref: r, className: "hmi-driving-art", "data-light": p.light, "data-running": f, style: {
     "--wheel-atlas": `url("${qs}/wheels/${g}.webp")`,
     "--wheel-period": `${b}s`,
@@ -16027,13 +16027,13 @@ function zu({ mode: c }) {
     p.moving && /* @__PURE__ */ l.jsx("div", { className: "hmi-wheel-layers", "aria-hidden": "true", children: w.map((G, W) => {
       var Y, H;
       return /* @__PURE__ */ l.jsxs(E3.Fragment, { children: [
-        /* @__PURE__ */ l.jsx(m9, { axle: G, rear: W === 1, shutter: (Y = p.shutters) == null ? void 0 : Y[W] }),
-        /* @__PURE__ */ l.jsx(m9, { axle: G, rear: W === 1, shutter: (H = p.shutters) == null ? void 0 : H[W], reflected: !0 })
+        /* @__PURE__ */ l.jsx(p9, { axle: G, rear: W === 1, shutter: (Y = p.shutters) == null ? void 0 : Y[W] }),
+        /* @__PURE__ */ l.jsx(p9, { axle: G, rear: W === 1, shutter: (H = p.shutters) == null ? void 0 : H[W], reflected: !0 })
       ] }, W);
     }) }, g)
   ] });
 }
-const Y9 = (c) => `/hmi-assets/settings/detail-driving/${c}.png`, V9 = (c) => `/hmi-assets/settings/detail-driving/${c}-light.webp`, J2 = (c, r) => c.map((u, o) => ({ value: u, label: r[o] })), p9 = J2(["low", "middle", "high"], ["低", "中", "高"]), Hs = [
+const V9 = (c) => `/hmi-assets/settings/detail-driving/${c}.png`, X9 = (c) => `/hmi-assets/settings/detail-driving/${c}-light.webp`, J2 = (c, r) => c.map((u, o) => ({ value: u, label: r[o] })), g9 = J2(["low", "middle", "high"], ["低", "中", "高"]), Hs = [
   { key: "sport", title: "运动", description: "动力响应更积极，转向反馈更直接", summary: "低趴姿态，迅捷响应", color: "color(display-p3 0.8941176471 0.2705882353 0.2352941176)", wordWidth: 135 },
   { key: "eco", title: "经济", description: "降低能耗，延长续航", summary: "节能续航，柔和平顺", color: "color(display-p3 0.0708705882 0.8802784314 0.4196039216)", wordWidth: 98 },
   { key: "comfort", title: "舒适", description: "轻松平顺，适合日常通勤", summary: "轻松驾控，静谧平稳", color: "var(--hmi-source-blue)", wordWidth: 165 },
@@ -16052,7 +16052,7 @@ function Nu({ value: c, onChange: r }) {
     /* @__PURE__ */ l.jsx(vt, { title: "驾驶模式", y: 144, height: 696, children: /* @__PURE__ */ l.jsx(zu, { mode: u }) }),
     /* @__PURE__ */ l.jsx(Rt, { x: 468, y: 264, size: 36, lineHeight: 54, weight: 600, children: u.title }),
     /* @__PURE__ */ l.jsx("span", { "aria-hidden": "true", className: "hmi-driving-mode-dot", style: { ...Oe(552, 287, 8, 8), background: u.color } }),
-    /* @__PURE__ */ l.jsx(Q9, { src: Y9(`word-${u.key}`), lightSrc: V9(`word-${u.key}`), x: 570, y: 268, width: u.wordWidth, height: 53 }),
+    /* @__PURE__ */ l.jsx(G9, { src: V9(`word-${u.key}`), lightSrc: X9(`word-${u.key}`), x: 570, y: 268, width: u.wordWidth, height: 53 }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-driving-mode-enabled", style: { ...Oe(468, 342, 130, 48), "--mode-color": u.color }, children: [
       /* @__PURE__ */ l.jsx("span", { className: "hmi-driving-mode-check", children: /* @__PURE__ */ l.jsx(Qt, { name: "check", common: !0, style: u.key === "snow" ? { filter: "brightness(0)" } : void 0 }) }),
       /* @__PURE__ */ l.jsx("span", { className: "hmi-driving-mode-enabled-text", children: "已启用" })
@@ -16071,7 +16071,7 @@ function Ru({ snapshot: c, store: r }) {
     /* @__PURE__ */ l.jsx(Nu, { value: u.drivingMode, onChange: o("drivingMode") }),
     /* @__PURE__ */ l.jsx(vt, { title: "驾驶感受", y: 956, height: 704 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1048, children: "能量回收等级" }),
-    /* @__PURE__ */ l.jsx(kt, { y: 1114, value: u.regenerationLevel, onChange: o("regenerationLevel"), label: "能量回收等级", items: [...p9, { value: "adaptive", label: "自适应" }] }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1114, value: u.regenerationLevel, onChange: o("regenerationLevel"), label: "能量回收等级", items: [...g9, { value: "adaptive", label: "自适应" }] }),
     /* @__PURE__ */ l.jsx(M0, { y: 1210, children: "根据前方路况自动调节能量回收强度，减少能量损耗并提升驾驶体验" }),
     /* @__PURE__ */ l.jsx(tt, { y: 1296 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1352, children: "动力模式" }),
@@ -16080,7 +16080,7 @@ function Ru({ snapshot: c, store: r }) {
     /* @__PURE__ */ l.jsx(ri, { y: 1576, value: u.forceElectric, onChange: o("forceElectric"), children: "强制纯电" }),
     /* @__PURE__ */ l.jsx(vt, { title: "悬架", y: 1776, height: 864 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1868, info: !1, children: "悬架高度" }),
-    /* @__PURE__ */ l.jsx("div", { className: "hmi-driving-suspension-height", children: /* @__PURE__ */ l.jsx(kt, { y: 1934, width: 1030, value: u.suspensionHeight, onChange: o("suspensionHeight"), label: "悬架高度", items: p9, disabled: u.suspensionServiceMode }) }),
+    /* @__PURE__ */ l.jsx("div", { className: "hmi-driving-suspension-height", children: /* @__PURE__ */ l.jsx(kt, { y: 1934, width: 1030, value: u.suspensionHeight, onChange: o("suspensionHeight"), label: "悬架高度", items: g9, disabled: u.suspensionServiceMode }) }),
     /* @__PURE__ */ l.jsx(M0, { y: 2030, children: "根据前方路况自动调节悬架高度，提高驾驶员行驶体检" }),
     /* @__PURE__ */ l.jsx(ri, { y: 2092, value: u.speedAdaptiveSuspension, onChange: o("speedAdaptiveSuspension"), children: "悬架高度随车速自动调节" }),
     /* @__PURE__ */ l.jsx(Je, { y: 2236, value: u.easyLoading, onChange: o("easyLoading"), description: "开启后，开后备箱时后轴下降到便捷载物高度", children: "便捷载物" }),
@@ -16101,10 +16101,10 @@ function Ru({ snapshot: c, store: r }) {
 function w3({ name: c, y: r }) {
   const u = r < 980;
   return /* @__PURE__ */ l.jsx(
-    Q9,
+    G9,
     {
-      src: Y9(c),
-      lightSrc: V9(c),
+      src: V9(c),
+      lightSrc: X9(c),
       x: 1348,
       y: r,
       width: 476,
@@ -16179,8 +16179,8 @@ const Hu = {
   "driving/main": { Component: Ru, height: 4060, sourceId: "66576840-72FF-4E51-96E3-63092093DCD9" },
   "assist/active": { Component: Ou, height: 2742, sourceId: "7F865A1B-FE21-4A36-9E84-3FAE1D34092A" },
   "display/center": { Component: qu, height: 1386, sourceId: "E774F988-391D-4062-868D-1BF6DF3384B8" }
-}, L3 = (c) => `/hmi-assets/settings/detail-sound/${c}.png`, t4 = (c) => `/hmi-assets/settings/detail-sound/${c}-light.webp`, u4 = "var(--hmi-text-secondary)", g9 = (c, r) => c.map((u, o) => ({ value: u, label: r[o] }));
-function X9() {
+}, L3 = (c) => `/hmi-assets/settings/detail-sound/${c}.png`, t4 = (c) => `/hmi-assets/settings/detail-sound/${c}-light.webp`, u4 = "var(--hmi-text-secondary)", v9 = (c, r) => c.map((u, o) => ({ value: u, label: r[o] }));
+function $9() {
   const c = [
     ["interior", 0.04, 2, 0],
     ["fridge", -0.02, 1, 0],
@@ -16242,7 +16242,7 @@ function Qu({ snapshot: c, store: r }) {
     o("gearPromptSound", "换挡提示音", 1492, "功能关闭后，切换挡位时不会发出提示音"),
     /* @__PURE__ */ l.jsx(tt, { y: 1676 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1732, info: !1, children: "仪表提示音" }),
-    /* @__PURE__ */ l.jsx(kt, { y: 1798, width: 1030, label: "仪表提示音", items: g9(["low", "middle", "high"], ["低", "中", "高"]), value: u.clusterPromptVolume, onChange: (f) => r.set("clusterPromptVolume", f) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1798, width: 1030, label: "仪表提示音", items: v9(["low", "middle", "high"], ["低", "中", "高"]), value: u.clusterPromptVolume, onChange: (f) => r.set("clusterPromptVolume", f) }),
     /* @__PURE__ */ l.jsx(Rt, { y: 1894, size: 20, lineHeight: 30, color: u4, children: "可控制转向灯提示音、智驾报警提示音、智驾播报音等" }),
     /* @__PURE__ */ l.jsx(vt, { title: "媒体音量压低设置", y: 2012, height: 608 }),
     o("duckMediaForNavigation", "导航播报压低媒体音量", 2104),
@@ -16253,7 +16253,7 @@ function Qu({ snapshot: c, store: r }) {
     o("pedestrianWarning", "低速行人警示", 2828, "附近无行人时可临时关闭，根据法规，下次上电默认开启"),
     /* @__PURE__ */ l.jsx(vt, { title: "其他", y: 3044, height: 370 }),
     /* @__PURE__ */ l.jsx(ze, { y: 3136, children: "驾驶辅助播报" }),
-    /* @__PURE__ */ l.jsx(kt, { y: 3202, width: 1030, label: "驾驶辅助播报", items: g9(["off", "simple", "detailed"], ["关闭", "简洁", "详细"]), value: u.assistAnnouncement, onChange: (f) => r.set("assistAnnouncement", f) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 3202, width: 1030, label: "驾驶辅助播报", items: v9(["off", "simple", "detailed"], ["关闭", "简洁", "详细"]), value: u.assistAnnouncement, onChange: (f) => r.set("assistAnnouncement", f) }),
     o("smartKeyReminder", "智能钥匙状态提醒", 3314, "检测钥匙不在车内或电量低时将进行语音播报")
   ] });
 }
@@ -16289,7 +16289,7 @@ function Gu() {
 function Fu({ snapshot: c, store: r, onFeedback: u }) {
   const { values: o } = c;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-page hmi-sds-effects-page", children: [
-    /* @__PURE__ */ l.jsx(X9, {}),
+    /* @__PURE__ */ l.jsx($9, {}),
     /* @__PURE__ */ l.jsx(vt, { title: "音效设置", y: 256, height: 1492 }),
     /* @__PURE__ */ l.jsx(Gu, {}),
     /* @__PURE__ */ l.jsx(ze, { y: 348, info: !1, children: "音效模式" }),
@@ -16337,7 +16337,7 @@ const Yu = [
 function Vu({ snapshot: c, store: r, onFeedback: u }) {
   const o = wa(L3("devices-interior"), t4("devices-interior")), f = wa(L3("devices-shadow"), t4("devices-shadow"));
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-page hmi-sds-devices-page", children: [
-    /* @__PURE__ */ l.jsx(X9, {}),
+    /* @__PURE__ */ l.jsx($9, {}),
     /* @__PURE__ */ l.jsx(vt, { title: "智能设备", y: 144, height: 1322 }),
     /* @__PURE__ */ l.jsx("div", { className: "hmi-sds-art-clip", style: Oe(408, 204, 1448, 1322), children: /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-art-mask", style: { position: "absolute", left: 504, top: -245, width: 1200, height: 1406 }, children: [
       /* @__PURE__ */ l.jsx(Re, { src: f, alt: "", draggable: "false", style: { position: "absolute", left: 62.8676470588235, top: 382.720588235294, width: 1213.23529411765, height: 682.194852941177 } }),
@@ -16412,7 +16412,7 @@ function u2({ children: c, label: r, x: u = 440, y: o, width: f = 320, icon: h, 
     p && /* @__PURE__ */ l.jsx(O0, { className: "hmi-setting-corner", name: "dropdown-corner" })
   ] });
 }
-function $9({ children: c, label: r, y: u, value: o, onChange: f, description: h, icon: p = !1 }) {
+function K9({ children: c, label: r, y: u, value: o, onChange: f, description: h, icon: p = !1 }) {
   return /* @__PURE__ */ l.jsxs("div", { className: `hmi-setting-toggle-row ${h ? "has-description" : ""}`, style: d2(440, u, 1384, 128), children: [
     /* @__PURE__ */ l.jsx("button", { className: "hmi-setting-toggle", type: "button", role: "switch", "aria-checked": o, "aria-label": r || c, onClick: () => f(!o), children: /* @__PURE__ */ l.jsx("span", {}) }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-setting-toggle-copy", children: [
@@ -16424,7 +16424,7 @@ function $9({ children: c, label: r, y: u, value: o, onChange: f, description: h
     ] })
   ] });
 }
-function K9({ label: c, items: r, value: u, onChange: o, y: f, width: h = 1384 }) {
+function J9({ label: c, items: r, value: u, onChange: o, y: f, width: h = 1384 }) {
   return /* @__PURE__ */ l.jsx("div", { className: "hmi-setting-segments", style: d2(440, f, h, 80), role: "group", "aria-label": c, children: r.map((p, y) => /* @__PURE__ */ l.jsx("button", { type: "button", "aria-pressed": u === y, onClick: () => o(y), children: p }, p)) });
 }
 function Qs({ label: c, value: r, onChange: u, y: o, min: f = 0, max: h = 100, width: p = 676 }) {
@@ -16439,7 +16439,7 @@ function Qs({ label: c, value: r, onChange: u, y: o, min: f = 0, max: h = 100, w
   ] });
 }
 function Iu({ values: c, store: r, onFeedback: u }) {
-  const o = (f, h, p, y = {}) => /* @__PURE__ */ l.jsx($9, { y: p, value: c[f], onChange: (g) => r.set(f, g), ...y, children: h }, f);
+  const o = (f, h, p, y = {}) => /* @__PURE__ */ l.jsx(K9, { y: p, value: c[f], onChange: (g) => r.set(f, g), ...y, children: h }, f);
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
     /* @__PURE__ */ l.jsx(Ca, { title: "后视镜与方向盘", y: 144, height: 514 }),
     /* @__PURE__ */ l.jsx(zt, { y: 236, children: "后视镜" }),
@@ -16450,7 +16450,7 @@ function Iu({ values: c, store: r, onFeedback: u }) {
     /* @__PURE__ */ l.jsx(a4, { y: 656, children: "您可以自定义方向盘按键功能，并通过方向盘左侧“自定义”按键实现该功能" }),
     /* @__PURE__ */ l.jsx(Ca, { title: "雨刮", y: 774, height: 496 }),
     /* @__PURE__ */ l.jsx(zt, { y: 866, children: "雨刮灵敏度设置" }),
-    /* @__PURE__ */ l.jsx(K9, { y: 932, label: "雨刮灵敏度设置", items: ["低", "较低", "标准", "较高"], value: c.wiperSensitivity, onChange: (f) => r.set("wiperSensitivity", f) }),
+    /* @__PURE__ */ l.jsx(J9, { y: 932, label: "雨刮灵敏度设置", items: ["低", "较低", "标准", "较高"], value: c.wiperSensitivity, onChange: (f) => r.set("wiperSensitivity", f) }),
     /* @__PURE__ */ l.jsx(a4, { y: 1028, children: "灵敏度越高，雨刮响应越快" }),
     /* @__PURE__ */ l.jsx(M1, { y: 1114 }),
     o("frontWiperMaintenance", "前雨刮维修模式", 1170, { icon: !0, description: "P挡下将拨杆调至OFF，雨刮移到挡风玻璃中间" }),
@@ -16469,7 +16469,7 @@ function Iu({ values: c, store: r, onFeedback: u }) {
   ] });
 }
 function Pu({ values: c, vehicle: r, store: u, onFeedback: o }) {
-  const f = (p, y, g, v) => /* @__PURE__ */ l.jsx($9, { y: g, label: v, value: c[p], onChange: (w) => u.set(p, w), children: y }, p), h = (p, y) => {
+  const f = (p, y, g, v) => /* @__PURE__ */ l.jsx(K9, { y: g, label: v, value: c[p], onChange: (w) => u.set(p, w), children: y }, p), h = (p, y) => {
     u.command(p), o(y);
   };
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
@@ -16498,7 +16498,7 @@ function Pu({ values: c, vehicle: r, store: u, onFeedback: o }) {
     /* @__PURE__ */ l.jsx(u2, { y: 1796, icon: "lock", label: "上锁", onClick: () => h("lock", "车辆状态：已上锁。"), children: "上锁" }),
     /* @__PURE__ */ l.jsx(M1, { y: 1932 }),
     /* @__PURE__ */ l.jsx(zt, { y: 1988, children: "解锁设置" }),
-    /* @__PURE__ */ l.jsx(K9, { label: "解锁设置", y: 2054, width: 676, items: ["主驾解锁", "四门解锁"], value: c.unlockMode === "driver" ? 0 : 1, onChange: (p) => u.set("unlockMode", p === 0 ? "driver" : "all") }),
+    /* @__PURE__ */ l.jsx(J9, { label: "解锁设置", y: 2054, width: 676, items: ["主驾解锁", "四门解锁"], value: c.unlockMode === "driver" ? 0 : 1, onChange: (p) => u.set("unlockMode", p === 0 ? "driver" : "all") }),
     /* @__PURE__ */ l.jsx(a4, { y: 2150, children: "当用户在车外使用有效钥匙解锁时，解锁对应车门" }),
     f("parkUnlock", "P挡解锁", 2204),
     f("unlockHorn", "解锁鸣笛", 2348),
@@ -16518,7 +16518,7 @@ function ed({ open: c, page: r, onPageChange: u, store: o, snapshot: f, onFeedba
     if (c)
       return ha(
         b1(w.key, b, v, _),
-        zo(w.key, b, v, _)
+        No(w.key, b, v, _)
       );
   }, [c, w.key, b, v, _]);
   const $ = (j, I, U = !1) => {
@@ -16633,7 +16633,7 @@ function n4({ name: c, colored: r = !1, className: u = "", style: o }) {
   const f = `${Js}${c}.svg`;
   return r ? /* @__PURE__ */ l.jsx("img", { src: f, alt: "", draggable: "false", className: `hmi-music-icon ${u}`, style: o }) : /* @__PURE__ */ l.jsx("span", { "aria-hidden": "true", className: `hmi-music-icon hmi-music-icon-mask ${u}`, style: { maskImage: `url(${f})`, WebkitMaskImage: `url(${f})`, ...o } });
 }
-function v9({ track: c, size: r = 180 }) {
+function y9({ track: c, size: r = 180 }) {
   const u = r / c.artworkSize, [o, f, h, p] = c.artworkRect;
   return /* @__PURE__ */ l.jsx(Re, { src: c.image, designWidth: r, alt: "", draggable: "false", style: { left: o * u, top: f * u, width: h * u, height: p * u } });
 }
@@ -16703,7 +16703,7 @@ function ad({ snapshot: c, store: r, onClose: u, onFeedback: o, onOpenImmersive:
       }
     ),
     /* @__PURE__ */ l.jsxs("div", { hidden: h, className: "hmi-music-player", role: "region", tabIndex: 0, "aria-label": `当前音乐，媒体音量${g.mediaVolume}${y.muted ? "，已静音" : ""}。方向键上下调节音量。`, onKeyDown: j, children: [
-      /* @__PURE__ */ l.jsx("div", { className: "hmi-music-current-cover", style: o2(140, 206, 360, 360), children: /* @__PURE__ */ l.jsx(v9, { track: w, size: 360 }) }),
+      /* @__PURE__ */ l.jsx("div", { className: "hmi-music-current-cover", style: o2(140, 206, 360, 360), children: /* @__PURE__ */ l.jsx(y9, { track: w, size: 360 }) }),
       /* @__PURE__ */ l.jsxs("div", { className: `hmi-music-current-title${w.vip ? " has-vip" : ""}`, style: o2(w.vip ? 108 : 60, 606, w.vip ? 424 : 520, 48), children: [
         /* @__PURE__ */ l.jsx("h1", { title: w.title.replace(`
 `, " "), children: w.title.replace(`
@@ -16766,7 +16766,7 @@ function ad({ snapshot: c, store: r, onClose: u, onFeedback: o, onOpenImmersive:
       /* @__PURE__ */ l.jsx("h2", { className: "hmi-music-library-heading", children: "推荐歌单" }),
       /* @__PURE__ */ l.jsx("div", { className: "hmi-music-playlists", children: a1.slice(1).map((k) => /* @__PURE__ */ l.jsxs("button", { type: "button", className: "hmi-music-playlist", "aria-label": `选择歌单：${k.title.replace(`
 `, " ")}`, "aria-pressed": v === k.id, onClick: () => ne(k.id), children: [
-        /* @__PURE__ */ l.jsx("span", { className: "hmi-music-playlist-art", children: /* @__PURE__ */ l.jsx(v9, { track: k }) }),
+        /* @__PURE__ */ l.jsx("span", { className: "hmi-music-playlist-art", children: /* @__PURE__ */ l.jsx(y9, { track: k }) }),
         /* @__PURE__ */ l.jsx("span", { className: "hmi-music-playlist-title", children: k.title })
       ] }, k.id)) })
     ] }) }),
@@ -16783,7 +16783,7 @@ const nd = E3.memo(ad), A3 = "/hmi-assets/apps-20261112/music/immersive/", _0 = 
   "Said I never would for you",
   "Walking the dog in my neighborhood",
   "Said I never would for you"
-], y9 = (c) => c >= _0[2] ? 2 : c >= _0[1] ? 1 : 0;
+], C9 = (c) => c >= _0[2] ? 2 : c >= _0[1] ? 1 : 0;
 function E0({ src: c }) {
   return /* @__PURE__ */ l.jsx("img", { src: c, alt: "", draggable: "false" });
 }
@@ -16807,7 +16807,7 @@ function ld({ liked: c, onToggleFavorite: r, onClose: u }) {
   function W(N) {
     const ae = o.current;
     if (!ae.readyState) return;
-    const ne = (y9(ae.currentTime) + N + _0.length) % _0.length;
+    const ne = (C9(ae.currentTime) + N + _0.length) % _0.length;
     ae.currentTime = _0[ne], _(ne), D();
   }
   function Y(N) {
@@ -16847,7 +16847,7 @@ function ld({ liked: c, onToggleFavorite: r, onClose: u }) {
             playsInline: !0,
             loop: !0,
             "aria-hidden": "true",
-            onTimeUpdate: (N) => _(y9(N.currentTarget.currentTime)),
+            onTimeUpdate: (N) => _(C9(N.currentTarget.currentTime)),
             onPlaying: () => {
               w(!0), D(!0);
             },
@@ -16900,14 +16900,14 @@ const d4 = "/hmi-assets/apps-20261112/weather/", gt = (c, r, u, o) => ({ positio
   ["clothing", "宜穿短袖", "穿衣指数"],
   ["traffic", "较为拥堵", "交通指数"]
 ];
-function C9() {
+function b9() {
   return /* @__PURE__ */ l.jsx(
     Re,
     {
       className: "hmi-weather-background",
       src: hi[0][0],
       candidates: hi,
-      sizes: O9,
+      sizes: U9,
       alt: "",
       draggable: "false",
       fetchPriority: "high"
@@ -16920,7 +16920,7 @@ function Be({ x: c, y: r, width: u, size: o = 28, line: f = 42, weight: h = 400,
 function t1({ name: c, x: r, y: u, size: o = 48, dim: f = !1 }) {
   return /* @__PURE__ */ l.jsx("img", { className: "hmi-weather-image", src: j3(`${d4}${c}.svg`), alt: "", draggable: "false", style: { ...gt(r, u, o, o), opacity: f ? 0.6 : 1 } });
 }
-function b9({ name: c, x: r, y: u }) {
+function x9({ name: c, x: r, y: u }) {
   return /* @__PURE__ */ l.jsx(Re, { className: "hmi-weather-image", src: `${d4}${c}.png`, alt: "", draggable: "false", style: gt(r, u, 74, 74) });
 }
 function Ys({ y: c, height: r, icon: u, title: o, divider: f = !0 }) {
@@ -16944,9 +16944,9 @@ function od({ onClose: c, onFeedback: r }) {
         h.key === "Escape" && (h.preventDefault(), h.stopPropagation(), c == null || c());
       },
       children: [
-        /* @__PURE__ */ l.jsx(C9, {}),
+        /* @__PURE__ */ l.jsx(b9, {}),
         /* @__PURE__ */ l.jsx("div", { className: "hmi-weather-scroll", onScroll: (h) => o(h.currentTarget.scrollTop > 0), tabIndex: 0, "aria-label": "天气详情，可上下滚动", children: /* @__PURE__ */ l.jsxs("div", { className: "hmi-weather-canvas", children: [
-          /* @__PURE__ */ l.jsx(C9, {}),
+          /* @__PURE__ */ l.jsx(b9, {}),
           /* @__PURE__ */ l.jsxs("button", { className: "hmi-weather-location", style: gt(40, 103, 218, 66), onClick: () => f("当前展示原稿中的浦东新区天气示例，城市切换尚未接入。"), "aria-label": "切换城市，当前浦东新区", children: [
             /* @__PURE__ */ l.jsx(t1, { name: "location", x: 16, y: 13, size: 40 }),
             /* @__PURE__ */ l.jsx(Be, { x: 64, y: 15, width: 110, size: 24, line: 36, children: "浦东新区" }),
@@ -16991,7 +16991,7 @@ function od({ onClose: c, onFeedback: r }) {
           /* @__PURE__ */ l.jsx("div", { className: "hmi-weather-chart", style: gt(40, 870, 1840, 160), children: /* @__PURE__ */ l.jsx("img", { src: j3(`${d4}temperature-curve.svg`), alt: "", draggable: "false", style: gt(120, 8, 1733, 80) }) }),
           sd.map(([h, p, y, g, v, w]) => /* @__PURE__ */ l.jsxs(E3.Fragment, { children: [
             /* @__PURE__ */ l.jsx(Be, { x: g, y: 628, width: 120, size: 32, line: 48, weight: 600, center: !0, children: h }),
-            /* @__PURE__ */ l.jsx(b9, { name: p, x: g + 23, y: 692 }),
+            /* @__PURE__ */ l.jsx(x9, { name: p, x: g + 23, y: 692 }),
             /* @__PURE__ */ l.jsx(Be, { x: g, y: 782, width: 120, size: 32, line: 48, center: !0, dim: !0, children: "3级" }),
             /* @__PURE__ */ l.jsx("span", { className: "hmi-weather-chart-point", style: gt(g + 54, v, 12, 12) }),
             /* @__PURE__ */ l.jsxs(Be, { x: g, y: w, width: 120, size: 32, line: 48, center: !0, children: [
@@ -17003,7 +17003,7 @@ function od({ onClose: c, onFeedback: r }) {
           cd.map(([h, p, y, g], v) => /* @__PURE__ */ l.jsxs("div", { className: `hmi-weather-day${v === 0 ? " is-past" : ""}`, style: gt(100 + v * 1600 / 7, 1202, 120, 628), children: [
             /* @__PURE__ */ l.jsx(Be, { x: 0, y: 40, width: 120, size: 32, line: 48, weight: 600, center: !0, children: h }),
             /* @__PURE__ */ l.jsx(Be, { x: 0, y: 96, width: 120, size: 32, line: 48, dim: !0, center: !0, children: p }),
-            /* @__PURE__ */ l.jsx(b9, { name: y, x: 23, y: 160 }),
+            /* @__PURE__ */ l.jsx(x9, { name: y, x: 23, y: 160 }),
             /* @__PURE__ */ l.jsx(Be, { x: 0, y: 238, width: 120, size: 32, line: 48, center: !0, children: g }),
             /* @__PURE__ */ l.jsx(Be, { x: 0, y: 310, width: 120, weight: 600, center: !0, children: "32°" }),
             /* @__PURE__ */ l.jsx("span", { className: "hmi-weather-temperature-track", style: gt(54, 368, 12, 108), children: /* @__PURE__ */ l.jsx("span", {}) }),
@@ -17021,19 +17021,19 @@ function od({ onClose: c, onFeedback: r }) {
     }
   );
 }
-const B0 = "/hmi-assets/apps-20261112/surround/", x9 = /* @__PURE__ */ new WeakMap();
+const B0 = "/hmi-assets/apps-20261112/surround/", w9 = /* @__PURE__ */ new WeakMap();
 function ga({ name: c, selected: r = !1, className: u = "" }) {
   return /* @__PURE__ */ l.jsx("img", { className: `hmi-surround-icon ${u}`, src: j3(`${B0}${c}${r ? "-selected" : ""}.svg`), alt: "", draggable: "false" });
 }
-function w9({ value: c, onChange: r, kind: u, label: o }) {
+function A9({ value: c, onChange: r, kind: u, label: o }) {
   const f = u === "camera" ? ["前视", "后视"] : ["前轮视角", "后轮视角"];
   return /* @__PURE__ */ l.jsx("div", { className: `hmi-surround-choices hmi-surround-choices-${u}`, role: "group", "aria-label": o, children: ["front", "rear"].map((h, p) => /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-surround-choice", "aria-label": f[p], "aria-pressed": c === h, onClick: () => r(h), children: /* @__PURE__ */ l.jsx(ga, { name: `${u}-${h}`, selected: c === h }) }, h)) });
 }
 function ud({ scene: c, vehicleSnapshot: r, onClose: u, onOverhead: o, onFeedback: f }) {
-  const [h, p] = R.useState(() => x9.get(c) || { camera: "front", wheel: "rear" }), y = (v, w) => {
+  const [h, p] = R.useState(() => w9.get(c) || { camera: "front", wheel: "rear" }), y = (v, w) => {
     p((b) => {
       const _ = { ...b, [v]: w };
-      return c && typeof c == "object" && x9.set(c, _), _;
+      return c && typeof c == "object" && w9.set(c, _), _;
     }), v === "camera" ? f == null || f(w === "front" ? "已选择前视；当前显示原稿停车场静态示意，尚未接入摄像头。" : "已选择后视；原稿未提供后视画面，当前仍保留前视静态示意。") : f == null || f(w === "front" ? "已选择前轮视角；对应画面待补充，当前保留原稿地面静态示意。" : "已选择后轮视角；当前为原稿地面静态示意，正式车辆尚未接入。");
   }, g = (v) => {
     v.key === "Escape" && u && (v.preventDefault(), v.stopPropagation(), u());
@@ -17064,9 +17064,9 @@ function ud({ scene: c, vehicleSnapshot: r, onClose: u, onOverhead: o, onFeedbac
           /* @__PURE__ */ l.jsx("div", { className: "hmi-surround-view-divider" }),
           /* @__PURE__ */ l.jsx("button", { type: "button", "aria-label": "智能泊车", onClick: () => f == null ? void 0 : f("已记录智能泊车意图；当前为静态界面原型，未连接车辆控制。"), children: /* @__PURE__ */ l.jsx(ga, { name: "auto-park" }) })
         ] }),
-        /* @__PURE__ */ l.jsx(w9, { kind: "camera", label: "摄像头方向", value: h.camera, onChange: (v) => y("camera", v) }),
+        /* @__PURE__ */ l.jsx(A9, { kind: "camera", label: "摄像头方向", value: h.camera, onChange: (v) => y("camera", v) }),
         /* @__PURE__ */ l.jsx("h1", { className: "hmi-surround-view-title", children: "标准视角丨前视" }),
-        /* @__PURE__ */ l.jsx(w9, { kind: "wheel", label: "近轮视角", value: h.wheel, onChange: (v) => y("wheel", v) })
+        /* @__PURE__ */ l.jsx(A9, { kind: "wheel", label: "近轮视角", value: h.wheel, onChange: (v) => y("wheel", v) })
       ]
     }
   );
@@ -17107,7 +17107,7 @@ function fd({ open: c, snapshot: r, store: u, onClose: o }) {
     ] }, p);
   }) }) });
 }
-const A9 = (c) => JSON.parse(JSON.stringify(c));
+const L9 = (c) => JSON.parse(JSON.stringify(c));
 function U0(c) {
   return c && typeof c == "object" && !Object.isFrozen(c) && (Object.values(c).forEach(U0), Object.freeze(c)), c;
 }
@@ -17149,7 +17149,7 @@ U0(Object.fromEntries(
   Object.entries(K2).map(([c, r]) => [c, r.default])
 ));
 const i4 = ["frontLeft", "frontRight", "rearLeft", "rearRight"], Vs = (c, r) => Math.abs(c - r) < 1e-4;
-function L9(c) {
+function S9(c) {
   return c.scene ? typeof c.scene == "string" ? { path: c.scene.split("."), scale: c.type === "range" ? 100 : 1 } : { path: c.scene.path.split("."), scale: c.scene.scale ?? 1 } : null;
 }
 function hd(c, r) {
@@ -17217,9 +17217,9 @@ function gd({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNa
     const j = JSON.stringify([h, p, w, W.id, W.state]);
     if (j === Y) return;
     Y = j;
-    const I = A9(W.state), U = { ...h };
+    const I = L9(W.state), U = { ...h };
     for (const [k, O] of Object.entries(K2)) {
-      const P = L9(O);
+      const P = S9(O);
       if (!P) continue;
       const K = hd(I, P.path);
       U[k] = da(k, O.type === "range" ? Number((K * P.scale).toFixed(6)) : K);
@@ -17230,7 +17230,7 @@ function gd({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNa
       windowMode: pd(I.windows, f),
       sceneId: W.id,
       session: { ...p },
-      navigation: A9(w)
+      navigation: L9(w)
     });
     for (const k of D) k(H);
   }
@@ -17242,7 +17242,7 @@ function gd({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNa
     if (G) return H;
     const U = da(j, I), k = K2[j];
     if (k.scene) {
-      const O = L9(k), P = md(O.path, k.type === "range" ? U / O.scale : U);
+      const O = S9(k), P = md(O.path, k.type === "range" ? U / O.scale : U);
       j === "sunroof" && (P.sunroofVent = !1), c.setState(P);
     } else
       h[j] = U, j === "mediaVolume" && (U > y.min ? (g = U, p.muted = !1) : p.muted = !0), N();
@@ -17315,8 +17315,8 @@ function gd({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNa
     }
   };
 }
-const J9 = (c) => `/hmi-assets/bitmaps/${c}.png`, W9 = "/hmi-assets/bitmaps/purple-vehicle-preview", vd = "/hmi-assets/bitmaps/approved-vehicle-home";
-function Xs({ source: c = W9, fallbackSource: r = J9("purple-vehicle-reference"), fetchPriority: u = "low", ...o }) {
+const W9 = (c) => `/hmi-assets/bitmaps/${c}.png`, I9 = "/hmi-assets/bitmaps/purple-vehicle-preview", vd = "/hmi-assets/bitmaps/approved-vehicle-home";
+function Xs({ source: c = I9, fallbackSource: r = W9("purple-vehicle-reference"), fetchPriority: u = "low", ...o }) {
   const [f, h] = R.useState(0);
   return /* @__PURE__ */ l.jsxs("picture", { children: [
     f === 0 && /* @__PURE__ */ l.jsx("source", { type: "image/avif", srcSet: `${c}.avif` }),
@@ -17332,7 +17332,7 @@ function Xs({ source: c = W9, fallbackSource: r = J9("purple-vehicle-reference")
     )
   ] });
 }
-const di = (c) => j3(`/hmi-assets/icons/${c}.svg`), D0 = ["single", "dual", "triple", "map"], oi = _o, S9 = new Set(S3.map((c) => c.key)), yd = ["车模首页", "双分屏", "三分屏首页", "导航全屏"], Cd = "AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A", k1 = E3.memo(function({ active: r, children: u }) {
+const di = (c) => j3(`/hmi-assets/icons/${c}.svg`), D0 = ["single", "dual", "triple", "map"], oi = zo, E9 = new Set(S3.map((c) => c.key)), yd = ["车模首页", "双分屏", "三分屏首页", "导航全屏"], Cd = "AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A", k1 = E3.memo(function({ active: r, children: u }) {
   const o = R.useRef(!1);
   return r && (o.current = !0), o.current ? u : null;
 }, (c, r) => !c.active && !r.active), bd = E3.memo(lu);
@@ -17412,10 +17412,10 @@ function $s(c, r = c.opacity) {
   return { transform: `translate3d(${c.x}px,${c.y}px,0)`, width: c.width, height: c.height, opacity: r, visibility: r <= 0 || c.x >= 1920 || c.x + c.width <= 0 ? "hidden" : void 0, borderRadius: c.radius };
 }
 function Ld() {
-  const c = new URLSearchParams(location.search), r = c.get("app") === "music" ? "music" : Object.prototype.hasOwnProperty.call(Nt, c.get("mode")) ? c.get("mode") : "triple", u = c.has("capture"), [o, f] = R.useState(r), [h, p] = R.useState(() => ({ ...Nt[r], mode: r, settled: !0 })), [y, g] = R.useState(1), [v, w] = R.useState(() => window.devicePixelRatio || 1), [b, _] = R.useState("拖动分屏边界调整窗口；从上向下拖动打开快捷控制。拖动车辆可环绕查看。"), [D] = R.useState(() => new f9({ initialState: { locked: !1 } })), [G, W] = R.useState(() => D.getSnapshot()), [Y] = R.useState(() => new f9({ initialState: { locked: !1 } })), [H] = R.useState(() => gd({ scene: Y, initialNavigation: {
+  const c = new URLSearchParams(location.search), r = c.get("app") === "music" ? "music" : Object.prototype.hasOwnProperty.call(Nt, c.get("mode")) ? c.get("mode") : "triple", u = c.has("capture"), [o, f] = R.useState(r), [h, p] = R.useState(() => ({ ...Nt[r], mode: r, settled: !0 })), [y, g] = R.useState(1), [v, w] = R.useState(() => window.devicePixelRatio || 1), [b, _] = R.useState("拖动分屏边界调整窗口；从上向下拖动打开快捷控制。拖动车辆可环绕查看。"), [D] = R.useState(() => new h9({ initialState: { locked: !1 } })), [G, W] = R.useState(() => D.getSnapshot()), [Y] = R.useState(() => new h9({ initialState: { locked: !1 } })), [H] = R.useState(() => gd({ scene: Y, initialNavigation: {
     category: c.get("settings"),
     subpages: { [c.get("settings")]: c.get("tab") }
-  } })), N = R.useSyncExternalStore(H.subscribe, H.getSnapshot), { playing: ae, temperature: ne, trackIndex: $, muted: pe } = N.session, ee = N.navigation.category, j = N.values.systemTheme === "light" ? "light" : "dark", I = j === "light" ? "/hmi-assets/bitmaps/map-light.webp" : J9("map"), [U, k] = R.useState(S9.has(c.get("settings")) && !oi.includes(c.get("app"))), [O, P] = R.useState(c.get("app") !== "music" && oi.includes(c.get("app")) ? c.get("app") : null), [K, ce] = R.useState(c.get("volume") === "1"), [B, J] = R.useState(!1), te = R.useRef(null), fe = R.useCallback((C) => {
+  } })), N = R.useSyncExternalStore(H.subscribe, H.getSnapshot), { playing: ae, temperature: ne, trackIndex: $, muted: pe } = N.session, ee = N.navigation.category, j = N.values.systemTheme === "light" ? "light" : "dark", I = j === "light" ? "/hmi-assets/bitmaps/map-light.webp" : W9("map"), [U, k] = R.useState(E9.has(c.get("settings")) && !oi.includes(c.get("app"))), [O, P] = R.useState(c.get("app") !== "music" && oi.includes(c.get("app")) ? c.get("app") : null), [K, ce] = R.useState(c.get("volume") === "1"), [B, J] = R.useState(!1), te = R.useRef(null), fe = R.useCallback((C) => {
     te.current = C.currentTarget, J(!0);
   }, []), he = R.useCallback(() => {
     J(!1), requestAnimationFrame(() => {
@@ -17436,7 +17436,7 @@ function Ld() {
     C ? S.searchParams.set("panel", "control") : S.searchParams.delete("panel"), history.replaceState(null, "", S);
   }, []), Q1 = R.useCallback(() => Z1(!1), [Z1]);
   R.useEffect(() => {
-    const C = matchMedia("(prefers-reduced-motion: reduce)"), S = vr({ initialOpen: c.get("panel") === "control", reducedMotion: C.matches, onFrame: q0 });
+    const C = matchMedia("(prefers-reduced-motion: reduce)"), S = yr({ initialOpen: c.get("panel") === "control", reducedMotion: C.matches, onFrame: q0 });
     Ot.current = S;
     const X = () => S.setReducedMotion(C.matches), se = () => document.hidden ? S.pause() : S.resume();
     return C.addEventListener("change", X), document.addEventListener("visibilitychange", se), () => {
@@ -17507,7 +17507,7 @@ function Ld() {
       ]);
       if (C.signal.aborted) return;
       const qe = await oe({
-        createAccessMotion: $o,
+        createAccessMotion: Ko,
         canvas: X,
         signal: C.signal,
         onLoadStatus: (Ve) => {
@@ -17578,7 +17578,7 @@ function Ld() {
   const e3 = R.useCallback((C, S) => {
     C === "vehicle" ? F1(H.getSnapshot().navigation.category, void 0, S) : B1(C, S);
   }, [H, F1, B1]), t3 = R.useCallback((C = H.getSnapshot().navigation.category, S) => {
-    Q1(), J(!1), le.current = document.activeElement, H.navigate(S9.has(C) ? C : "quick", S), F1(C, S, "high"), k(!0), P(null), ce(!1), B3(), _("设置更改会在本次会话中保留。");
+    Q1(), J(!1), le.current = document.activeElement, H.navigate(E9.has(C) ? C : "quick", S), F1(C, S, "high"), k(!0), P(null), ce(!1), B3(), _("设置更改会在本次会话中保留。");
   }, [H, B3, F1]), G0 = R.useCallback((C, S) => {
     F1(C, S, "high"), H.navigate(C, S), B3();
   }, [H, B3, F1]), n1 = R.useCallback((C) => {
@@ -17627,7 +17627,7 @@ function Ld() {
     C.searchParams.set("volume", "1"), history.replaceState(null, "", C);
   }, []);
   R.useEffect(() => (window.addEventListener("popstate", g2), () => window.removeEventListener("popstate", g2)), [g2]), R.useEffect(() => {
-    const C = matchMedia("(prefers-reduced-motion: reduce)"), S = pr({ initialMode: r, reducedMotion: C.matches, onFrame(oe) {
+    const C = matchMedia("(prefers-reduced-motion: reduce)"), S = gr({ initialMode: r, reducedMotion: C.matches, onFrame(oe) {
       var qe;
       oe.settled && ((qe = D.frame) != null && qe.settled) && oe.mode === D.frame.mode ? D.updateFrame({ ...D.frame, time: oe.time, delta: oe.delta }) : p(oe);
     } });
@@ -17753,7 +17753,7 @@ function Ld() {
     const S = Gt.current;
     !S || S.id !== C.pointerId || (l3(C), Gt.current = null, S.moved && (H1.current = !0), Vt(ie.current.endSplitDrag({ cancel: !S.moved })), S.owner.hasPointerCapture(S.id) && S.owner.releasePointerCapture(S.id));
   }, $t = (C) => {
-    const { frames: S, start: X } = k9(o, C.currentTarget.dataset.handle), se = { ArrowLeft: S[Math.max(0, X - 1)].mode, ArrowRight: S[Math.min(3, X + 1)].mode, Home: "triple", Enter: o === "dual" ? "triple" : "dual", " ": "dual" };
+    const { frames: S, start: X } = M9(o, C.currentTarget.dataset.handle), se = { ArrowLeft: S[Math.max(0, X - 1)].mode, ArrowRight: S[Math.min(3, X + 1)].mode, Home: "triple", Enter: o === "dual" ? "triple" : "dual", " ": "dual" };
     se[C.key] && (C.preventDefault(), n1(se[C.key]));
   }, Ba = (C) => {
     var X;
@@ -17814,7 +17814,7 @@ function Ld() {
     return C.addEventListener("wheel", se, { passive: !1 }), window.addEventListener("blur", Ce), window.addEventListener("resize", Ce), () => {
       C.removeEventListener("wheel", se), window.removeEventListener("blur", Ce), window.removeEventListener("resize", Ce);
     };
-  }, [y, nt, K, B, Z1]), /* @__PURE__ */ l.jsx(_9.Provider, { value: j === "light", children: /* @__PURE__ */ l.jsx(q9.Provider, { value: { scale: y, pixelRatio: v }, children: /* @__PURE__ */ l.jsxs("main", { className: `hmi-workbench ${u ? "hmi-capture" : ""}`, children: [
+  }, [y, nt, K, B, Z1]), /* @__PURE__ */ l.jsx(z9.Provider, { value: j === "light", children: /* @__PURE__ */ l.jsx(H9.Provider, { value: { scale: y, pixelRatio: v }, children: /* @__PURE__ */ l.jsxs("main", { className: `hmi-workbench ${u ? "hmi-capture" : ""}`, children: [
     /* @__PURE__ */ l.jsx("div", { className: "hmi-viewport", ref: me, children: /* @__PURE__ */ l.jsx("div", { className: "hmi-stage-box", style: { width: 1920 * y, height: 1080 * y }, children: /* @__PURE__ */ l.jsxs("div", { ref: We, className: "hmi-stage", onClickCapture: (C) => {
       H1.current && C.detail > 0 && (C.preventDefault(), C.stopPropagation(), H1.current = !1);
     }, onPointerDownCapture: Ba, onPointerMoveCapture: $0, onPointerUpCapture: Ta, onPointerCancelCapture: d1, onLostPointerCapture: (C) => {
@@ -17859,7 +17859,7 @@ function Ld() {
                   Xs,
                   {
                     className: "hmi-purple-reference",
-                    source: _3 ? vd : W9,
+                    source: _3 ? vd : I9,
                     style: _3 ? { inset: 0, width: "100%", height: "100%" } : Ai,
                     fetchPriority: "high",
                     alt: "紫色车模静态预览",
@@ -17879,7 +17879,7 @@ function Ld() {
               ]
             }
           ),
-          /* @__PURE__ */ l.jsx("section", { className: "hmi-pane hmi-map-pane", "aria-label": "地图", inert: nt || !ct.panes.map.opacity, "aria-hidden": nt, style: $s(xe.map, Y0), children: /* @__PURE__ */ l.jsx(k1, { active: b2, children: /* @__PURE__ */ l.jsx(Mo, { pane: xe.map, weights: Ue, onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx("section", { className: "hmi-pane hmi-map-pane", "aria-label": "地图", inert: nt || !ct.panes.map.opacity, "aria-hidden": nt, style: $s(xe.map, Y0), children: /* @__PURE__ */ l.jsx(k1, { active: b2, children: /* @__PURE__ */ l.jsx(Bo, { pane: xe.map, weights: Ue, onFeedback: yt }) }) }),
           /* @__PURE__ */ l.jsxs("section", { className: "hmi-pane hmi-media-pane", "aria-label": "多媒体", inert: nt || !ct.panes.media.opacity, "aria-hidden": nt, style: $s(xe.media), children: [
             /* @__PURE__ */ l.jsx("div", { className: "hmi-compact-music", style: { opacity: 1 - Yt, visibility: Yt === 1 ? "hidden" : void 0 }, inert: Yt > 0.5, children: /* @__PURE__ */ l.jsx(k1, { active: i3, children: /* @__PURE__ */ l.jsx(
               bd,
@@ -17906,9 +17906,9 @@ function Ld() {
           /* @__PURE__ */ l.jsx(k1, { active: U, children: /* @__PURE__ */ l.jsx(ed, { open: U, page: ee, onPageChange: G0, store: H, snapshot: N, onFeedback: yt }) }),
           /* @__PURE__ */ l.jsx(k1, { active: O === "weather", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", "data-dark-artwork": !0, inert: O !== "weather", hidden: O !== "weather", children: /* @__PURE__ */ l.jsx(od, { onClose: v2, onFeedback: yt }) }) }),
           /* @__PURE__ */ l.jsx(k1, { active: O === "surround", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "surround", hidden: O !== "surround", children: /* @__PURE__ */ l.jsx(ud, { onOverhead: () => n1("triple"), scene: D, vehicleSnapshot: G, onClose: v2, onFeedback: yt }) }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "seat", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "seat", hidden: O !== "seat", children: /* @__PURE__ */ l.jsx(Oo, { settings: H, onClimate: () => Lt("climate"), onFeedback: yt }) }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "climate", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "climate", hidden: O !== "climate", children: /* @__PURE__ */ l.jsx(Uo, { store: H, snapshot: N, onSeat: () => Lt("seat"), onFeedback: yt }) }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "apps", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "apps", hidden: O !== "apps", children: /* @__PURE__ */ l.jsx(Go, { onOpenApp: Lt, onOpenSettings: t3, onMap: () => n1("dual"), onFeedback: yt }) }) })
+          /* @__PURE__ */ l.jsx(k1, { active: O === "seat", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "seat", hidden: O !== "seat", children: /* @__PURE__ */ l.jsx(Uo, { settings: H, onClimate: () => Lt("climate"), onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx(k1, { active: O === "climate", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "climate", hidden: O !== "climate", children: /* @__PURE__ */ l.jsx(qo, { store: H, snapshot: N, onSeat: () => Lt("seat"), onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx(k1, { active: O === "apps", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "apps", hidden: O !== "apps", children: /* @__PURE__ */ l.jsx(Fo, { onOpenApp: Lt, onOpenSettings: t3, onMap: () => n1("dual"), onFeedback: yt }) }) })
         ] }),
         /* @__PURE__ */ l.jsx("div", { className: "hmi-pull-backdrop", "aria-hidden": "true", style: { opacity: xt.progress, pointerEvents: Ie ? "auto" : "none" } }),
         /* @__PURE__ */ l.jsxs(
@@ -17924,7 +17924,7 @@ function Ld() {
             "data-progress": xt.progress.toFixed(4),
             style: { transform: `translate3d(0,${(xt.progress - 1) * 1080}px,0)`, visibility: Ie ? "visible" : "hidden" },
             children: [
-              /* @__PURE__ */ l.jsx(k1, { active: Ie, children: /* @__PURE__ */ l.jsx(Vo, { settings: H, scene: D, vehicle: G.state, onFeedback: yt, onOpenSettings: t3, onOpenApp: Lt, onClose: Q1, progress: xt.progress }) }),
+              /* @__PURE__ */ l.jsx(k1, { active: Ie, children: /* @__PURE__ */ l.jsx(Xo, { settings: H, scene: D, vehicle: G.state, onFeedback: yt, onOpenSettings: t3, onOpenApp: Lt, onClose: Q1, progress: xt.progress }) }),
               /* @__PURE__ */ l.jsx("button", { className: "hmi-pull-dismiss", "aria-label": "收起快捷控制", onClick: Q1 })
             ]
           }
@@ -18017,10 +18017,10 @@ function Ld() {
     ] })
   ] }) }) });
 }
-let z0, I9 = !1;
+let z0, P9 = !1;
 window.parent !== window && window.addEventListener("message", ({ origin: c, source: r, data: u }) => {
-  c !== location.origin || r !== window.parent || u !== "hmi:dispose" || (I9 = !0, window.dispatchEvent(new Event("hmi:cancel-vehicle-preload")), z0 == null || z0.unmount());
+  c !== location.origin || r !== window.parent || u !== "hmi:dispose" || (P9 = !0, window.dispatchEvent(new Event("hmi:cancel-vehicle-preload")), z0 == null || z0.unmount());
 });
-Do().then(() => {
-  I9 || (z0 = dr.createRoot(document.getElementById("hmi-root")), z0.render(/* @__PURE__ */ l.jsx(Ld, {})));
+ko().then(() => {
+  P9 || (z0 = fr.createRoot(document.getElementById("hmi-root")), z0.render(/* @__PURE__ */ l.jsx(Ld, {})));
 });

@@ -30,11 +30,16 @@
         }
         warmOrbit("1.webp");
         warmOrbit("119.webp");
-        if (!warming) warmOrbit("lead.bin");
+        // Start both sectors before the model takes the network slots.
+        function warmTurntable() {
+          warmOrbit("lead.bin");
+          warmOrbit("ring.bin");
+        }
+        if (!warming) warmTurntable();
         else window.addEventListener("message", function onStart({origin,source,data}) {
           if (source !== window.parent || origin !== location.origin || data !== "hmi:start-vehicle-download") return;
           window.removeEventListener("message", onStart);
-          if (window.hmiOrbitHead) warmOrbit("lead.bin");
+          if (window.hmiOrbitHead) warmTurntable();
         });
       }
       if (beginsWithVehicle && typeof WebGL2RenderingContext !== "undefined") {
@@ -157,7 +162,7 @@
   })();
 </script>
     <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-12" />
-    <script type="module" src="/hmi/app.js?v=vehicle-speed-14"></script>
+    <script type="module" src="/hmi/app.js?v=vehicle-speed-15"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>
