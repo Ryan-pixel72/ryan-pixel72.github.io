@@ -14,6 +14,10 @@ const fingerprints = {
   'wheel-bump-r8-v1.bin': '5f9bcd481aec5c1ef23eafe40db1c2a0cd28ad544bba256ec95fe71d9bfcd95b',
   'wheel-reflection-r8-v1.bin': 'd7112b44fd3e9cf23610221c3b8c134a28066eb1b73eed128050d0261b59fe81',
 };
+const publicSite = globalThis.location?.hostname === 'ryan-pixel72.github.io';
+// Limit head-of-line blocking on the public host. Fast connections can
+// expand once the browser has actually received at least 2 MB in a second.
+let originSlots = publicSite ? 2 : 4;
 let slowOrigin = false;
 let mirrorBusy = 0;
 let mirrorFailed = false;
@@ -34,17 +38,24 @@ const receivedByName = new Map();
 let inFlight = 0;
 const queue = [];
 function pump() {
-  while (inFlight < 4 && queue.length) {
-    const job = queue.shift();
+  while (queue.length) {
+    // Leave existing downloads alone. Only on a measured slow origin can
+    // the mirror start a queued part in its own slot.
+    const canOffload = slowOrigin && !mirrorFailed && mirrorBusy < 1;
+    const index = inFlight < originSlots ? 0 : canOffload ? queue.findIndex(job => job.mirror) : -1;
+    if (index < 0) return;
+    const [job] = queue.splice(index, 1);
     job.signal?.removeEventListener('abort', job.abort);
-    inFlight++;
-    job.resolve();
+    const mirror = job.mirror && !mirrorFailed && mirrorBusy < 1 && (slowOrigin || job.retry);
+    if (mirror) mirrorBusy++;
+    else inFlight++;
+    job.resolve(mirror);
   }
 }
-function acquire(signal) {
+function acquire(signal, mirror, retry) {
   requireActive(signal);
   return new Promise((resolve, reject) => {
-    const job = { signal, resolve, abort() {
+    const job = { signal, mirror, retry, resolve, abort() {
       const index = queue.indexOf(job);
       if (index < 0) return;
       queue.splice(index, 1);
@@ -154,14 +165,16 @@ async function download(url, signal, priority, expectedBytes, cache, progress, m
   const route = mirror ? mirrorBase + mirror : url;
   const options = mirror ? { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' } : {};
   const startFresh = () => ({ chunks: [], received: 0, total: expectedBytes });
-  let record = interrupted.get(url) ?? startFresh();
+  const partial = interrupted.get(url);
+  // Never append unverified bytes to a resumable original part.
+  let record = mirror && partial ? { ...partial, chunks: partial.chunks.slice(), etag: null }
+    : partial ?? startFresh();
   try {
     let response;
     if (record.received && record.total > record.received) {
       const headers = { Range: `bytes=${record.received}-` };
       // Only combine a partial origin response with a mirror range if
       // the entire reconstructed file will be verified before use.
-      if (mirror) record.etag = null;
       if (record.etag && !record.etag.startsWith('W/')) headers['If-Range'] = record.etag;
       response = await fetch(route, { ...options, headers, signal, priority, cache: 'no-store' });
       if (!rangeMatches(response, record, expectedBytes)) {
@@ -225,7 +238,8 @@ async function download(url, signal, priority, expectedBytes, cache, progress, m
     remember(cache, url, bytes);
     return bytes.buffer;
   } catch (error) {
-    if (!mirror && record.received > 0 && record.total > record.received) interrupted.set(url, record);
+    if (mirror && partial) interrupted.set(url, partial);
+    else if (!mirror && record.received > 0 && record.total > record.received) interrupted.set(url, record);
     else interrupted.delete(url);
     throw error;
   }
@@ -241,7 +255,7 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
   }
 
   const name = url.slice(url.lastIndexOf('/') + 1);
-  const canMirror = globalThis.location?.hostname === 'ryan-pixel72.github.io' &&
+  const canMirror = publicSite &&
     globalThis.crypto?.subtle && Object.prototype.hasOwnProperty.call(fingerprints, name) && !navigator.connection?.saveData;
   let triedMirror = false;
   for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -260,15 +274,8 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
       });
       requireActive(signal);
     }
-    await acquire(signal);
-    // A slow origin can share the four existing network slots with a
-    // second host. Never race duplicate downloads or penalize quick links.
-    const mirror = canMirror && !triedMirror && !mirrorFailed && mirrorBusy < 2 &&
-      (slowOrigin || attempt > 0) ? name : null;
-    if (mirror) {
-      triedMirror = true;
-      mirrorBusy++;
-    }
+    const mirror = await acquire(signal, canMirror && !triedMirror, attempt > 0) ? name : null;
+    if (mirror) triedMirror = true;
     const controller = new AbortController();
     const abort = () => controller.abort(signal?.reason);
     signal?.addEventListener('abort', abort, { once: true });
@@ -282,9 +289,17 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
     const watchdog = setInterval(() => {
       if (globalThis.document?.hidden) { progress(); return; }
       const elapsed = performance.now() - started;
-      if (canMirror && !mirror && elapsed >= 3000 &&
-          (receivedByName.get(name) ?? 0) - initial < elapsed * 400) slowOrigin = true;
-      const timeout = mirror ? 7000 : attempt ? 60000 : canMirror ? 10000 : 30000;
+      const transferred = (receivedByName.get(name) ?? 0) - initial;
+      if (!mirror && originSlots === 2 && !slowOrigin && transferred >= elapsed * 2000) {
+        originSlots = 4;
+        pump();
+      }
+      if (canMirror && originSlots === 2 && !slowOrigin && !mirror &&
+          elapsed >= 3000 && transferred < elapsed * 650) {
+        slowOrigin = true;
+        pump();
+      }
+      const timeout = mirror ? 12000 : attempt ? 60000 : 30000;
       if (performance.now() - lastByte < timeout) return;
       stalled = true;
       controller.abort();
@@ -298,7 +313,7 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
         // A blocked CDN, wrong content or timeout must not spend the
         // original host's retry. Discard unverified chunks.
         mirrorFailed = true;
-        reportBytes(url, 0);
+        reportBytes(url, interrupted.get(url)?.received ?? 0);
         attempt--;
         continue;
       }
@@ -310,7 +325,7 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
     } finally {
       clearInterval(watchdog);
       if (mirror) mirrorBusy--;
-      inFlight--;
+      else inFlight--;
       pump();
       signal?.removeEventListener('abort', abort);
     }
