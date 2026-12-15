@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151518" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime-v11.js" />
+    <meta name="hmi-vehicle-renderer" content="/hmi-assets/vehicle/scene-runtime-v12.js" />
     <link rel="icon" href="/runtime/media/zy-favicon-v1-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/runtime/media/zy-favicon-v1-180.png" sizes="180x180" />
     <title>智能座舱交互原型</title>
@@ -16,6 +16,27 @@
       const warming = params.has("preview") && window.parent !== window;
       const connection = navigator.connection;
       const beginsWithVehicle = mode !== "map" && mode !== "music" && !params.has("app") && !params.has("settings");
+      // Share the actual request with the controller. WebKit can otherwise
+      // fetch a preload and the corresponding fetch() separately.
+      if (beginsWithVehicle && mode === "single" && !connection?.saveData && !connection?.effectiveType?.endsWith("2g")) {
+        const size = innerWidth * Math.min(devicePixelRatio || 1, 1.5) > 1440 ? 2880 : 1440;
+        const head = window.hmiOrbitHead = new Map();
+        function warmOrbit(file) {
+          const url = `/hmi-assets/orbit-v1/${size}/${file}`;
+          const controller = new AbortController();
+          const request = fetch(url, { priority: "high", signal: controller.signal });
+          request.catch(() => {});
+          head.set(url,{controller,request});
+        }
+        warmOrbit("1.webp");
+        warmOrbit("119.webp");
+        if (!warming) warmOrbit("lead.bin");
+        else window.addEventListener("message", function onStart({origin,source,data}) {
+          if (source !== window.parent || origin !== location.origin || data !== "hmi:start-vehicle-download") return;
+          window.removeEventListener("message", onStart);
+          if (window.hmiOrbitHead) warmOrbit("lead.bin");
+        });
+      }
       if (beginsWithVehicle && typeof WebGL2RenderingContext !== "undefined") {
         let transferModule;
         let transferRequested = false;
@@ -135,8 +156,8 @@
     });
   })();
 </script>
-    <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-6" />
-    <script type="module" src="/hmi/app.js?v=vehicle-speed-10"></script>
+    <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-12" />
+    <script type="module" src="/hmi/app.js?v=vehicle-speed-12"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>
