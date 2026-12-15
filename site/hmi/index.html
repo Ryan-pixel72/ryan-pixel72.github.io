@@ -33,8 +33,8 @@
         warmOrbit("119.webp");
         // Start both sectors before the model takes the network slots.
         function warmTurntable() {
-          warmOrbit("orbitA.bin");
-          warmOrbit("orbitB.bin");
+          warmOrbit("arcA.bin");
+          warmOrbit("arcB.bin");
         }
         if (!warming) warmTurntable();
         else window.addEventListener("message", function onStart({origin,source,data}) {
@@ -162,9 +162,9 @@
     });
   })();
 </script>
-    <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-16" />
-    <script type="module" src="/hmi/app.js?v=vehicle-speed-16"></script>
-  <meta name="hmi-screens" content="/hmi/secondary-screens-7lRFyPgr.js"></head>
+    <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-17" />
+    <script type="module" src="/hmi/app.js?v=vehicle-speed-17"></script>
+  <meta name="hmi-screens" content="/hmi/secondary-screens-JRZTwdrW.js"></head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>
   </body>

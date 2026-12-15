@@ -9,7 +9,7 @@ function j({ hero: t, unique: n, cards: r }, i, d) {
     return h !== f(c * 1.12) ? [] : [h ? "/runtime/media/project-hd/" + h : u];
   });
 }
-const l = window.location.origin, H = "/hmi/?mode=single&capture&preview&v=vehicle-speed-16";
+const l = window.location.origin, H = "/hmi/?mode=single&capture&preview&v=vehicle-speed-17";
 let e, w, y;
 const E = /* @__PURE__ */ new WeakSet();
 function L(t) {
@@ -157,7 +157,7 @@ document.addEventListener("click", (t) => {
   const i = r.querySelector("[data-cockpit-start]"), d = r.querySelector("[data-cockpit-close]"), o = r.querySelector("[data-cockpit-expand]");
   if (n === i) {
     const f = b(r);
-    f.opened = !0, O(f.frame, ["orbitA.bin", "orbitB.bin"]), f.rendering || (f.transferReady && ((c = f.frame.contentWindow) == null || c.postMessage("hmi:start-vehicle-download", l)), f.runtimeReady && ((u = f.frame.contentWindow) == null || u.postMessage("hmi:activate-vehicle", l))), f.screen.setAttribute("aria-busy", "true"), i.hidden = !0, d.hidden = !1, o.hidden = !1, d.focus({ preventScroll: !0 }), R();
+    f.opened = !0, O(f.frame, ["arcA.bin", "arcB.bin"]), f.rendering || (f.transferReady && ((c = f.frame.contentWindow) == null || c.postMessage("hmi:start-vehicle-download", l)), f.runtimeReady && ((u = f.frame.contentWindow) == null || u.postMessage("hmi:activate-vehicle", l))), f.screen.setAttribute("aria-busy", "true"), i.hidden = !0, d.hidden = !1, o.hidden = !1, d.focus({ preventScroll: !0 }), R();
   } else
     (e == null ? void 0 : e.hero) === r && ((m = e.screen.querySelector("img")) == null || m.removeAttribute("aria-hidden"), e.screen.removeAttribute("aria-busy"), L(e.frame), e = void 0), i.hidden = !1, d.hidden = !0, o.hidden = !0, i.focus({ preventScroll: !0 });
 });
