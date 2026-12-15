@@ -9,7 +9,7 @@ function j({ hero: t, unique: n, cards: r }, i, d) {
     return h !== f(c * 1.12) ? [] : [h ? "/runtime/media/project-hd/" + h : u];
   });
 }
-const l = window.location.origin, H = "/hmi/?mode=single&capture&preview&v=vehicle-speed-17";
+const l = window.location.origin, H = "/hmi/?mode=single&capture&preview&v=vehicle-speed-18";
 let e, w, y;
 const E = /* @__PURE__ */ new WeakSet();
 function L(t) {
