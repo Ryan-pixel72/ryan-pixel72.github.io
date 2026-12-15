@@ -70,8 +70,22 @@
         function headLink(attributes) {
           document.head.append(Object.assign(document.createElement("link"), attributes));
         }
-        headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
-        headLink({rel: "modulepreload", href: new URL("three-runtime.js?v=vehicle-speed-6", assetDirectory).href, fetchPriority: priority});
+        function warmRenderer() {
+          headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
+          headLink({rel: "modulepreload", href: new URL("three-runtime.js?v=vehicle-speed-6", assetDirectory).href, fetchPriority: priority});
+        }
+        if (!warming || matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          warmRenderer();
+        } else {
+          // Discover both imports together even on a quick tap.
+          function onWarm({ source, origin, data }) {
+            if (source !== window.parent || origin !== location.origin ||
+                !["hmi:warm-renderer", "hmi:start-vehicle-download"].includes(data)) return;
+            window.removeEventListener("message", onWarm);
+            warmRenderer();
+          }
+          window.addEventListener("message", onWarm);
+        }
         if (typeof WebGL2RenderingContext !== "undefined") {
           headLink({rel: "modulepreload", href: new URL("vehicle-download-v4.js?v=8", assetDirectory).href, fetchPriority: priority});
           headLink({rel: "modulepreload", href: new URL("vehicle-transfer-runtime-v8.js", assetDirectory).href, fetchPriority: "low"});
@@ -122,7 +136,7 @@
   })();
 </script>
     <link rel="stylesheet" href="/hmi/app.css?v=vehicle-speed-6" />
-    <script type="module" src="/hmi/app.js?v=vehicle-speed-6"></script>
+    <script type="module" src="/hmi/app.js?v=vehicle-speed-9"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>

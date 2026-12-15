@@ -203,7 +203,16 @@ function mountAtlasWall(host) {
   fallback.style.setProperty("--dw-tile-scale", tileScale);
   if (motion.addEventListener) motion.addEventListener("change", showLayout);
   else motion.addListener(showLayout);
-  new ResizeObserver(showLayout).observe(host);
+  // Changing projected height inside the observer triggers another delivery
+  // in WebKit. Only width affects geometry. Coalesce rotations in one frame.
+  let resizeFrame;
+  new ResizeObserver(() => {
+    if (resizeFrame || host.clientWidth === geometry?.width) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = undefined;
+      showLayout();
+    });
+  }).observe(host);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     syncAnimation();

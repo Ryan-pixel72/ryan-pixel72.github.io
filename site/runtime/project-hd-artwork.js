@@ -14,7 +14,7 @@ function loadGalleryArtwork(catalog) {
   const byElement = new WeakMap();
   let frame = 0;
   let pending = 0;
-  let approachingPending = false;
+  const projected = new Map();
   let atlasReady = false;
 
   // Start visible HD requests while the atlas is still in flight. Let the
@@ -118,7 +118,7 @@ function loadGalleryArtwork(catalog) {
       const record = byElement.get(art);
       if (!record) continue;
       if (record.pending || record.loaded?.size === record.variants[record.variants.length - 1].size) continue;
-      const rect = art.getBoundingClientRect();
+      const rect = projected.get(art) ?? art.getBoundingClientRect();
       // Use actual projected dimensions, including the wall perspective, before
       // choosing a lossless rendition at or above the visible device pixels.
       const devicePixels = Math.ceil(Math.max(rect.width, rect.height) * devicePixelRatio);
@@ -159,7 +159,6 @@ function loadGalleryArtwork(catalog) {
     loader.src = image.url;
     record.pending = true;
     pending += 1;
-    if (speculative) approachingPending = true;
 
     (ready ?? loader.decode()).then(() => {
       record.loaded = image;
@@ -177,7 +176,6 @@ function loadGalleryArtwork(catalog) {
     }).finally(() => {
       record.pending = false;
       pending -= 1;
-      if (speculative) approachingPending = false;
       schedule();
     });
     return true;
@@ -187,22 +185,27 @@ function loadGalleryArtwork(catalog) {
     frame = 0;
     if (document.hidden || navigator.onLine === false) return;
     if (measured) {
+      projected.clear();
       viewport.clear();
       approaching.clear();
       for (const art of registered) {
         const record = byElement.get(art);
-        if (record.loaded?.size === record.variants[record.variants.length - 1].size) continue;
+        if (record.pending || record.loaded?.size === record.variants[record.variants.length - 1].size) continue;
         const r = art.getBoundingClientRect();
         if (!r.width || !r.height) continue;
         const w = Math.min(innerWidth, r.right) - Math.max(0, r.left);
         const h = Math.min(innerHeight, r.bottom) - Math.max(0, r.top);
+        if (w <= -110 || h <= -140) continue;
+        projected.set(art, r);
         if (w > 0 && h > 0) viewport.set(art, w * h);
-        else if (w > -110 && h > -140) approaching.set(art, r.width * r.height);
+        else approaching.set(art, r.width * r.height);
       }
     }
     const connection = navigator.connection;
     const conservative = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType);
-    const limit = conservative ? 2 : (atlasReady ? 8 : 4);
+    // An atlas can take longer to arrive than the originals. Keep it from
+    // serializing the first two rows, especially on portrait tablets.
+    const limit = conservative ? 2 : connection?.effectiveType === "3g" ? 4 : atlasReady ? 12 : 8;
     const onscreen = requestedArtwork(viewport);
     const prominent = onscreen.filter(candidate => candidate.prominent);
     for (const candidate of [...prominent, ...onscreen.filter(candidate => !candidate.prominent)]) {
@@ -211,7 +214,7 @@ function loadGalleryArtwork(catalog) {
     }
 
     // Once the viewport is sharp, prepare one nearby card for the next scroll.
-    if (atlasReady && !conservative && !onscreen.length && !approachingPending && navigator.onLine !== false) {
+    if (atlasReady && !conservative && !pending && !onscreen.length && navigator.onLine !== false) {
       requestedArtwork(approaching).some(candidate => request(candidate, true));
     }
   }
