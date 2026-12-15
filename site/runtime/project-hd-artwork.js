@@ -205,7 +205,10 @@ function loadGalleryArtwork(catalog) {
     const conservative = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType);
     // An atlas can take longer to arrive than the originals. Keep it from
     // serializing the first two rows, especially on portrait tablets.
-    const limit = conservative ? 2 : connection?.effectiveType === "3g" ? 4 : atlasReady ? 12 : 8;
+    // The draft wall has up to three visible rows on a laptop. Start all
+    // visible tiles together, without waiting for either overview sheet.
+    const limit = conservative ? 2 : connection?.effectiveType === "3g" ? 4
+      : wall?.dataset.projectGallery === "plane-draft" ? 16 : atlasReady ? 12 : 8;
     const onscreen = requestedArtwork(viewport);
     const prominent = onscreen.filter(candidate => candidate.prominent);
     for (const candidate of [...prominent, ...onscreen.filter(candidate => !candidate.prominent)]) {

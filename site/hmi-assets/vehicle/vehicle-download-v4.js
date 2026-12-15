@@ -1,5 +1,30 @@
 const directory = new URL('.', import.meta.url);
 const cacheName = 'portfolio-cockpit-vehicle-exact-v2';
+// Only these public, immutable binaries may use a second route. The URL
+// and digest refer to the same release. All JS stays on the original host.
+const mirrorBase = 'https://gcore.jsdelivr.net/gh/Ryan-pixel72/ryan-pixel72.github.io@8f823cf/site/hmi-assets/vehicle/';
+const fingerprints = {
+  'vehicle-exact-v3-1.glb.gz': '8145a2d48ab75e4f7925c8e08dc73e383d623ca25104ecc0fb77d2aeaea17b77',
+  'vehicle-exact-v3-2.glb.gz': 'a894885c0657031e2ec8b1e50cfca07ecbb46c5285f79bee9b37e682cb962223',
+  'vehicle-exact-v3-3.glb.gz': '8d2308317f09c64e9f28d5ab216450012bf7dc77b23cb74e5fa45efca20b6971',
+  'vehicle-exact-v2-4.glb.gz': '7f21577e5d5c5b7665f3cfc8e34f299dda13578ebbabf8124ecba85429e39a15',
+  'vehicle-exact-v2-5.glb.gz': '05ec88224fd97bd194bb3c654b6e2d0044a2a803ff7c36bb9dc16e1ba0d67759',
+  'optics-187d17b5a132.bin': '187d17b5a132d92a478d7a5a99f13831253cb912da8a4d44e651e72a1788e835',
+  'sky-rgbe-exact.webp': 'd5fc98a8c3372f56e2c4de219ef2f297e9aaa9ba394236ebacdcdffe71a1f825',
+  'wheel-bump-r8-v1.bin': '5f9bcd481aec5c1ef23eafe40db1c2a0cd28ad544bba256ec95fe71d9bfcd95b',
+  'wheel-reflection-r8-v1.bin': 'd7112b44fd3e9cf23610221c3b8c134a28066eb1b73eed128050d0261b59fe81',
+};
+let slowOrigin = false;
+let mirrorBusy = 0;
+let mirrorFailed = false;
+
+async function checkMirror(bytes, digest) {
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  if (Array.from(hash, n => n.toString(16).padStart(2, '0')).join('') !== digest) {
+    throw new Error('车辆备用资源校验失败');
+  }
+}
+
 const interrupted = new Map();
 const active = new Map();
 const receivedByName = new Map();
@@ -125,15 +150,20 @@ function rangeMatches(response, record, expectedBytes) {
     (!record.etag || response.headers.get('ETag') === record.etag);
 }
 
-async function download(url, signal, priority, expectedBytes, cache, progress) {
+async function download(url, signal, priority, expectedBytes, cache, progress, mirror) {
+  const route = mirror ? mirrorBase + mirror : url;
+  const options = mirror ? { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' } : {};
   const startFresh = () => ({ chunks: [], received: 0, total: expectedBytes });
   let record = interrupted.get(url) ?? startFresh();
   try {
     let response;
     if (record.received && record.total > record.received) {
       const headers = { Range: `bytes=${record.received}-` };
+      // Only combine a partial origin response with a mirror range if
+      // the entire reconstructed file will be verified before use.
+      if (mirror) record.etag = null;
       if (record.etag && !record.etag.startsWith('W/')) headers['If-Range'] = record.etag;
-      response = await fetch(url, { headers, signal, priority, cache: 'no-store' });
+      response = await fetch(route, { ...options, headers, signal, priority, cache: 'no-store' });
       if (!rangeMatches(response, record, expectedBytes)) {
         record = startFresh();
         if (response.status !== 200) {
@@ -142,7 +172,7 @@ async function download(url, signal, priority, expectedBytes, cache, progress) {
         }
       }
     }
-    response ??= await fetch(url, { signal, priority });
+    response ??= await fetch(route, { ...options, signal, priority });
     if (!response.ok) {
       const error = new Error(`无法读取车辆资源 (${response.status})`);
       error.retryable = [408, 425, 429].includes(response.status) || response.status >= 500;
@@ -152,6 +182,7 @@ async function download(url, signal, priority, expectedBytes, cache, progress) {
     if (!response.body || (encoding && encoding !== 'identity')) {
       interrupted.delete(url);
       const bytes = await response.arrayBuffer();
+      if (mirror) await checkMirror(bytes, fingerprints[mirror]);
       reportBytes(url, expectedBytes ?? bytes.byteLength);
       // Fetch has removed HTTP compression. Compare the decoded payload
       // against the manifest, not the encoded Content-Length header.
@@ -190,10 +221,11 @@ async function download(url, signal, priority, expectedBytes, cache, progress) {
       offset += chunk.byteLength;
     }
     interrupted.delete(url);
+    if (mirror) await checkMirror(bytes, fingerprints[mirror]);
     remember(cache, url, bytes);
     return bytes.buffer;
   } catch (error) {
-    if (record.received > 0 && record.total > record.received) interrupted.set(url, record);
+    if (!mirror && record.received > 0 && record.total > record.received) interrupted.set(url, record);
     else interrupted.delete(url);
     throw error;
   }
@@ -208,6 +240,10 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
     return stored;
   }
 
+  const name = url.slice(url.lastIndexOf('/') + 1);
+  const canMirror = globalThis.location?.hostname === 'ryan-pixel72.github.io' &&
+    globalThis.crypto?.subtle && Object.prototype.hasOwnProperty.call(fingerprints, name) && !navigator.connection?.saveData;
+  let triedMirror = false;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     requireActive(signal);
     if (navigator.onLine === false && attempt > 0) {
@@ -225,25 +261,47 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
       requireActive(signal);
     }
     await acquire(signal);
+    // A slow origin can share the four existing network slots with a
+    // second host. Never race duplicate downloads or penalize quick links.
+    const mirror = canMirror && !triedMirror && !mirrorFailed && mirrorBusy < 2 &&
+      (slowOrigin || attempt > 0) ? name : null;
+    if (mirror) {
+      triedMirror = true;
+      mirrorBusy++;
+    }
     const controller = new AbortController();
     const abort = () => controller.abort(signal?.reason);
     signal?.addEventListener('abort', abort, { once: true });
     // Give a resumed request a longer window. Never count time spent in
     // the queue, background tab or cache lookup against the network.
-    let lastByte = performance.now();
+    const started = performance.now();
+    let lastByte = started;
+    const initial = receivedByName.get(name) ?? 0;
     const progress = () => { lastByte = performance.now(); };
     let stalled = false;
     const watchdog = setInterval(() => {
-      if (globalThis.document?.hidden) progress();
-      if (performance.now() - lastByte < (attempt ? 60000 : 30000)) return;
+      if (globalThis.document?.hidden) { progress(); return; }
+      const elapsed = performance.now() - started;
+      if (canMirror && !mirror && elapsed >= 3000 &&
+          (receivedByName.get(name) ?? 0) - initial < elapsed * 400) slowOrigin = true;
+      const timeout = mirror ? 7000 : attempt ? 60000 : canMirror ? 10000 : 30000;
+      if (performance.now() - lastByte < timeout) return;
       stalled = true;
       controller.abort();
     }, 1000);
     try {
       requireActive(signal);
-      return await download(url, controller.signal, attempt ? 'auto' : priority, expectedBytes, cache, progress);
+      return await download(url, controller.signal, attempt ? 'auto' : priority, expectedBytes, cache, progress, mirror);
     } catch (error) {
       requireActive(signal);
+      if (mirror) {
+        // A blocked CDN, wrong content or timeout must not spend the
+        // original host's retry. Discard unverified chunks.
+        mirrorFailed = true;
+        reportBytes(url, 0);
+        attempt--;
+        continue;
+      }
       const transient = stalled || error.retryable || error.name === 'TypeError' || error.name === 'NetworkError';
       if (!transient || attempt) {
         if (stalled) throw new Error('3D 资源连接超时', { cause: error });
@@ -251,6 +309,7 @@ async function downloadWithRetry(url, signal, priority, expectedBytes) {
       }
     } finally {
       clearInterval(watchdog);
+      if (mirror) mirrorBusy--;
       inFlight--;
       pump();
       signal?.removeEventListener('abort', abort);
