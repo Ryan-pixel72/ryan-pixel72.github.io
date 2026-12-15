@@ -33,9 +33,9 @@ function tr() {
   }
   return b0.Fragment = r, b0.jsx = u, b0.jsxs = u, b0;
 }
-var Y8;
+var F8;
 function ar() {
-  return Y8 || (Y8 = 1, js.exports = tr()), js.exports;
+  return F8 || (F8 = 1, js.exports = tr()), js.exports;
 }
 var l = ar(), Ds = { exports: {} }, be = {};
 /**
@@ -47,10 +47,10 @@ var l = ar(), Ds = { exports: {} }, be = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var F8;
+var Y8;
 function nr() {
-  if (F8) return be;
-  F8 = 1;
+  if (Y8) return be;
+  Y8 = 1;
   var c = Symbol.for("react.transitional.element"), r = Symbol.for("react.portal"), u = Symbol.for("react.fragment"), o = Symbol.for("react.strict_mode"), f = Symbol.for("react.profiler"), h = Symbol.for("react.consumer"), p = Symbol.for("react.context"), y = Symbol.for("react.forward_ref"), g = Symbol.for("react.suspense"), v = Symbol.for("react.memo"), w = Symbol.for("react.lazy"), b = Symbol.for("react.activity"), T = Symbol.iterator;
   function D(A) {
     return A === null || typeof A != "object" ? null : (A = T && A[T] || A["@@iterator"], typeof A == "function" ? A : null);
@@ -65,9 +65,9 @@ function nr() {
     },
     enqueueSetState: function() {
     }
-  }, W = Object.assign, F = {};
+  }, W = Object.assign, Y = {};
   function H(A, Q, ie) {
-    this.props = A, this.context = Q, this.refs = F, this.updater = ie || G;
+    this.props = A, this.context = Q, this.refs = Y, this.updater = ie || G;
   }
   H.prototype.isReactComponent = {}, H.prototype.setState = function(A, Q) {
     if (typeof A != "object" && typeof A != "function" && A != null)
@@ -82,7 +82,7 @@ function nr() {
   }
   N.prototype = H.prototype;
   function te(A, Q, ie) {
-    this.props = A, this.context = Q, this.refs = F, this.updater = ie || G;
+    this.props = A, this.context = Q, this.refs = Y, this.updater = ie || G;
   }
   var ne = te.prototype = new N();
   ne.constructor = te, W(ne, H.prototype), ne.isPureReactComponent = !0;
@@ -469,7 +469,7 @@ function ir() {
         return p.now() - y;
       };
     }
-    var g = [], v = [], w = 1, b = null, T = 3, D = !1, G = !1, W = !1, F = !1, H = typeof setTimeout == "function" ? setTimeout : null, N = typeof clearTimeout == "function" ? clearTimeout : null, te = typeof setImmediate < "u" ? setImmediate : null;
+    var g = [], v = [], w = 1, b = null, T = 3, D = !1, G = !1, W = !1, Y = !1, H = typeof setTimeout == "function" ? setTimeout : null, N = typeof clearTimeout == "function" ? clearTimeout : null, te = typeof setImmediate < "u" ? setImmediate : null;
     function ne(_) {
       for (var $ = u(v); $ !== null; ) {
         if ($.callback === null) o(v);
@@ -490,10 +490,10 @@ function ir() {
     }
     var he = !1, ee = -1, j = 5, I = -1;
     function U() {
-      return F ? !0 : !(c.unstable_now() - I < j);
+      return Y ? !0 : !(c.unstable_now() - I < j);
     }
     function k() {
-      if (F = !1, he) {
+      if (Y = !1, he) {
         var _ = c.unstable_now();
         I = _;
         var $ = !0;
@@ -583,7 +583,7 @@ function ir() {
         T = ae;
       }
     }, c.unstable_requestPaint = function() {
-      F = !0;
+      Y = !0;
     }, c.unstable_runWithPriority = function(_, $) {
       switch (_) {
         case 1:
@@ -925,7 +925,7 @@ function rr() {
     }
     return null;
   }
-  var b = Object.assign, T = Symbol.for("react.element"), D = Symbol.for("react.transitional.element"), G = Symbol.for("react.portal"), W = Symbol.for("react.fragment"), F = Symbol.for("react.strict_mode"), H = Symbol.for("react.profiler"), N = Symbol.for("react.consumer"), te = Symbol.for("react.context"), ne = Symbol.for("react.forward_ref"), J = Symbol.for("react.suspense"), he = Symbol.for("react.suspense_list"), ee = Symbol.for("react.memo"), j = Symbol.for("react.lazy"), I = Symbol.for("react.activity"), U = Symbol.for("react.memo_cache_sentinel"), k = Symbol.iterator;
+  var b = Object.assign, T = Symbol.for("react.element"), D = Symbol.for("react.transitional.element"), G = Symbol.for("react.portal"), W = Symbol.for("react.fragment"), Y = Symbol.for("react.strict_mode"), H = Symbol.for("react.profiler"), N = Symbol.for("react.consumer"), te = Symbol.for("react.context"), ne = Symbol.for("react.forward_ref"), J = Symbol.for("react.suspense"), he = Symbol.for("react.suspense_list"), ee = Symbol.for("react.memo"), j = Symbol.for("react.lazy"), I = Symbol.for("react.activity"), U = Symbol.for("react.memo_cache_sentinel"), k = Symbol.iterator;
   function O(e) {
     return e === null || typeof e != "object" ? null : (e = k && e[k] || e["@@iterator"], typeof e == "function" ? e : null);
   }
@@ -940,7 +940,7 @@ function rr() {
         return "Fragment";
       case H:
         return "Profiler";
-      case F:
+      case Y:
         return "StrictMode";
       case J:
         return "Suspense";
@@ -1164,14 +1164,14 @@ Error generating stack: ` + n.message + `
     }
   }
   var We = Object.prototype.hasOwnProperty, D3 = c.unstable_scheduleCallback, Sa = c.unstable_cancelCallback, Z1 = c.unstable_shouldYield, Q1 = c.unstable_requestPaint, tt = c.unstable_now, H0 = c.unstable_getCurrentPriorityLevel, G1 = c.unstable_ImmediatePriority, k3 = c.unstable_UserBlockingPriority, h2 = c.unstable_NormalPriority, Z0 = c.unstable_LowPriority, Ea = c.unstable_IdlePriority, ja = c.log, yi = c.unstable_setDisableYieldValue, m2 = null, wt = null;
-  function Yt(e) {
+  function Ft(e) {
     if (typeof ja == "function" && yi(e), wt && typeof wt.setStrictMode == "function")
       try {
         wt.setStrictMode(m2, e);
       } catch {
       }
   }
-  var kt = Math.clz32 ? Math.clz32 : Ci, P2 = Math.log, Q0 = Math.LN2;
+  var At = Math.clz32 ? Math.clz32 : Ci, P2 = Math.log, Q0 = Math.LN2;
   function Ci(e) {
     return e >>>= 0, e === 0 ? 32 : 31 - (P2(e) / Q0 | 0) | 0;
   }
@@ -1283,7 +1283,7 @@ Error generating stack: ` + n.message + `
         return -1;
     }
   }
-  function Y1() {
+  function F1() {
     var e = Mt;
     return Mt <<= 1, (Mt & 62914560) === 0 && (Mt = 4194304), e;
   }
@@ -1299,7 +1299,7 @@ Error generating stack: ` + n.message + `
     e.pendingLanes = a, e.suspendedLanes = 0, e.pingedLanes = 0, e.warmLanes = 0, e.expiredLanes &= a, e.entangledLanes &= a, e.errorRecoveryDisabledLanes &= a, e.shellSuspendCounter = 0;
     var m = e.entanglements, x = e.expirationTimes, B = e.hiddenUpdates;
     for (a = d & ~a; 0 < a; ) {
-      var Z = 31 - kt(a), V = 1 << Z;
+      var Z = 31 - At(a), V = 1 << Z;
       m[Z] = 0, x[Z] = -1;
       var z = B[Z];
       if (z !== null)
@@ -1313,21 +1313,21 @@ Error generating stack: ` + n.message + `
   }
   function G0(e, t, a) {
     e.pendingLanes |= t, e.suspendedLanes &= ~t;
-    var n = 31 - kt(t);
+    var n = 31 - At(t);
     e.entangledLanes |= t, e.entanglements[n] = e.entanglements[n] | 1073741824 | a & 261930;
   }
   function n1(e, t) {
     var a = e.entangledLanes |= t;
     for (e = e.entanglements; a; ) {
-      var n = 31 - kt(a), i = 1 << n;
+      var n = 31 - At(a), i = 1 << n;
       i & t | e[n] & t && (e[n] |= t), a &= ~i;
     }
   }
   function g2(e, t) {
     var a = t & -t;
-    return a = (a & 42) !== 0 ? 1 : At(a), (a & (e.suspendedLanes | t)) !== 0 ? 0 : a;
+    return a = (a & 42) !== 0 ? 1 : Lt(a), (a & (e.suspendedLanes | t)) !== 0 ? 0 : a;
   }
-  function At(e) {
+  function Lt(e) {
     switch (e) {
       case 2:
         e = 1;
@@ -1381,11 +1381,11 @@ Error generating stack: ` + n.message + `
       $.p = a;
     }
   }
-  var Ue = Math.random().toString(36).slice(2), xe = "__reactFiber$" + Ue, Bt = "__reactProps$" + Ue, ct = "__reactContainer$" + Ue, a3 = "__reactEvents$" + Ue, n3 = "__reactListeners$" + Ue, Y0 = "__reactHandles$" + Ue, ka = "__reactResources$" + Ue, y2 = "__reactMarker$" + Ue;
+  var Ue = Math.random().toString(36).slice(2), xe = "__reactFiber$" + Ue, Bt = "__reactProps$" + Ue, ct = "__reactContainer$" + Ue, a3 = "__reactEvents$" + Ue, n3 = "__reactListeners$" + Ue, F0 = "__reactHandles$" + Ue, ka = "__reactResources$" + Ue, y2 = "__reactMarker$" + Ue;
   function C2(e) {
-    delete e[xe], delete e[Bt], delete e[a3], delete e[n3], delete e[Y0];
+    delete e[xe], delete e[Bt], delete e[a3], delete e[n3], delete e[F0];
   }
-  function Ft(e) {
+  function Yt(e) {
     var t = e[xe];
     if (t) return t;
     for (var a = e.parentNode; a; ) {
@@ -1421,13 +1421,13 @@ Error generating stack: ` + n.message + `
   function rt(e) {
     e[y2] = !0;
   }
-  var F0 = /* @__PURE__ */ new Set(), at = {};
+  var Y0 = /* @__PURE__ */ new Set(), at = {};
   function L1(e, t) {
     x2(e, t), x2(e + "Capture", t);
   }
   function x2(e, t) {
     for (at[e] = t, e = 0; e < t.length; e++)
-      F0.add(t[e]);
+      Y0.add(t[e]);
   }
   var bi = RegExp(
     "^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"
@@ -1435,7 +1435,7 @@ Error generating stack: ` + n.message + `
   function xi(e) {
     return We.call(_3, e) ? !0 : We.call(V0, e) ? !1 : bi.test(e) ? _3[e] = !0 : (V0[e] = !0, !1);
   }
-  function F1(e, t, a) {
+  function Y1(e, t, a) {
     if (xi(t))
       if (a === null) e.removeAttribute(t);
       else {
@@ -2357,7 +2357,7 @@ Error generating stack: ` + n.message + `
     n !== null && (n.lanes |= a);
     for (var i = !1, s = e.return; s !== null; )
       s.childLanes |= a, n = s.alternate, n !== null && (n.childLanes |= a), s.tag === 22 && (e = s.stateNode, e === null || e._visibility & 1 || (i = !0)), e = s, s = s.return;
-    return e.tag === 3 ? (s = e.stateNode, i && t !== null && (i = 31 - kt(a), e = s.hiddenUpdates, n = e[i], n === null ? e[i] = [t] : n.push(t), t.lane = a | 536870912), s) : null;
+    return e.tag === 3 ? (s = e.stateNode, i && t !== null && (i = 31 - At(a), e = s.hiddenUpdates, n = e[i], n === null ? e[i] = [t] : n.push(t), t.lane = a | 536870912), s) : null;
   }
   function ln(e) {
     if (50 < o0)
@@ -2408,7 +2408,7 @@ Error generating stack: ` + n.message + `
           return e = l1(31, a, t, i), e.elementType = I, e.lanes = s, e;
         case W:
           return u3(a.children, i, s, t);
-        case F:
+        case Y:
           d = 8, i |= 24;
           break;
         case H:
@@ -2445,14 +2445,14 @@ Error generating stack: ` + n.message + `
   function u3(e, t, a, n) {
     return e = l1(7, e, n, t), e.lanes = a, e;
   }
-  function Yi(e, t, a) {
+  function Fi(e, t, a) {
     return e = l1(6, e, null, t), e.lanes = a, e;
   }
   function G4(e) {
     var t = l1(18, null, null, 0);
     return t.stateNode = e, t;
   }
-  function Fi(e, t, a) {
+  function Yi(e, t, a) {
     return t = l1(
       4,
       e.children !== null ? e.children : [],
@@ -2464,15 +2464,15 @@ Error generating stack: ` + n.message + `
       implementation: e.implementation
     }, t;
   }
-  var Y4 = /* @__PURE__ */ new WeakMap();
+  var F4 = /* @__PURE__ */ new WeakMap();
   function h1(e, t) {
     if (typeof e == "object" && e !== null) {
-      var a = Y4.get(e);
+      var a = F4.get(e);
       return a !== void 0 ? a : (t = {
         value: e,
         source: t,
         stack: q0(t)
-      }, Y4.set(e, t), t);
+      }, F4.set(e, t), t);
     }
     return {
       value: e,
@@ -2484,21 +2484,21 @@ Error generating stack: ` + n.message + `
   function $1(e, t) {
     Z3[Q3++] = Qa, Z3[Q3++] = cn, cn = e, Qa = t;
   }
-  function F4(e, t, a) {
+  function Y4(e, t, a) {
     m1[p1++] = T1, m1[p1++] = _1, m1[p1++] = S2, S2 = e;
     var n = T1;
     e = _1;
-    var i = 32 - kt(n) - 1;
+    var i = 32 - At(n) - 1;
     n &= ~(1 << i), a += 1;
-    var s = 32 - kt(t) + i;
+    var s = 32 - At(t) + i;
     if (30 < s) {
       var d = i - i % 5;
-      s = (n & (1 << d) - 1).toString(32), n >>= d, i -= d, T1 = 1 << 32 - kt(t) + i | a << i | n, _1 = s + e;
+      s = (n & (1 << d) - 1).toString(32), n >>= d, i -= d, T1 = 1 << 32 - At(t) + i | a << i | n, _1 = s + e;
     } else
       T1 = 1 << s | a << i | n, _1 = e;
   }
   function Vi(e) {
-    e.return !== null && ($1(e, 1), F4(e, 1, 0));
+    e.return !== null && ($1(e, 1), Y4(e, 1, 0));
   }
   function Xi(e) {
     for (; e === cn; )
@@ -2509,7 +2509,7 @@ Error generating stack: ` + n.message + `
   function V4(e, t) {
     m1[p1++] = T1, m1[p1++] = _1, m1[p1++] = S2, T1 = t.id, _1 = t.overflow, S2 = e;
   }
-  var Lt = null, Xe = null, De = !1, E2 = null, g1 = !1, $i = Error(o(519));
+  var St = null, Xe = null, De = !1, E2 = null, g1 = !1, $i = Error(o(519));
   function j2(e) {
     var t = Error(
       o(
@@ -2568,8 +2568,8 @@ Error generating stack: ` + n.message + `
     a = n.children, typeof a != "string" && typeof a != "number" && typeof a != "bigint" || t.textContent === "" + a || n.suppressHydrationWarning === !0 || u8(t.textContent, a) ? (n.popover != null && (Se("beforetoggle", t), Se("toggle", t)), n.onScroll != null && Se("scroll", t), n.onScrollEnd != null && Se("scrollend", t), n.onClick != null && (t.onclick = Ct), t = !0) : t = !1, t || j2(e, !0);
   }
   function $4(e) {
-    for (Lt = e.return; Lt; )
-      switch (Lt.tag) {
+    for (St = e.return; St; )
+      switch (St.tag) {
         case 5:
         case 31:
         case 13:
@@ -2580,11 +2580,11 @@ Error generating stack: ` + n.message + `
           g1 = !0;
           return;
         default:
-          Lt = Lt.return;
+          St = St.return;
       }
   }
   function G3(e) {
-    if (e !== Lt) return !1;
+    if (e !== St) return !1;
     if (!De) return $4(e), De = !0, !1;
     var t = e.tag, a;
     if ((a = t !== 3 && t !== 27) && ((a = t === 5) && (a = e.type, a = !(a !== "form" && a !== "button") || fs(e.type, e.memoizedProps)), a = !a), a && Xe && j2(e), $4(e), t === 13) {
@@ -2594,11 +2594,11 @@ Error generating stack: ` + n.message + `
       if (e = e.memoizedState, e = e !== null ? e.dehydrated : null, !e) throw Error(o(317));
       Xe = C8(e);
     } else
-      t === 27 ? (t = Xe, Z2(e.type) ? (e = vs, vs = null, Xe = e) : Xe = t) : Xe = Lt ? y1(e.stateNode.nextSibling) : null;
+      t === 27 ? (t = Xe, Z2(e.type) ? (e = vs, vs = null, Xe = e) : Xe = t) : Xe = St ? y1(e.stateNode.nextSibling) : null;
     return !0;
   }
   function d3() {
-    Xe = Lt = null, De = !1;
+    Xe = St = null, De = !1;
   }
   function Ki() {
     var e = E2;
@@ -2665,7 +2665,7 @@ Error generating stack: ` + n.message + `
       i = d;
     }
   }
-  function Y3(e, t, a, n) {
+  function F3(e, t, a, n) {
     e = null;
     for (var i = t, s = !1; i !== null; ) {
       if (!s) {
@@ -2706,7 +2706,7 @@ Error generating stack: ` + n.message + `
   function h3(e) {
     f3 = e, K1 = null, e = e.dependencies, e !== null && (e.firstContext = null);
   }
-  function St(e) {
+  function Et(e) {
     return K4(f3, e);
   }
   function on(e, t) {
@@ -2747,16 +2747,16 @@ Error generating stack: ` + n.message + `
       refCount: 0
     };
   }
-  function Ya(e) {
+  function Fa(e) {
     e.refCount--, e.refCount === 0 && q7(H7, function() {
       e.controller.abort();
     });
   }
-  var Fa = null, el = 0, F3 = 0, V3 = null;
+  var Ya = null, el = 0, Y3 = 0, V3 = null;
   function Z7(e, t) {
-    if (Fa === null) {
-      var a = Fa = [];
-      el = 0, F3 = ns(), V3 = {
+    if (Ya === null) {
+      var a = Ya = [];
+      el = 0, Y3 = ns(), V3 = {
         status: "pending",
         value: void 0,
         then: function(n) {
@@ -2767,10 +2767,10 @@ Error generating stack: ` + n.message + `
     return el++, t.then(J4, J4), t;
   }
   function J4() {
-    if (--el === 0 && Fa !== null) {
+    if (--el === 0 && Ya !== null) {
       V3 !== null && (V3.status = "fulfilled");
-      var e = Fa;
-      Fa = null, F3 = 0, V3 = null;
+      var e = Ya;
+      Ya = null, Y3 = 0, V3 = null;
       for (var t = 0; t < e.length; t++) (0, e[t])();
     }
   }
@@ -2801,7 +2801,7 @@ Error generating stack: ` + n.message + `
   var m3 = A(null);
   function tl() {
     var e = m3.current;
-    return e !== null ? e : Fe.pooledCache;
+    return e !== null ? e : Ye.pooledCache;
   }
   function un(e, t) {
     t === null ? ie(m3, m3.current) : ie(m3, t.pool);
@@ -2824,7 +2824,7 @@ Error generating stack: ` + n.message + `
       default:
         if (typeof t.status == "string") t.then(Ct, Ct);
         else {
-          if (e = Fe, e !== null && 100 < e.shellSuspendCounter)
+          if (e = Ye, e !== null && 100 < e.shellSuspendCounter)
             throw Error(o(482));
           e = t, e.status = "pending", e.then(
             function(n) {
@@ -2911,16 +2911,16 @@ Error generating stack: ` + n.message + `
     function d(E) {
       return e && E.alternate === null && (E.flags |= 67108866), E;
     }
-    function m(E, L, M, Y) {
-      return L === null || L.tag !== 6 ? (L = Yi(M, E.mode, Y), L.return = E, L) : (L = i(L, M), L.return = E, L);
+    function m(E, L, M, F) {
+      return L === null || L.tag !== 6 ? (L = Fi(M, E.mode, F), L.return = E, L) : (L = i(L, M), L.return = E, L);
     }
-    function x(E, L, M, Y) {
+    function x(E, L, M, F) {
       var de = M.type;
       return de === W ? Z(
         E,
         L,
         M.props.children,
-        Y,
+        F,
         M.key
       ) : L !== null && (L.elementType === de || typeof de == "object" && de !== null && de.$$typeof === j && p3(de) === L.type) ? (L = i(L, M.props), Xa(L, M), L.return = E, L) : (L = sn(
         M.type,
@@ -2928,23 +2928,23 @@ Error generating stack: ` + n.message + `
         M.props,
         null,
         E.mode,
-        Y
+        F
       ), Xa(L, M), L.return = E, L);
     }
-    function B(E, L, M, Y) {
-      return L === null || L.tag !== 4 || L.stateNode.containerInfo !== M.containerInfo || L.stateNode.implementation !== M.implementation ? (L = Fi(M, E.mode, Y), L.return = E, L) : (L = i(L, M.children || []), L.return = E, L);
+    function B(E, L, M, F) {
+      return L === null || L.tag !== 4 || L.stateNode.containerInfo !== M.containerInfo || L.stateNode.implementation !== M.implementation ? (L = Yi(M, E.mode, F), L.return = E, L) : (L = i(L, M.children || []), L.return = E, L);
     }
-    function Z(E, L, M, Y, de) {
+    function Z(E, L, M, F, de) {
       return L === null || L.tag !== 7 ? (L = u3(
         M,
         E.mode,
-        Y,
+        F,
         de
       ), L.return = E, L) : (L = i(L, M), L.return = E, L);
     }
     function V(E, L, M) {
       if (typeof L == "string" && L !== "" || typeof L == "number" || typeof L == "bigint")
-        return L = Yi(
+        return L = Fi(
           "" + L,
           E.mode,
           M
@@ -2961,7 +2961,7 @@ Error generating stack: ` + n.message + `
               M
             ), Xa(M, L), M.return = E, M;
           case G:
-            return L = Fi(
+            return L = Yi(
               L,
               E.mode,
               M
@@ -2988,91 +2988,91 @@ Error generating stack: ` + n.message + `
       }
       return null;
     }
-    function z(E, L, M, Y) {
+    function z(E, L, M, F) {
       var de = L !== null ? L.key : null;
       if (typeof M == "string" && M !== "" || typeof M == "number" || typeof M == "bigint")
-        return de !== null ? null : m(E, L, "" + M, Y);
+        return de !== null ? null : m(E, L, "" + M, F);
       if (typeof M == "object" && M !== null) {
         switch (M.$$typeof) {
           case D:
-            return M.key === de ? x(E, L, M, Y) : null;
+            return M.key === de ? x(E, L, M, F) : null;
           case G:
-            return M.key === de ? B(E, L, M, Y) : null;
+            return M.key === de ? B(E, L, M, F) : null;
           case j:
-            return M = p3(M), z(E, L, M, Y);
+            return M = p3(M), z(E, L, M, F);
         }
         if (re(M) || O(M))
-          return de !== null ? null : Z(E, L, M, Y, null);
+          return de !== null ? null : Z(E, L, M, F, null);
         if (typeof M.then == "function")
           return z(
             E,
             L,
             hn(M),
-            Y
+            F
           );
         if (M.$$typeof === te)
           return z(
             E,
             L,
             on(E, M),
-            Y
+            F
           );
         mn(E, M);
       }
       return null;
     }
-    function q(E, L, M, Y, de) {
-      if (typeof Y == "string" && Y !== "" || typeof Y == "number" || typeof Y == "bigint")
-        return E = E.get(M) || null, m(L, E, "" + Y, de);
-      if (typeof Y == "object" && Y !== null) {
-        switch (Y.$$typeof) {
+    function q(E, L, M, F, de) {
+      if (typeof F == "string" && F !== "" || typeof F == "number" || typeof F == "bigint")
+        return E = E.get(M) || null, m(L, E, "" + F, de);
+      if (typeof F == "object" && F !== null) {
+        switch (F.$$typeof) {
           case D:
             return E = E.get(
-              Y.key === null ? M : Y.key
-            ) || null, x(L, E, Y, de);
+              F.key === null ? M : F.key
+            ) || null, x(L, E, F, de);
           case G:
             return E = E.get(
-              Y.key === null ? M : Y.key
-            ) || null, B(L, E, Y, de);
+              F.key === null ? M : F.key
+            ) || null, B(L, E, F, de);
           case j:
-            return Y = p3(Y), q(
+            return F = p3(F), q(
               E,
               L,
               M,
-              Y,
+              F,
               de
             );
         }
-        if (re(Y) || O(Y))
-          return E = E.get(M) || null, Z(L, E, Y, de, null);
-        if (typeof Y.then == "function")
+        if (re(F) || O(F))
+          return E = E.get(M) || null, Z(L, E, F, de, null);
+        if (typeof F.then == "function")
           return q(
             E,
             L,
             M,
-            hn(Y),
+            hn(F),
             de
           );
-        if (Y.$$typeof === te)
+        if (F.$$typeof === te)
           return q(
             E,
             L,
             M,
-            on(L, Y),
+            on(L, F),
             de
           );
-        mn(L, Y);
+        mn(L, F);
       }
       return null;
     }
-    function ce(E, L, M, Y) {
+    function ce(E, L, M, F) {
       for (var de = null, Te = null, ue = L, Ae = L = 0, je = null; ue !== null && Ae < M.length; Ae++) {
         ue.index > Ae ? (je = ue, ue = null) : je = ue.sibling;
         var _e = z(
           E,
           ue,
           M[Ae],
-          Y
+          F
         );
         if (_e === null) {
           ue === null && (ue = je);
@@ -3084,7 +3084,7 @@ Error generating stack: ` + n.message + `
         return a(E, ue), De && $1(E, Ae), de;
       if (ue === null) {
         for (; Ae < M.length; Ae++)
-          ue = V(E, M[Ae], Y), ue !== null && (L = s(
+          ue = V(E, M[Ae], F), ue !== null && (L = s(
             ue,
             L,
             Ae
@@ -3097,7 +3097,7 @@ Error generating stack: ` + n.message + `
           E,
           Ae,
           M[Ae],
-          Y
+          F
         ), je !== null && (e && je.alternate !== null && ue.delete(
           je.key === null ? Ae : je.key
         ), L = s(
@@ -3109,11 +3109,11 @@ Error generating stack: ` + n.message + `
         return t(E, V2);
       }), De && $1(E, Ae), de;
     }
-    function me(E, L, M, Y) {
+    function me(E, L, M, F) {
       if (M == null) throw Error(o(151));
       for (var de = null, Te = null, ue = L, Ae = L = 0, je = null, _e = M.next(); ue !== null && !_e.done; Ae++, _e = M.next()) {
         ue.index > Ae ? (je = ue, ue = null) : je = ue.sibling;
-        var V2 = z(E, ue, _e.value, Y);
+        var V2 = z(E, ue, _e.value, F);
         if (V2 === null) {
           ue === null && (ue = je);
           break;
@@ -3124,16 +3124,16 @@ Error generating stack: ` + n.message + `
         return a(E, ue), De && $1(E, Ae), de;
       if (ue === null) {
         for (; !_e.done; Ae++, _e = M.next())
-          _e = V(E, _e.value, Y), _e !== null && (L = s(_e, L, Ae), Te === null ? de = _e : Te.sibling = _e, Te = _e);
+          _e = V(E, _e.value, F), _e !== null && (L = s(_e, L, Ae), Te === null ? de = _e : Te.sibling = _e, Te = _e);
         return De && $1(E, Ae), de;
       }
       for (ue = n(ue); !_e.done; Ae++, _e = M.next())
-        _e = q(ue, E, Ae, _e.value, Y), _e !== null && (e && _e.alternate !== null && ue.delete(_e.key === null ? Ae : _e.key), L = s(_e, L, Ae), Te === null ? de = _e : Te.sibling = _e, Te = _e);
+        _e = q(ue, E, Ae, _e.value, F), _e !== null && (e && _e.alternate !== null && ue.delete(_e.key === null ? Ae : _e.key), L = s(_e, L, Ae), Te === null ? de = _e : Te.sibling = _e, Te = _e);
       return e && ue.forEach(function(Pc) {
         return t(E, Pc);
       }), De && $1(E, Ae), de;
     }
-    function Ye(E, L, M, Y) {
+    function Fe(E, L, M, F) {
       if (typeof M == "object" && M !== null && M.type === W && M.key === null && (M = M.props.children), typeof M == "object" && M !== null) {
         switch (M.$$typeof) {
           case D:
@@ -3145,17 +3145,17 @@ Error generating stack: ` + n.message + `
                       a(
                         E,
                         L.sibling
-                      ), Y = i(
+                      ), F = i(
                         L,
                         M.props.children
-                      ), Y.return = E, E = Y;
+                      ), F.return = E, E = F;
                       break e;
                     }
                   } else if (L.elementType === de || typeof de == "object" && de !== null && de.$$typeof === j && p3(de) === L.type) {
                     a(
                       E,
                       L.sibling
-                    ), Y = i(L, M.props), Xa(Y, M), Y.return = E, E = Y;
+                    ), F = i(L, M.props), Xa(F, M), F.return = E, E = F;
                     break e;
                   }
                   a(E, L);
@@ -3163,19 +3163,19 @@ Error generating stack: ` + n.message + `
                 } else t(E, L);
                 L = L.sibling;
               }
-              M.type === W ? (Y = u3(
+              M.type === W ? (F = u3(
                 M.props.children,
                 E.mode,
-                Y,
+                F,
                 M.key
-              ), Y.return = E, E = Y) : (Y = sn(
+              ), F.return = E, E = F) : (F = sn(
                 M.type,
                 M.key,
                 M.props,
                 null,
                 E.mode,
-                Y
-              ), Xa(Y, M), Y.return = E, E = Y);
+                F
+              ), Xa(F, M), F.return = E, E = F);
             }
             return d(E);
           case G:
@@ -3186,7 +3186,7 @@ Error generating stack: ` + n.message + `
                     a(
                       E,
                       L.sibling
-                    ), Y = i(L, M.children || []), Y.return = E, E = Y;
+                    ), F = i(L, M.children || []), F.return = E, E = F;
                     break e;
                   } else {
                     a(E, L);
@@ -3195,15 +3195,15 @@ Error generating stack: ` + n.message + `
                 else t(E, L);
                 L = L.sibling;
               }
-              Y = Fi(M, E.mode, Y), Y.return = E, E = Y;
+              F = Yi(M, E.mode, F), F.return = E, E = F;
             }
             return d(E);
           case j:
-            return M = p3(M), Ye(
+            return M = p3(M), Fe(
               E,
               L,
               M,
-              Y
+              F
             );
         }
         if (re(M))
@@ -3211,7 +3211,7 @@ Error generating stack: ` + n.message + `
             E,
             L,
             M,
-            Y
+            F
           );
         if (O(M)) {
           if (de = O(M), typeof de != "function") throw Error(o(150));
@@ -3219,41 +3219,41 @@ Error generating stack: ` + n.message + `
             E,
             L,
             M,
-            Y
+            F
           );
         }
         if (typeof M.then == "function")
-          return Ye(
+          return Fe(
             E,
             L,
             hn(M),
-            Y
+            F
           );
         if (M.$$typeof === te)
-          return Ye(
+          return Fe(
             E,
             L,
             on(E, M),
-            Y
+            F
           );
         mn(E, M);
       }
-      return typeof M == "string" && M !== "" || typeof M == "number" || typeof M == "bigint" ? (M = "" + M, L !== null && L.tag === 6 ? (a(E, L.sibling), Y = i(L, M), Y.return = E, E = Y) : (a(E, L), Y = Yi(M, E.mode, Y), Y.return = E, E = Y), d(E)) : a(E, L);
+      return typeof M == "string" && M !== "" || typeof M == "number" || typeof M == "bigint" ? (M = "" + M, L !== null && L.tag === 6 ? (a(E, L.sibling), F = i(L, M), F.return = E, E = F) : (a(E, L), F = Fi(M, E.mode, F), F.return = E, E = F), d(E)) : a(E, L);
     }
-    return function(E, L, M, Y) {
+    return function(E, L, M, F) {
       try {
         Va = 0;
-        var de = Ye(
+        var de = Fe(
           E,
           L,
           M,
-          Y
+          F
         );
         return $3 = null, de;
       } catch (ue) {
         if (ue === X3 || ue === dn) throw ue;
         var Te = l1(29, ue, null, E.mode);
-        return Te.lanes = Y, Te.return = E, Te;
+        return Te.lanes = F, Te.return = E, Te;
       } finally {
       }
     };
@@ -3348,7 +3348,7 @@ Error generating stack: ` + n.message + `
       do {
         var z = m.lane & -536870913, q = z !== m.lane;
         if (q ? (Ee & z) === z : (n & z) === z) {
-          z !== 0 && z === F3 && (sl = !0), Z !== null && (Z = Z.next = {
+          z !== 0 && z === Y3 && (sl = !0), Z !== null && (Z = Z.next = {
             lane: 0,
             tag: m.tag,
             payload: m.payload,
@@ -3358,11 +3358,11 @@ Error generating stack: ` + n.message + `
           e: {
             var ce = e, me = m;
             z = t;
-            var Ye = a;
+            var Fe = a;
             switch (me.tag) {
               case 1:
                 if (ce = me.payload, typeof ce == "function") {
-                  V = ce.call(Ye, V, z);
+                  V = ce.call(Fe, V, z);
                   break e;
                 }
                 V = ce;
@@ -3370,7 +3370,7 @@ Error generating stack: ` + n.message + `
               case 3:
                 ce.flags = ce.flags & -65537 | 128;
               case 0:
-                if (ce = me.payload, z = typeof ce == "function" ? ce.call(Ye, V, z) : ce, z == null) break e;
+                if (ce = me.payload, z = typeof ce == "function" ? ce.call(Fe, V, z) : ce, z == null) break e;
                 V = b({}, V, z);
                 break e;
               case 2:
@@ -3466,7 +3466,7 @@ Error generating stack: ` + n.message + `
     return !0;
   }
   function dl(e, t, a, n, i, s) {
-    return W1 = s, we = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, _.H = e === null || e.memoizedState === null ? F6 : El, y3 = !1, s = a(n, i), y3 = !1, J3 && (s = u6(
+    return W1 = s, we = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, _.H = e === null || e.memoizedState === null ? Y6 : El, y3 = !1, s = a(n, i), y3 = !1, J3 && (s = u6(
       t,
       a,
       n,
@@ -3492,7 +3492,7 @@ Error generating stack: ` + n.message + `
     } while (J3);
     return s;
   }
-  function Y7() {
+  function F7() {
     var e = _.H, t = e.useState()[0];
     return t = typeof t.then == "function" ? Ia(t) : t, e = e.useState()[0], (Qe !== null ? Qe.memoizedState : null) !== e && (we.flags |= 1024), t;
   }
@@ -3549,12 +3549,12 @@ Error generating stack: ` + n.message + `
   }
   function Ia(e) {
     var t = Wa;
-    return Wa += 1, W3 === null && (W3 = []), e = e6(W3, e, t), t = we, (ut === null ? t.memoizedState : ut.next) === null && (t = t.alternate, _.H = t === null || t.memoizedState === null ? F6 : El), e;
+    return Wa += 1, W3 === null && (W3 = []), e = e6(W3, e, t), t = we, (ut === null ? t.memoizedState : ut.next) === null && (t = t.alternate, _.H = t === null || t.memoizedState === null ? Y6 : El), e;
   }
   function bn(e) {
     if (e !== null && typeof e == "object") {
       if (typeof e.then == "function") return Ia(e);
-      if (e.$$typeof === te) return St(e);
+      if (e.$$typeof === te) return Et(e);
     }
     throw Error(o(438, String(e)));
   }
@@ -3610,9 +3610,9 @@ Error generating stack: ` + n.message + `
               hasEagerState: B.hasEagerState,
               eagerState: B.eagerState,
               next: null
-            }), V === F3 && (Z = !0);
+            }), V === Y3 && (Z = !0);
           else if ((W1 & z) === z) {
-            B = B.next, z === F3 && (Z = !0);
+            B = B.next, z === Y3 && (Z = !0);
             continue;
           } else
             V = {
@@ -3682,7 +3682,7 @@ Error generating stack: ` + n.message + `
           t
         ),
         null
-      ), Fe === null) throw Error(o(349));
+      ), Ye === null) throw Error(o(349));
       s || (W1 & 127) !== 0 || f6(n, t, a);
     }
     return a;
@@ -3717,11 +3717,11 @@ Error generating stack: ` + n.message + `
     if (typeof e == "function") {
       var a = e;
       if (e = a(), y3) {
-        Yt(!0);
+        Ft(!0);
         try {
           a();
         } finally {
-          Yt(!1);
+          Ft(!1);
         }
       }
     }
@@ -3740,7 +3740,7 @@ Error generating stack: ` + n.message + `
       typeof n == "function" ? n : I1
     );
   }
-  function F7(e, t, a, n, i) {
+  function Y7(e, t, a, n, i) {
     if (Ln(e)) throw Error(o(485));
     if (e = t.action, e !== null) {
       var s = {
@@ -3811,7 +3811,7 @@ Error generating stack: ` + n.message + `
   }
   function A6(e, t) {
     if (De) {
-      var a = Fe.formState;
+      var a = Ye.formState;
       if (a !== null) {
         e: {
           var n = we;
@@ -3866,7 +3866,7 @@ Error generating stack: ` + n.message + `
       dispatch: null,
       action: e,
       pending: null
-    }, n.queue = i, a = F7.bind(
+    }, n.queue = i, a = Y7.bind(
       null,
       we,
       i,
@@ -3996,11 +3996,11 @@ Error generating stack: ` + n.message + `
     if (t !== null && ul(t, n[1]))
       return n[0];
     if (n = e(), y3) {
-      Yt(!0);
+      Ft(!0);
       try {
         e();
       } finally {
-        Yt(!1);
+        Ft(!1);
       }
     }
     return a.memoizedState = [n, t], n;
@@ -4104,7 +4104,7 @@ Error generating stack: ` + n.message + `
     );
   }
   function Ll() {
-    return St(g0);
+    return Et(g0);
   }
   function H6() {
     return it().memoizedState;
@@ -4136,7 +4136,7 @@ Error generating stack: ` + n.message + `
       hasEagerState: !1,
       eagerState: null,
       next: null
-    }, Ln(e) ? G6(t, a) : (a = Qi(e, t, a, n), a !== null && (e1(a, e, n), Y6(a, t, n)));
+    }, Ln(e) ? G6(t, a) : (a = Qi(e, t, a, n), a !== null && (e1(a, e, n), F6(a, t, n)));
   }
   function Q6(e, t, a) {
     var n = u1();
@@ -4159,12 +4159,12 @@ Error generating stack: ` + n.message + `
         try {
           var d = t.lastRenderedState, m = s(d, a);
           if (i.hasEagerState = !0, i.eagerState = m, i1(m, d))
-            return nn(e, t, i, 0), Fe === null && an(), !1;
+            return nn(e, t, i, 0), Ye === null && an(), !1;
         } catch {
         } finally {
         }
       if (a = Qi(e, t, i, n), a !== null)
-        return e1(a, e, n), Y6(a, t, n), !0;
+        return e1(a, e, n), F6(a, t, n), !0;
     }
     return !1;
   }
@@ -4196,14 +4196,14 @@ Error generating stack: ` + n.message + `
     var a = e.pending;
     a === null ? t.next = t : (t.next = a.next, a.next = t), e.pending = t;
   }
-  function Y6(e, t, a) {
+  function F6(e, t, a) {
     if ((a & 4194048) !== 0) {
       var n = t.lanes;
       n &= e.pendingLanes, a |= n, t.lanes = a, n1(e, a);
     }
   }
   var e0 = {
-    readContext: St,
+    readContext: Et,
     use: bn,
     useCallback: Ie,
     useContext: Ie,
@@ -4228,8 +4228,8 @@ Error generating stack: ` + n.message + `
     useCacheRefresh: Ie
   };
   e0.useEffectEvent = Ie;
-  var F6 = {
-    readContext: St,
+  var Y6 = {
+    readContext: Et,
     use: bn,
     useCallback: function(e, t) {
       return Ht().memoizedState = [
@@ -4237,7 +4237,7 @@ Error generating stack: ` + n.message + `
         t === void 0 ? null : t
       ], e;
     },
-    useContext: St,
+    useContext: Et,
     useEffect: D6,
     useImperativeHandle: function(e, t, a) {
       a = a != null ? a.concat([e]) : null, wn(
@@ -4258,11 +4258,11 @@ Error generating stack: ` + n.message + `
       t = t === void 0 ? null : t;
       var n = e();
       if (y3) {
-        Yt(!0);
+        Ft(!0);
         try {
           e();
         } finally {
-          Yt(!1);
+          Ft(!1);
         }
       }
       return a.memoizedState = [n, t], n;
@@ -4272,11 +4272,11 @@ Error generating stack: ` + n.message + `
       if (a !== void 0) {
         var i = a(t);
         if (y3) {
-          Yt(!0);
+          Ft(!0);
           try {
             a(t);
           } finally {
-            Yt(!1);
+            Ft(!1);
           }
         }
       } else i = t;
@@ -4323,7 +4323,7 @@ Error generating stack: ` + n.message + `
           throw Error(o(407));
         a = a();
       } else {
-        if (a = t(), Fe === null)
+        if (a = t(), Ye === null)
           throw Error(o(349));
         (Ee & 127) !== 0 || f6(n, t, a);
       }
@@ -4345,10 +4345,10 @@ Error generating stack: ` + n.message + `
       ), a;
     },
     useId: function() {
-      var e = Ht(), t = Fe.identifierPrefix;
+      var e = Ht(), t = Ye.identifierPrefix;
       if (De) {
         var a = _1, n = T1;
-        a = (n & ~(1 << 32 - kt(n) - 1)).toString(32) + a, t = "_" + t + "R_" + a, a = yn++, 0 < a && (t += "H" + a.toString(32)), t += "_";
+        a = (n & ~(1 << 32 - At(n) - 1)).toString(32) + a, t = "_" + t + "R_" + a, a = yn++, 0 < a && (t += "H" + a.toString(32)), t += "_";
       } else
         a = G7++, t = "_" + t + "r_" + a.toString(32) + "_";
       return e.memoizedState = t;
@@ -4389,10 +4389,10 @@ Error generating stack: ` + n.message + `
       };
     }
   }, El = {
-    readContext: St,
+    readContext: Et,
     use: bn,
     useCallback: z6,
-    useContext: St,
+    useContext: Et,
     useEffect: bl,
     useImperativeHandle: _6,
     useInsertionEffect: M6,
@@ -4434,10 +4434,10 @@ Error generating stack: ` + n.message + `
   };
   El.useEffectEvent = k6;
   var V6 = {
-    readContext: St,
+    readContext: Et,
     use: bn,
     useCallback: z6,
-    useContext: St,
+    useContext: Et,
     useEffect: bl,
     useImperativeHandle: _6,
     useInsertionEffect: M6,
@@ -4579,7 +4579,7 @@ Error generating stack: ` + n.message + `
   }
   function W7(e, t, a, n, i) {
     if (a.flags |= 32768, n !== null && typeof n == "object" && typeof n.then == "function") {
-      if (t = a.alternate, t !== null && Y3(
+      if (t = a.alternate, t !== null && F3(
         t,
         a,
         i,
@@ -4631,7 +4631,7 @@ Error generating stack: ` + n.message + `
     return !1;
   }
   var Ml = Error(o(461)), dt = !1;
-  function Et(e, t, a, n) {
+  function jt(e, t, a, n) {
     t.child = e === null ? i6(t, null, a, n) : v3(
       t,
       e.child,
@@ -4654,7 +4654,7 @@ Error generating stack: ` + n.message + `
       d,
       s,
       i
-    ), m = fl(), e !== null && !dt ? (hl(e, t, i), P1(e, t, i)) : (De && m && Vi(t), t.flags |= 1, Et(e, t, n, i), t.child);
+    ), m = fl(), e !== null && !dt ? (hl(e, t, i), P1(e, t, i)) : (De && m && Vi(t), t.flags |= 1, jt(e, t, n, i), t.child);
   }
   function a5(e, t, a, n, i) {
     if (e === null) {
@@ -4735,7 +4735,7 @@ Error generating stack: ` + n.message + `
         );
     } else
       s !== null ? (un(t, s.cachePool), c6(t, s), _2(), t.memoizedState = null) : (e !== null && un(t, null), cl(), _2());
-    return Et(e, t, i, a), t.child;
+    return jt(e, t, i, a), t.child;
   }
   function t0(e, t) {
     return e !== null && e.tag === 22 || t.stateNode !== null || (t.stateNode = {
@@ -4750,7 +4750,7 @@ Error generating stack: ` + n.message + `
     return s = s === null ? null : { parent: ot._currentValue, pool: s }, t.memoizedState = {
       baseLanes: a,
       cachePool: s
-    }, e !== null && un(t, null), cl(), r6(t), e !== null && Y3(e, t, n, !0), t.childLanes = i, null;
+    }, e !== null && un(t, null), cl(), r6(t), e !== null && F3(e, t, n, !0), t.childLanes = i, null;
   }
   function En(e, t) {
     return t = Dn(
@@ -4775,7 +4775,7 @@ Error generating stack: ` + n.message + `
           treeContext: S2 !== null ? { id: T1, overflow: _1 } : null,
           retryLane: 536870912,
           hydrationErrors: null
-        }, a = G4(e), a.return = t, t.child = a, Lt = t, Xe = null)) : e = null, e === null) throw j2(t);
+        }, a = G4(e), a.return = t, t.child = a, St = t, Xe = null)) : e = null, e === null) throw j2(t);
         return t.lanes = 536870912, null;
       }
       return En(t, n);
@@ -4793,8 +4793,8 @@ Error generating stack: ` + n.message + `
         else if (t.memoizedState !== null)
           t.child = e.child, t.flags |= 128, t = null;
         else throw Error(o(558));
-      else if (dt || Y3(e, t, a, !1), i = (a & e.childLanes) !== 0, dt || i) {
-        if (n = Fe, n !== null && (d = g2(n, a), d !== 0 && d !== s.retryLane))
+      else if (dt || F3(e, t, a, !1), i = (a & e.childLanes) !== 0, dt || i) {
+        if (n = Ye, n !== null && (d = g2(n, a), d !== 0 && d !== s.retryLane))
           throw s.retryLane = d, o3(e, d), e1(n, e, d), Ml;
         On(), t = s5(
           e,
@@ -4802,7 +4802,7 @@ Error generating stack: ` + n.message + `
           a
         );
       } else
-        e = s.treeContext, Xe = y1(d.nextSibling), Lt = t, De = !0, E2 = null, g1 = !1, e !== null && V4(t, e), t = En(t, n), t.flags |= 4096;
+        e = s.treeContext, Xe = y1(d.nextSibling), St = t, De = !0, E2 = null, g1 = !1, e !== null && V4(t, e), t = En(t, n), t.flags |= 4096;
       return t;
     }
     return e = X1(e.child, {
@@ -4828,7 +4828,7 @@ Error generating stack: ` + n.message + `
       n,
       void 0,
       i
-    ), n = fl(), e !== null && !dt ? (hl(e, t, i), P1(e, t, i)) : (De && n && Vi(t), t.flags |= 1, Et(e, t, a, i), t.child);
+    ), n = fl(), e !== null && !dt ? (hl(e, t, i), P1(e, t, i)) : (De && n && Vi(t), t.flags |= 1, jt(e, t, a, i), t.child);
   }
   function c5(e, t, a, n, i, s) {
     return h3(t), t.updateQueue = null, a = u6(
@@ -4836,12 +4836,12 @@ Error generating stack: ` + n.message + `
       n,
       a,
       i
-    ), o6(e), n = fl(), e !== null && !dt ? (hl(e, t, s), P1(e, t, s)) : (De && n && Vi(t), t.flags |= 1, Et(e, t, a, s), t.child);
+    ), o6(e), n = fl(), e !== null && !dt ? (hl(e, t, s), P1(e, t, s)) : (De && n && Vi(t), t.flags |= 1, jt(e, t, a, s), t.child);
   }
   function r5(e, t, a, n, i) {
     if (h3(t), t.stateNode === null) {
       var s = H3, d = a.contextType;
-      typeof d == "object" && d !== null && (s = St(d)), s = new a(n, s), t.memoizedState = s.state !== null && s.state !== void 0 ? s.state : null, s.updater = Dl, t.stateNode = s, s._reactInternals = t, s = t.stateNode, s.props = n, s.state = t.memoizedState, s.refs = {}, nl(t), d = a.contextType, s.context = typeof d == "object" && d !== null ? St(d) : H3, s.state = t.memoizedState, d = a.getDerivedStateFromProps, typeof d == "function" && (jl(
+      typeof d == "object" && d !== null && (s = Et(d)), s = new a(n, s), t.memoizedState = s.state !== null && s.state !== void 0 ? s.state : null, s.updater = Dl, t.stateNode = s, s._reactInternals = t, s = t.stateNode, s.props = n, s.state = t.memoizedState, s.refs = {}, nl(t), d = a.contextType, s.context = typeof d == "object" && d !== null ? Et(d) : H3, s.state = t.memoizedState, d = a.getDerivedStateFromProps, typeof d == "function" && (jl(
         t,
         a,
         d,
@@ -4852,7 +4852,7 @@ Error generating stack: ` + n.message + `
       var m = t.memoizedProps, x = C3(a, m);
       s.props = x;
       var B = s.context, Z = a.contextType;
-      d = H3, typeof Z == "object" && Z !== null && (d = St(Z));
+      d = H3, typeof Z == "object" && Z !== null && (d = Et(Z));
       var V = a.getDerivedStateFromProps;
       Z = typeof V == "function" || typeof s.getSnapshotBeforeUpdate == "function", m = t.pendingProps !== m, Z || typeof s.UNSAFE_componentWillReceiveProps != "function" && typeof s.componentWillReceiveProps != "function" || (m || B !== d) && $6(
         t,
@@ -4876,7 +4876,7 @@ Error generating stack: ` + n.message + `
         d
       )) ? (Z || typeof s.UNSAFE_componentWillMount != "function" && typeof s.componentWillMount != "function" || (typeof s.componentWillMount == "function" && s.componentWillMount(), typeof s.UNSAFE_componentWillMount == "function" && s.UNSAFE_componentWillMount()), typeof s.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof s.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = n, t.memoizedState = B), s.props = n, s.state = B, s.context = d, n = x) : (typeof s.componentDidMount == "function" && (t.flags |= 4194308), n = !1);
     } else {
-      s = t.stateNode, il(e, t), d = t.memoizedProps, Z = C3(a, d), s.props = Z, V = t.pendingProps, z = s.context, B = a.contextType, x = H3, typeof B == "object" && B !== null && (x = St(B)), m = a.getDerivedStateFromProps, (B = typeof m == "function" || typeof s.getSnapshotBeforeUpdate == "function") || typeof s.UNSAFE_componentWillReceiveProps != "function" && typeof s.componentWillReceiveProps != "function" || (d !== V || z !== x) && $6(
+      s = t.stateNode, il(e, t), d = t.memoizedProps, Z = C3(a, d), s.props = Z, V = t.pendingProps, z = s.context, B = a.contextType, x = H3, typeof B == "object" && B !== null && (x = Et(B)), m = a.getDerivedStateFromProps, (B = typeof m == "function" || typeof s.getSnapshotBeforeUpdate == "function") || typeof s.UNSAFE_componentWillReceiveProps != "function" && typeof s.componentWillReceiveProps != "function" || (d !== V || z !== x) && $6(
         t,
         s,
         n,
@@ -4912,14 +4912,14 @@ Error generating stack: ` + n.message + `
       null,
       a,
       i
-    )) : Et(e, t, a, i), t.memoizedState = s.state, e = t.child) : e = P1(
+    )) : jt(e, t, a, i), t.memoizedState = s.state, e = t.child) : e = P1(
       e,
       t,
       i
     ), e;
   }
   function o5(e, t, a, n) {
-    return d3(), t.flags |= 256, Et(e, t, a, n), t.child;
+    return d3(), t.flags |= 256, jt(e, t, a, n), t.child;
   }
   var Tl = {
     dehydrated: null,
@@ -4945,7 +4945,7 @@ Error generating stack: ` + n.message + `
           treeContext: S2 !== null ? { id: T1, overflow: _1 } : null,
           retryLane: 536870912,
           hydrationErrors: null
-        }, a = G4(e), a.return = t, t.child = a, Lt = t, Xe = null)) : e = null, e === null) throw j2(t);
+        }, a = G4(e), a.return = t, t.child = a, St = t, Xe = null)) : e = null, e === null) throw j2(t);
         return gs(e) ? t.lanes = 32 : t.lanes = 536870912, null;
       }
       var m = n.children;
@@ -4995,8 +4995,8 @@ Error generating stack: ` + n.message + `
           t,
           a
         );
-      } else if (dt || Y3(e, t, a, !1), d = (a & e.childLanes) !== 0, dt || d) {
-        if (d = Fe, d !== null && (n = g2(d, a), n !== 0 && n !== x.retryLane))
+      } else if (dt || F3(e, t, a, !1), d = (a & e.childLanes) !== 0, dt || d) {
+        if (d = Ye, d !== null && (n = g2(d, a), n !== 0 && n !== x.retryLane))
           throw x.retryLane = n, o3(e, n), e1(d, e, n), Ml;
         ps(m) || On(), t = Rl(
           e,
@@ -5006,7 +5006,7 @@ Error generating stack: ` + n.message + `
       } else
         ps(m) ? (t.flags |= 192, t.child = e.child, t = null) : (e = x.treeContext, Xe = y1(
           m.nextSibling
-        ), Lt = t, De = !0, E2 = null, g1 = !1, e !== null && V4(t, e), t = Nl(
+        ), St = t, De = !0, E2 = null, g1 = !1, e !== null && V4(t, e), t = Nl(
           t,
           n.children
         ), t.flags |= 4096);
@@ -5071,7 +5071,7 @@ Error generating stack: ` + n.message + `
     var n = t.pendingProps, i = n.revealOrder, s = n.tail;
     n = n.children;
     var d = nt.current, m = (d & 2) !== 0;
-    if (m ? (d = d & 1 | 2, t.flags |= 128) : d &= 1, ie(nt, d), Et(e, t, n, a), n = De ? Qa : 0, !m && e !== null && (e.flags & 128) !== 0)
+    if (m ? (d = d & 1 | 2, t.flags |= 128) : d &= 1, ie(nt, d), jt(e, t, n, a), n = De ? Qa : 0, !m && e !== null && (e.flags & 128) !== 0)
       e: for (e = t.child; e !== null; ) {
         if (e.tag === 13)
           e.memoizedState !== null && d5(e, a, t);
@@ -5138,7 +5138,7 @@ Error generating stack: ` + n.message + `
   function P1(e, t, a) {
     if (e !== null && (t.dependencies = e.dependencies), R2 |= t.lanes, (a & t.childLanes) === 0)
       if (e !== null) {
-        if (Y3(
+        if (F3(
           e,
           t,
           a,
@@ -5193,7 +5193,7 @@ Error generating stack: ` + n.message + `
         break;
       case 19:
         var i = (e.flags & 128) !== 0;
-        if (n = (a & t.childLanes) !== 0, n || (Y3(
+        if (n = (a & t.childLanes) !== 0, n || (F3(
           e,
           t,
           a,
@@ -5235,7 +5235,7 @@ Error generating stack: ` + n.message + `
         dt = (e.flags & 131072) !== 0;
       }
     else
-      dt = !1, De && (t.flags & 1048576) !== 0 && F4(t, Qa, t.index);
+      dt = !1, De && (t.flags & 1048576) !== 0 && Y4(t, Qa, t.index);
     switch (t.lanes = 0, t.tag) {
       case 16:
         e: {
@@ -5347,7 +5347,7 @@ Error generating stack: ` + n.message + `
                 default:
                   e = e.nodeName === "HTML" ? e.ownerDocument.body : e;
               }
-              for (Xe = y1(e.firstChild), Lt = t, De = !0, E2 = null, g1 = !0, a = i6(
+              for (Xe = y1(e.firstChild), St = t, De = !0, E2 = null, g1 = !0, a = i6(
                 t,
                 null,
                 n,
@@ -5364,7 +5364,7 @@ Error generating stack: ` + n.message + `
               );
               break e;
             }
-            Et(e, t, n, a);
+            jt(e, t, n, a);
           }
           t = t.child;
         }
@@ -5375,9 +5375,9 @@ Error generating stack: ` + n.message + `
           null,
           t.pendingProps,
           null
-        )) ? t.memoizedState = a : De || (a = t.type, e = t.pendingProps, n = Yn(
+        )) ? t.memoizedState = a : De || (a = t.type, e = t.pendingProps, n = Fn(
           ye.current
-        ).createElement(a), n[xe] = t, n[Bt] = e, jt(n, a, e), rt(n), t.stateNode = n) : t.memoizedState = L8(
+        ).createElement(a), n[xe] = t, n[Bt] = e, Dt(n, a, e), rt(n), t.stateNode = n) : t.memoizedState = L8(
           t.type,
           e.memoizedProps,
           t.pendingProps,
@@ -5388,7 +5388,7 @@ Error generating stack: ` + n.message + `
           t.type,
           t.pendingProps,
           ye.current
-        ), Lt = t, g1 = !0, i = Xe, Z2(t.type) ? (vs = i, Xe = y1(n.firstChild)) : Xe = i), Et(
+        ), St = t, g1 = !0, i = Xe, Z2(t.type) ? (vs = i, Xe = y1(n.firstChild)) : Xe = i), jt(
           e,
           t,
           t.pendingProps.children,
@@ -5400,20 +5400,20 @@ Error generating stack: ` + n.message + `
           t.type,
           t.pendingProps,
           g1
-        ), n !== null ? (t.stateNode = n, Lt = t, Xe = y1(n.firstChild), g1 = !1, i = !0) : i = !1), i || j2(t)), f2(t), i = t.type, s = t.pendingProps, d = e !== null ? e.memoizedProps : null, n = s.children, fs(i, s) ? n = null : d !== null && fs(i, d) && (t.flags |= 32), t.memoizedState !== null && (i = dl(
+        ), n !== null ? (t.stateNode = n, St = t, Xe = y1(n.firstChild), g1 = !1, i = !0) : i = !1), i || j2(t)), f2(t), i = t.type, s = t.pendingProps, d = e !== null ? e.memoizedProps : null, n = s.children, fs(i, s) ? n = null : d !== null && fs(i, d) && (t.flags |= 32), t.memoizedState !== null && (i = dl(
           e,
           t,
-          Y7,
+          F7,
           null,
           null,
           a
-        ), g0._currentValue = i), jn(e, t), Et(e, t, n, a), t.child;
+        ), g0._currentValue = i), jn(e, t), jt(e, t, n, a), t.child;
       case 6:
         return e === null && De && ((e = a = Xe) && (a = Mc(
           a,
           t.pendingProps,
           g1
-        ), a !== null ? (t.stateNode = a, Lt = t, Xe = null, e = !0) : e = !1), e || j2(t)), null;
+        ), a !== null ? (t.stateNode = a, St = t, Xe = null, e = !0) : e = !1), e || j2(t)), null;
       case 13:
         return u5(e, t, a);
       case 4:
@@ -5425,7 +5425,7 @@ Error generating stack: ` + n.message + `
           null,
           n,
           a
-        ) : Et(e, t, n, a), t.child;
+        ) : jt(e, t, n, a), t.child;
       case 11:
         return t5(
           e,
@@ -5435,30 +5435,30 @@ Error generating stack: ` + n.message + `
           a
         );
       case 7:
-        return Et(
+        return jt(
           e,
           t,
           t.pendingProps,
           a
         ), t.child;
       case 8:
-        return Et(
+        return jt(
           e,
           t,
           t.pendingProps.children,
           a
         ), t.child;
       case 12:
-        return Et(
+        return jt(
           e,
           t,
           t.pendingProps.children,
           a
         ), t.child;
       case 10:
-        return n = t.pendingProps, D2(t, t.type, n.value), Et(e, t, n.children, a), t.child;
+        return n = t.pendingProps, D2(t, t.type, n.value), jt(e, t, n.children, a), t.child;
       case 9:
-        return i = t.type._context, n = t.pendingProps.children, h3(t), i = St(i), n = n(i), t.flags |= 1, Et(e, t, n, a), t.child;
+        return i = t.type._context, n = t.pendingProps.children, h3(t), i = Et(i), n = n(i), t.flags |= 1, jt(e, t, n, a), t.child;
       case 14:
         return a5(
           e,
@@ -5487,12 +5487,12 @@ Error generating stack: ` + n.message + `
           t.pendingProps
         );
       case 24:
-        return h3(t), n = St(ot), e === null ? (i = tl(), i === null && (i = Fe, s = Pi(), i.pooledCache = s, s.refCount++, s !== null && (i.pooledCacheLanes |= a), i = s), t.memoizedState = { parent: n, cache: i }, nl(t), D2(t, ot, i)) : ((e.lanes & a) !== 0 && (il(e, t), Ja(t, null, null, a), Ka()), i = e.memoizedState, s = t.memoizedState, i.parent !== n ? (i = { parent: n, cache: n }, t.memoizedState = i, t.lanes === 0 && (t.memoizedState = t.updateQueue.baseState = i), D2(t, ot, n)) : (n = s.cache, D2(t, ot, n), n !== i.cache && Ii(
+        return h3(t), n = Et(ot), e === null ? (i = tl(), i === null && (i = Ye, s = Pi(), i.pooledCache = s, s.refCount++, s !== null && (i.pooledCacheLanes |= a), i = s), t.memoizedState = { parent: n, cache: i }, nl(t), D2(t, ot, i)) : ((e.lanes & a) !== 0 && (il(e, t), Ja(t, null, null, a), Ka()), i = e.memoizedState, s = t.memoizedState, i.parent !== n ? (i = { parent: n, cache: n }, t.memoizedState = i, t.lanes === 0 && (t.memoizedState = t.updateQueue.baseState = i), D2(t, ot, n)) : (n = s.cache, D2(t, ot, n), n !== i.cache && Ii(
           t,
           [ot],
           a,
           !0
-        ))), Et(
+        ))), jt(
           e,
           t,
           t.pendingProps.children,
@@ -5524,7 +5524,7 @@ Error generating stack: ` + n.message + `
         throw g3 = fn, al;
   }
   function kn(e, t) {
-    t !== null && (e.flags |= 4), e.flags & 16384 && (t = e.tag !== 22 ? Y1() : 536870912, e.lanes |= t, aa |= t);
+    t !== null && (e.flags |= 4), e.flags & 16384 && (t = e.tag !== 22 ? F1() : 536870912, e.lanes |= t, aa |= t);
   }
   function a0(e, t) {
     if (!De)
@@ -5608,7 +5608,7 @@ Error generating stack: ` + n.message + `
           if (s = le.current, G3(t))
             X4(t);
           else {
-            var d = Yn(
+            var d = Fn(
               ye.current
             );
             switch (s) {
@@ -5669,7 +5669,7 @@ Error generating stack: ` + n.message + `
               d.sibling.return = d.return, d = d.sibling;
             }
             t.stateNode = s;
-            e: switch (jt(s, i, n), i) {
+            e: switch (Dt(s, i, n), i) {
               case "button":
               case "input":
               case "select":
@@ -5699,7 +5699,7 @@ Error generating stack: ` + n.message + `
           if (typeof n != "string" && t.stateNode === null)
             throw Error(o(166));
           if (e = ye.current, G3(t)) {
-            if (e = t.stateNode, a = t.memoizedProps, n = null, i = Lt, i !== null)
+            if (e = t.stateNode, a = t.memoizedProps, n = null, i = St, i !== null)
               switch (i.tag) {
                 case 27:
                 case 5:
@@ -5707,7 +5707,7 @@ Error generating stack: ` + n.message + `
               }
             e[xe] = t, e = !!(e.nodeValue === a || n !== null && n.suppressHydrationWarning === !0 || u8(e.nodeValue, a)), e || j2(t, !0);
           } else
-            e = Yn(e).createTextNode(
+            e = Fn(e).createTextNode(
               n
             ), e[xe] = t, t.stateNode = e;
         }
@@ -6042,7 +6042,7 @@ Error generating stack: ` + n.message + `
     try {
       for (var n = e.type, i = t.attributes; i.length; )
         t.removeAttributeNode(i[0]);
-      jt(t, n, a), t[xe] = e, t[Bt] = a;
+      Dt(t, n, a), t[xe] = e, t[Bt] = a;
     } catch (s) {
       Ze(e, e.return, s);
     }
@@ -6459,7 +6459,7 @@ Error generating stack: ` + n.message + `
                       s = i.getElementsByTagName("title")[0], (!s || s[y2] || s[xe] || s.namespaceURI === "http://www.w3.org/2000/svg" || s.hasAttribute("itemprop")) && (s = i.createElement(n), i.head.insertBefore(
                         s,
                         i.querySelector("head > title")
-                      )), jt(s, n, a), s[xe] = e, rt(s), n = s;
+                      )), Dt(s, n, a), s[xe] = e, rt(s), n = s;
                       break e;
                     case "link":
                       var d = j8(
@@ -6474,7 +6474,7 @@ Error generating stack: ` + n.message + `
                             break t;
                           }
                       }
-                      s = i.createElement(n), jt(s, n, a), i.head.appendChild(s);
+                      s = i.createElement(n), Dt(s, n, a), i.head.appendChild(s);
                       break;
                     case "meta":
                       if (d = j8(
@@ -6488,7 +6488,7 @@ Error generating stack: ` + n.message + `
                             break t;
                           }
                       }
-                      s = i.createElement(n), jt(s, n, a), i.head.appendChild(s);
+                      s = i.createElement(n), Dt(s, n, a), i.head.appendChild(s);
                       break;
                     default:
                       throw Error(o(468, n));
@@ -6559,7 +6559,7 @@ Error generating stack: ` + n.message + `
         }
         break;
       case 3:
-        if (Xn = null, i = E1, E1 = Fn(t.containerInfo), Wt(t, e), E1 = i, It(e), n & 4 && a !== null && a.memoizedState.isDehydrated)
+        if (Xn = null, i = E1, E1 = Yn(t.containerInfo), Wt(t, e), E1 = i, It(e), n & 4 && a !== null && a.memoizedState.isDehydrated)
           try {
             ua(t.containerInfo);
           } catch (ce) {
@@ -6568,7 +6568,7 @@ Error generating stack: ` + n.message + `
         Gl && (Gl = !1, D5(e));
         break;
       case 4:
-        n = E1, E1 = Fn(
+        n = E1, E1 = Yn(
           e.stateNode.containerInfo
         ), Wt(t, e), It(e), E1 = n;
         break;
@@ -6822,12 +6822,12 @@ Error generating stack: ` + n.message + `
       t = t.sibling;
     }
   }
-  function Yl(e, t) {
-    var a = null;
-    e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (a = e.memoizedState.cachePool.pool), e = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (e = t.memoizedState.cachePool.pool), e !== a && (e != null && e.refCount++, a != null && Ya(a));
-  }
   function Fl(e, t) {
-    e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && Ya(e));
+    var a = null;
+    e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (a = e.memoizedState.cachePool.pool), e = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (e = t.memoizedState.cachePool.pool), e !== a && (e != null && e.refCount++, a != null && Fa(a));
+  }
+  function Yl(e, t) {
+    e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && Fa(e));
   }
   function j1(e, t, a, n) {
     if (t.subtreeFlags & 10256)
@@ -6866,7 +6866,7 @@ Error generating stack: ` + n.message + `
           t,
           a,
           n
-        ), i & 2048 && (e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && Ya(e)));
+        ), i & 2048 && (e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && Fa(e)));
         break;
       case 12:
         if (i & 2048) {
@@ -6930,7 +6930,7 @@ Error generating stack: ` + n.message + `
           a,
           n,
           (t.subtreeFlags & 10256) !== 0 || !1
-        )), i & 2048 && Yl(d, t);
+        )), i & 2048 && Fl(d, t);
         break;
       case 24:
         j1(
@@ -6938,7 +6938,7 @@ Error generating stack: ` + n.message + `
           t,
           a,
           n
-        ), i & 2048 && Fl(t.alternate, t);
+        ), i & 2048 && Yl(t.alternate, t);
         break;
       default:
         j1(
@@ -6983,7 +6983,7 @@ Error generating stack: ` + n.message + `
             m,
             x,
             i
-          )), i && B & 2048 && Yl(
+          )), i && B & 2048 && Fl(
             d.alternate,
             d
           );
@@ -6995,7 +6995,7 @@ Error generating stack: ` + n.message + `
             m,
             x,
             i
-          ), i && B & 2048 && Fl(d.alternate, d);
+          ), i && B & 2048 && Yl(d.alternate, d);
           break;
         default:
           P3(
@@ -7015,13 +7015,13 @@ Error generating stack: ` + n.message + `
         var a = e, n = t, i = n.flags;
         switch (n.tag) {
           case 22:
-            l0(a, n), i & 2048 && Yl(
+            l0(a, n), i & 2048 && Fl(
               n.alternate,
               n
             );
             break;
           case 24:
-            l0(a, n), i & 2048 && Fl(n.alternate, n);
+            l0(a, n), i & 2048 && Yl(n.alternate, n);
             break;
           default:
             l0(a, n);
@@ -7063,7 +7063,7 @@ Error generating stack: ` + n.message + `
       case 3:
       case 4:
         var n = E1;
-        E1 = Fn(e.stateNode.containerInfo), ea(
+        E1 = Yn(e.stateNode.containerInfo), ea(
           e,
           t,
           a
@@ -7181,7 +7181,7 @@ Error generating stack: ` + n.message + `
           }
           break;
         case 24:
-          Ya(a.memoizedState.cache);
+          Fa(a.memoizedState.cache);
       }
       if (n = a.child, n !== null) n.return = a, bt = n;
       else
@@ -7202,13 +7202,13 @@ Error generating stack: ` + n.message + `
   }
   var ic = {
     getCacheForType: function(e) {
-      var t = St(ot), a = t.data.get(e);
+      var t = Et(ot), a = t.data.get(e);
       return a === void 0 && (a = e(), t.data.set(e, a)), a;
     },
     cacheSignal: function() {
-      return St(ot).controller.signal;
+      return Et(ot).controller.signal;
     }
-  }, lc = typeof WeakMap == "function" ? WeakMap : Map, Ne = 0, Fe = null, Le = null, Ee = 0, He = 0, r1 = null, N2 = !1, ta = !1, Vl = !1, l2 = 0, Pe = 0, R2 = 0, x3 = 0, Xl = 0, o1 = 0, aa = 0, r0 = null, Pt = null, $l = !1, _n = 0, z5 = 0, zn = 1 / 0, Nn = null, O2 = null, mt = 0, U2 = null, na = null, s2 = 0, Kl = 0, Jl = null, N5 = null, o0 = 0, Wl = null;
+  }, lc = typeof WeakMap == "function" ? WeakMap : Map, Ne = 0, Ye = null, Le = null, Ee = 0, He = 0, r1 = null, N2 = !1, ta = !1, Vl = !1, l2 = 0, Pe = 0, R2 = 0, x3 = 0, Xl = 0, o1 = 0, aa = 0, r0 = null, Pt = null, $l = !1, _n = 0, z5 = 0, zn = 1 / 0, Nn = null, O2 = null, mt = 0, U2 = null, na = null, s2 = 0, Kl = 0, Jl = null, N5 = null, o0 = 0, Wl = null;
   function u1() {
     return (Ne & 2) !== 0 && Ee !== 0 ? Ee & -Ee : _.T !== null ? ns() : T3();
   }
@@ -7221,12 +7221,12 @@ Error generating stack: ` + n.message + `
     return e = s1.current, e !== null && (e.flags |= 32), o1;
   }
   function e1(e, t, a) {
-    (e === Fe && (He === 2 || He === 9) || e.cancelPendingCommit !== null) && (ia(e, 0), q2(
+    (e === Ye && (He === 2 || He === 9) || e.cancelPendingCommit !== null) && (ia(e, 0), q2(
       e,
       Ee,
       o1,
       !1
-    )), e3(e, a), ((Ne & 2) === 0 || e !== Fe) && (e === Fe && ((Ne & 2) === 0 && (x3 |= a), Pe === 4 && q2(
+    )), e3(e, a), ((Ne & 2) === 0 || e !== Ye) && (e === Ye && ((Ne & 2) === 0 && (x3 |= a), Pe === 4 && q2(
       e,
       Ee,
       o1,
@@ -7371,7 +7371,7 @@ Error generating stack: ` + n.message + `
         V
       );
       var ce = (s & 62914560) === s ? _n - tt() : (s & 4194048) === s ? z5 - tt() : 0;
-      if (ce = Yc(
+      if (ce = Fc(
         V,
         ce
       ), ce !== null) {
@@ -7438,7 +7438,7 @@ Error generating stack: ` + n.message + `
   function q2(e, t, a, n) {
     t &= ~Xl, t &= ~x3, e.suspendedLanes |= t, e.pingedLanes &= ~t, n && (e.warmLanes |= t), n = e.expirationTimes;
     for (var i = t; 0 < i; ) {
-      var s = 31 - kt(i), d = 1 << s;
+      var s = 31 - At(i), d = 1 << s;
       n[s] = -1, i &= ~d;
     }
     a !== 0 && G0(e, a, t);
@@ -7459,11 +7459,11 @@ Error generating stack: ` + n.message + `
   }
   function ia(e, t) {
     var a = e.timeoutHandle;
-    a !== -1 && (e.timeoutHandle = -1, Ec(a)), a = e.cancelPendingCommit, a !== null && (e.cancelPendingCommit = null, a()), s2 = 0, Il(), Fe = e, Le = a = X1(e.current, null), Ee = t, He = 0, r1 = null, N2 = !1, ta = p2(e, t), Vl = !1, aa = o1 = Xl = x3 = R2 = Pe = 0, Pt = r0 = null, $l = !1, (t & 8) !== 0 && (t |= t & 32);
+    a !== -1 && (e.timeoutHandle = -1, Ec(a)), a = e.cancelPendingCommit, a !== null && (e.cancelPendingCommit = null, a()), s2 = 0, Il(), Ye = e, Le = a = X1(e.current, null), Ee = t, He = 0, r1 = null, N2 = !1, ta = p2(e, t), Vl = !1, aa = o1 = Xl = x3 = R2 = Pe = 0, Pt = r0 = null, $l = !1, (t & 8) !== 0 && (t |= t & 32);
     var n = e.entangledLanes;
     if (n !== 0)
       for (e = e.entanglements, n &= t; 0 < n; ) {
-        var i = 31 - kt(n), s = 1 << i;
+        var i = 31 - At(n), s = 1 << i;
         t |= e[i], n &= ~s;
       }
     return l2 = t, an(), a;
@@ -7487,8 +7487,8 @@ Error generating stack: ` + n.message + `
     return _.A = ic, e;
   }
   function On() {
-    Pe = 4, N2 || (Ee & 4194048) !== Ee && s1.current !== null || (ta = !0), (R2 & 134217727) === 0 && (x3 & 134217727) === 0 || Fe === null || q2(
-      Fe,
+    Pe = 4, N2 || (Ee & 4194048) !== Ee && s1.current !== null || (ta = !0), (R2 & 134217727) === 0 && (x3 & 134217727) === 0 || Ye === null || q2(
+      Ye,
       Ee,
       o1,
       !1
@@ -7498,7 +7498,7 @@ Error generating stack: ` + n.message + `
     var n = Ne;
     Ne |= 2;
     var i = Z5(), s = Q5();
-    (Fe !== e || Ee !== t) && (Nn = null, ia(e, t)), t = !1;
+    (Ye !== e || Ee !== t) && (Nn = null, ia(e, t)), t = !1;
     var d = Pe;
     e: do
       try {
@@ -7529,7 +7529,7 @@ Error generating stack: ` + n.message + `
         q5(e, Z);
       }
     while (!0);
-    return t && e.shellSuspendCounter++, K1 = f3 = null, Ne = n, _.H = i, _.A = s, Le === null && (Fe = null, Ee = 0, an()), d;
+    return t && e.shellSuspendCounter++, K1 = f3 = null, Ne = n, _.H = i, _.A = s, Le === null && (Ye = null, Ee = 0, an()), d;
   }
   function cc() {
     for (; Le !== null; ) G5(Le);
@@ -7538,7 +7538,7 @@ Error generating stack: ` + n.message + `
     var a = Ne;
     Ne |= 2;
     var n = Z5(), i = Q5();
-    Fe !== e || Ee !== t ? (Nn = null, zn = tt() + 500, ia(e, t)) : ta = p2(
+    Ye !== e || Ee !== t ? (Nn = null, zn = tt() + 500, ia(e, t)) : ta = p2(
       e,
       t
     );
@@ -7554,11 +7554,11 @@ Error generating stack: ` + n.message + `
             case 2:
             case 9:
               if (P4(s)) {
-                He = 0, r1 = null, Y5(t);
+                He = 0, r1 = null, F5(t);
                 break;
               }
               t = function() {
-                He !== 2 && He !== 9 || Fe !== e || (He = 7), N1(e);
+                He !== 2 && He !== 9 || Ye !== e || (He = 7), N1(e);
               }, s.then(t, t);
               break e;
             case 3:
@@ -7568,7 +7568,7 @@ Error generating stack: ` + n.message + `
               He = 5;
               break e;
             case 7:
-              P4(s) ? (He = 0, r1 = null, Y5(t)) : (He = 0, r1 = null, la(e, t, s, 7));
+              P4(s) ? (He = 0, r1 = null, F5(t)) : (He = 0, r1 = null, la(e, t, s, 7));
               break;
             case 5:
               var d = null;
@@ -7607,7 +7607,7 @@ Error generating stack: ` + n.message + `
         q5(e, Z);
       }
     while (!0);
-    return K1 = f3 = null, _.H = n, _.A = i, Ne = a, Le !== null ? 0 : (Fe = null, Ee = 0, an(), Pe);
+    return K1 = f3 = null, _.H = n, _.A = i, Ne = a, Le !== null ? 0 : (Ye = null, Ee = 0, an(), Pe);
   }
   function oc() {
     for (; Le !== null && !Z1(); )
@@ -7617,7 +7617,7 @@ Error generating stack: ` + n.message + `
     var t = h5(e.alternate, e, l2);
     e.memoizedProps = e.pendingProps, t === null ? Un(e) : Le = t;
   }
-  function Y5(e) {
+  function F5(e) {
     var t = e, a = t.alternate;
     switch (t.tag) {
       case 15:
@@ -7673,13 +7673,13 @@ Error generating stack: ` + n.message + `
       ), Le = null;
       return;
     }
-    t.flags & 32768 ? (De || n === 1 ? e = !0 : ta || (Ee & 536870912) !== 0 ? e = !1 : (N2 = e = !0, (n === 2 || n === 9 || n === 3 || n === 6) && (n = s1.current, n !== null && n.tag === 13 && (n.flags |= 16384))), F5(t, e)) : Un(t);
+    t.flags & 32768 ? (De || n === 1 ? e = !0 : ta || (Ee & 536870912) !== 0 ? e = !1 : (N2 = e = !0, (n === 2 || n === 9 || n === 3 || n === 6) && (n = s1.current, n !== null && n.tag === 13 && (n.flags |= 16384))), Y5(t, e)) : Un(t);
   }
   function Un(e) {
     var t = e;
     do {
       if ((t.flags & 32768) !== 0) {
-        F5(
+        Y5(
           t,
           N2
         );
@@ -7703,7 +7703,7 @@ Error generating stack: ` + n.message + `
     } while (t !== null);
     Pe === 0 && (Pe = 5);
   }
-  function F5(e, t) {
+  function Y5(e, t) {
     do {
       var a = tc(e.alternate, e);
       if (a !== null) {
@@ -7733,7 +7733,7 @@ Error generating stack: ` + n.message + `
         d,
         m,
         x
-      ), e === Fe && (Le = Fe = null, Ee = 0), na = t, U2 = e, s2 = a, Kl = s, Jl = i, N5 = n, (t.subtreeFlags & 10256) !== 0 || (t.flags & 10256) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, hc(h2, function() {
+      ), e === Ye && (Le = Ye = null, Ee = 0), na = t, U2 = e, s2 = a, Kl = s, Jl = i, N5 = n, (t.subtreeFlags & 10256) !== 0 || (t.flags & 10256) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, hc(h2, function() {
         return W5(), null;
       })) : (e.callbackNode = null, e.callbackPriority = 0), n = (t.flags & 13878) !== 0, (t.subtreeFlags & 13878) !== 0 || n) {
         n = _.T, _.T = null, i = $.p, $.p = 2, d = Ne, Ne |= 4;
@@ -7773,18 +7773,18 @@ Error generating stack: ` + n.message + `
               else {
                 var V = m.ownerDocument || document, z = V && V.defaultView || window;
                 if (z.getSelection) {
-                  var q = z.getSelection(), ce = m.textContent.length, me = Math.min(x.start, ce), Ye = x.end === void 0 ? me : Math.min(x.end, ce);
-                  !q.extend && me > Ye && (d = Ye, Ye = me, me = d);
+                  var q = z.getSelection(), ce = m.textContent.length, me = Math.min(x.start, ce), Fe = x.end === void 0 ? me : Math.min(x.end, ce);
+                  !q.extend && me > Fe && (d = Fe, Fe = me, me = d);
                   var E = B4(
                     m,
                     me
                   ), L = B4(
                     m,
-                    Ye
+                    Fe
                   );
                   if (E && L && (q.rangeCount !== 1 || q.anchorNode !== E.node || q.anchorOffset !== E.offset || q.focusNode !== L.node || q.focusOffset !== L.offset)) {
                     var M = V.createRange();
-                    M.setStart(E.node, E.offset), q.removeAllRanges(), me > Ye ? (q.addRange(M), q.extend(L.node, L.offset)) : (M.setEnd(L.node, L.offset), q.addRange(M));
+                    M.setStart(E.node, E.offset), q.removeAllRanges(), me > Fe ? (q.addRange(M), q.extend(L.node, L.offset)) : (M.setEnd(L.node, L.offset), q.addRange(M));
                   }
                 }
               }
@@ -7796,8 +7796,8 @@ Error generating stack: ` + n.message + `
                 top: q.scrollTop
               });
             for (typeof m.focus == "function" && m.focus(), m = 0; m < V.length; m++) {
-              var Y = V[m];
-              Y.element.scrollLeft = Y.left, Y.element.scrollTop = Y.top;
+              var F = V[m];
+              F.element.scrollLeft = F.left, F.element.scrollTop = F.top;
             }
           }
           Wn = !!us, ds = us = null;
@@ -7860,7 +7860,7 @@ Error generating stack: ` + n.message + `
     }
   }
   function J5(e, t) {
-    (e.pooledCacheLanes &= t) === 0 && (t = e.pooledCache, t != null && (e.pooledCache = null, Ya(t)));
+    (e.pooledCacheLanes &= t) === 0 && (t = e.pooledCache, t != null && (e.pooledCache = null, Fa(t)));
   }
   function qn() {
     return X5(), $5(), K5(), W5();
@@ -7932,10 +7932,10 @@ Error generating stack: ` + n.message + `
   }
   function uc(e, t, a) {
     var n = e.pingCache;
-    n !== null && n.delete(t), e.pingedLanes |= e.suspendedLanes & a, e.warmLanes &= ~a, Fe === e && (Ee & a) === a && (Pe === 4 || Pe === 3 && (Ee & 62914560) === Ee && 300 > tt() - _n ? (Ne & 2) === 0 && ia(e, 0) : Xl |= a, aa === Ee && (aa = 0)), N1(e);
+    n !== null && n.delete(t), e.pingedLanes |= e.suspendedLanes & a, e.warmLanes &= ~a, Ye === e && (Ee & a) === a && (Pe === 4 || Pe === 3 && (Ee & 62914560) === Ee && 300 > tt() - _n ? (Ne & 2) === 0 && ia(e, 0) : Xl |= a, aa === Ee && (aa = 0)), N1(e);
   }
   function P5(e, t) {
-    t === 0 && (t = Y1()), e = o3(e, t), e !== null && (e3(e, t), N1(e));
+    t === 0 && (t = F1()), e = o3(e, t), e !== null && (e3(e, t), N1(e));
   }
   function dc(e) {
     var t = e.memoizedState, a = 0;
@@ -7977,13 +7977,13 @@ Error generating stack: ` + n.message + `
             if (i === 0) var s = 0;
             else {
               var d = n.suspendedLanes, m = n.pingedLanes;
-              s = (1 << 31 - kt(42 | e) + 1) - 1, s &= i & ~(d & ~m), s = s & 201326741 ? s & 201326741 | 1 : s ? s | 2 : 0;
+              s = (1 << 31 - At(42 | e) + 1) - 1, s &= i & ~(d & ~m), s = s & 201326741 ? s & 201326741 | 1 : s ? s | 2 : 0;
             }
             s !== 0 && (a = !0, n8(n, s));
           } else
             s = Ee, s = yt(
               n,
-              n === Fe ? s : 0,
+              n === Ye ? s : 0,
               n.cancelPendingCommit !== null || n.timeoutHandle !== -1
             ), (s & 3) === 0 || p2(n, s) || (a = !0, n8(n, s));
           n = n.next;
@@ -8007,10 +8007,10 @@ Error generating stack: ` + n.message + `
   }
   function t8(e, t) {
     for (var a = e.suspendedLanes, n = e.pingedLanes, i = e.expirationTimes, s = e.pendingLanes & -62914561; 0 < s; ) {
-      var d = 31 - kt(s), m = 1 << d, x = i[d];
+      var d = 31 - At(s), m = 1 << d, x = i[d];
       x === -1 ? ((m & a) === 0 || (m & n) !== 0) && (i[d] = B3(m, t)) : x <= t && (e.expiredLanes |= m), s &= ~m;
     }
-    if (t = Fe, a = Ee, a = yt(
+    if (t = Ye, a = Ee, a = yt(
       e,
       e === t ? a : 0,
       e.cancelPendingCommit !== null || e.timeoutHandle !== -1
@@ -8045,7 +8045,7 @@ Error generating stack: ` + n.message + `
     var n = Ee;
     return n = yt(
       e,
-      e === Fe ? n : 0,
+      e === Ye ? n : 0,
       e.cancelPendingCommit !== null || e.timeoutHandle !== -1
     ), n === 0 ? null : (O5(e, n, t), t8(e, tt()), e.callbackNode != null && e.callbackNode === a ? a8.bind(null, e) : null);
   }
@@ -8063,7 +8063,7 @@ Error generating stack: ` + n.message + `
   }
   function ns() {
     if (H2 === 0) {
-      var e = F3;
+      var e = Y3;
       e === 0 && (e = w1, w1 <<= 1, (w1 & 261888) === 0 && (w1 = 256)), H2 = e;
     }
     return H2;
@@ -8216,7 +8216,7 @@ Error generating stack: ` + n.message + `
   var Qn = "_reactListening" + Math.random().toString(36).slice(2);
   function cs(e) {
     if (!e[Qn]) {
-      e[Qn] = !0, F0.forEach(function(a) {
+      e[Qn] = !0, Y0.forEach(function(a) {
         a !== "selectionchange" && (Cc.has(a) || ss(a, !1, e), ss(a, !0, e));
       });
       var t = e.nodeType === 9 ? e : e.ownerDocument;
@@ -8263,7 +8263,7 @@ Error generating stack: ` + n.message + `
               d = d.return;
             }
           for (; m !== null; ) {
-            if (d = Ft(m), d === null) return;
+            if (d = Yt(m), d === null) return;
             if (x = d.tag, x === 5 || x === 6 || x === 26 || x === 27) {
               n = s = d;
               continue e;
@@ -8358,13 +8358,13 @@ Error generating stack: ` + n.message + `
             case "beforetoggle":
               q = x7;
           }
-          var me = (t & 4) !== 0, Ye = !me && (e === "scroll" || e === "scrollend"), E = me ? z !== null ? z + "Capture" : null : z;
+          var me = (t & 4) !== 0, Fe = !me && (e === "scroll" || e === "scrollend"), E = me ? z !== null ? z + "Capture" : null : z;
           me = [];
           for (var L = B, M; L !== null; ) {
-            var Y = L;
-            if (M = Y.stateNode, Y = Y.tag, Y !== 5 && Y !== 26 && Y !== 27 || M === null || E === null || (Y = _a(L, E), Y != null && me.push(
-              f0(L, Y, M)
-            )), Ye) break;
+            var F = L;
+            if (M = F.stateNode, F = F.tag, F !== 5 && F !== 26 && F !== 27 || M === null || E === null || (F = _a(L, E), F != null && me.push(
+              f0(L, F, M)
+            )), Fe) break;
             L = L.return;
           }
           0 < me.length && (z = new q(
@@ -8378,32 +8378,32 @@ Error generating stack: ` + n.message + `
       }
       if ((t & 7) === 0) {
         e: {
-          if (z = e === "mouseover" || e === "pointerover", q = e === "mouseout" || e === "pointerout", z && a !== Li && (ce = a.relatedTarget || a.fromElement) && (Ft(ce) || ce[ct]))
+          if (z = e === "mouseover" || e === "pointerover", q = e === "mouseout" || e === "pointerout", z && a !== Li && (ce = a.relatedTarget || a.fromElement) && (Yt(ce) || ce[ct]))
             break e;
-          if ((q || z) && (z = Z.window === Z ? Z : (z = Z.ownerDocument) ? z.defaultView || z.parentWindow : window, q ? (ce = a.relatedTarget || a.toElement, q = B, ce = ce ? Ft(ce) : null, ce !== null && (Ye = h(ce), me = ce.tag, ce !== Ye || me !== 5 && me !== 27 && me !== 6) && (ce = null)) : (q = null, ce = B), q !== ce)) {
-            if (me = p4, Y = "onMouseLeave", E = "onMouseEnter", L = "mouse", (e === "pointerout" || e === "pointerover") && (me = v4, Y = "onPointerLeave", E = "onPointerEnter", L = "pointer"), Ye = q == null ? z : i3(q), M = ce == null ? z : i3(ce), z = new me(
-              Y,
+          if ((q || z) && (z = Z.window === Z ? Z : (z = Z.ownerDocument) ? z.defaultView || z.parentWindow : window, q ? (ce = a.relatedTarget || a.toElement, q = B, ce = ce ? Yt(ce) : null, ce !== null && (Fe = h(ce), me = ce.tag, ce !== Fe || me !== 5 && me !== 27 && me !== 6) && (ce = null)) : (q = null, ce = B), q !== ce)) {
+            if (me = p4, F = "onMouseLeave", E = "onMouseEnter", L = "mouse", (e === "pointerout" || e === "pointerover") && (me = v4, F = "onPointerLeave", E = "onPointerEnter", L = "pointer"), Fe = q == null ? z : i3(q), M = ce == null ? z : i3(ce), z = new me(
+              F,
               L + "leave",
               q,
               a,
               Z
-            ), z.target = Ye, z.relatedTarget = M, Y = null, Ft(Z) === B && (me = new me(
+            ), z.target = Fe, z.relatedTarget = M, F = null, Yt(Z) === B && (me = new me(
               E,
               L + "enter",
               ce,
               a,
               Z
-            ), me.target = M, me.relatedTarget = Ye, Y = me), Ye = Y, q && ce)
+            ), me.target = M, me.relatedTarget = Fe, F = me), Fe = F, q && ce)
               t: {
-                for (me = bc, E = q, L = ce, M = 0, Y = E; Y; Y = me(Y))
+                for (me = bc, E = q, L = ce, M = 0, F = E; F; F = me(F))
                   M++;
-                Y = 0;
+                F = 0;
                 for (var de = L; de; de = me(de))
-                  Y++;
-                for (; 0 < M - Y; )
+                  F++;
+                for (; 0 < M - F; )
                   E = me(E), M--;
-                for (; 0 < Y - M; )
-                  L = me(L), Y--;
+                for (; 0 < F - M; )
+                  L = me(L), F--;
                 for (; M--; ) {
                   if (E === L || L !== null && E === L.alternate) {
                     me = E;
@@ -8420,9 +8420,9 @@ Error generating stack: ` + n.message + `
               q,
               me,
               !1
-            ), ce !== null && Ye !== null && r8(
+            ), ce !== null && Fe !== null && r8(
               V,
-              Ye,
+              Fe,
               ce,
               me,
               !0
@@ -8733,7 +8733,7 @@ Error generating stack: ` + n.message + `
         n == null || typeof n == "function" || typeof n == "symbol" || isNaN(n) ? e.removeAttribute(a) : e.setAttribute(a, n);
         break;
       case "popover":
-        Se("beforetoggle", e), Se("toggle", e), F1(e, "popover", n);
+        Se("beforetoggle", e), Se("toggle", e), Y1(e, "popover", n);
         break;
       case "xlinkActuate":
         Vt(
@@ -8808,13 +8808,13 @@ Error generating stack: ` + n.message + `
         );
         break;
       case "is":
-        F1(e, "is", n);
+        Y1(e, "is", n);
         break;
       case "innerText":
       case "textContent":
         break;
       default:
-        (!(2 < a.length) || a[0] !== "o" && a[0] !== "O" || a[1] !== "n" && a[1] !== "N") && (a = qe.get(a) || a, F1(e, a, n));
+        (!(2 < a.length) || a[0] !== "o" && a[0] !== "O" || a[1] !== "n" && a[1] !== "N") && (a = qe.get(a) || a, Y1(e, a, n));
     }
   }
   function os(e, t, a, n, i, s) {
@@ -8859,11 +8859,11 @@ Error generating stack: ` + n.message + `
               typeof s != "function" && s !== null && (a in e ? e[a] = null : e.hasAttribute(a) && e.removeAttribute(a)), e.addEventListener(t, n, i);
               break e;
             }
-            a in e ? e[a] = n : n === !0 ? e.setAttribute(a, "") : F1(e, a, n);
+            a in e ? e[a] = n : n === !0 ? e.setAttribute(a, "") : Y1(e, a, n);
           }
     }
   }
-  function jt(e, t, a) {
+  function Dt(e, t, a) {
     switch (t) {
       case "div":
       case "span":
@@ -9275,11 +9275,11 @@ Error generating stack: ` + n.message + `
         return;
       default:
         if (oe(t)) {
-          for (var Ye in a)
-            z = a[Ye], a.hasOwnProperty(Ye) && z !== void 0 && !n.hasOwnProperty(Ye) && os(
+          for (var Fe in a)
+            z = a[Fe], a.hasOwnProperty(Fe) && z !== void 0 && !n.hasOwnProperty(Fe) && os(
               e,
               t,
-              Ye,
+              Fe,
               void 0,
               n,
               z
@@ -9334,7 +9334,7 @@ Error generating stack: ` + n.message + `
     return navigator.connection && (e = navigator.connection.downlink, typeof e == "number") ? e : 5;
   }
   var us = null, ds = null;
-  function Yn(e) {
+  function Fn(e) {
     return e.nodeType === 9 ? e : e.ownerDocument;
   }
   function f8(e) {
@@ -9548,7 +9548,7 @@ Error generating stack: ` + n.message + `
     return null;
   }
   function x8(e, t, a) {
-    switch (t = Yn(a), e) {
+    switch (t = Fn(a), e) {
       case "html":
         if (e = t.documentElement, !e) throw Error(o(452));
         return e;
@@ -9568,7 +9568,7 @@ Error generating stack: ` + n.message + `
     C2(e);
   }
   var C1 = /* @__PURE__ */ new Map(), w8 = /* @__PURE__ */ new Set();
-  function Fn(e) {
+  function Yn(e) {
     return typeof e.getRootNode == "function" ? e.getRootNode() : e.nodeType === 9 ? e : e.ownerDocument;
   }
   var c2 = $.d;
@@ -9596,7 +9596,7 @@ Error generating stack: ` + n.message + `
     var n = ca;
     if (n && typeof t == "string" && t) {
       var i = $t(t);
-      i = 'link[rel="' + e + '"][href="' + i + '"]', typeof a == "string" && (i += '[crossorigin="' + a + '"]'), w8.has(i) || (w8.add(i), e = { rel: e, crossOrigin: a, href: t }, n.querySelector(i) === null && (t = n.createElement("link"), jt(t, "link", e), rt(t), n.head.appendChild(t)));
+      i = 'link[rel="' + e + '"][href="' + i + '"]', typeof a == "string" && (i += '[crossorigin="' + a + '"]'), w8.has(i) || (w8.add(i), e = { rel: e, crossOrigin: a, href: t }, n.querySelector(i) === null && (t = n.createElement("link"), Dt(t, "link", e), rt(t), n.head.appendChild(t)));
     }
   }
   function zc(e) {
@@ -9630,7 +9630,7 @@ Error generating stack: ` + n.message + `
           as: t
         },
         a
-      ), C1.set(s, e), n.querySelector(i) !== null || t === "style" && n.querySelector(m0(s)) || t === "script" && n.querySelector(p0(s)) || (t = n.createElement("link"), jt(t, "link", e), rt(t), n.head.appendChild(t)));
+      ), C1.set(s, e), n.querySelector(i) !== null || t === "style" && n.querySelector(m0(s)) || t === "script" && n.querySelector(p0(s)) || (t = n.createElement("link"), Dt(t, "link", e), rt(t), n.head.appendChild(t)));
     }
   }
   function Oc(e, t) {
@@ -9658,7 +9658,7 @@ Error generating stack: ` + n.message + `
             if (a.querySelector(p0(s)))
               return;
         }
-        n = a.createElement("link"), jt(n, "link", e), rt(n), a.head.appendChild(n);
+        n = a.createElement("link"), Dt(n, "link", e), rt(n), a.head.appendChild(n);
       }
     }
   }
@@ -9681,7 +9681,7 @@ Error generating stack: ` + n.message + `
             a
           ), (a = C1.get(s)) && ys(e, a);
           var x = d = n.createElement("link");
-          rt(x), jt(x, "link", e), x._p = new Promise(function(B, Z) {
+          rt(x), Dt(x, "link", e), x._p = new Promise(function(B, Z) {
             x.onload = B, x.onerror = Z;
           }), x.addEventListener("load", function() {
             m.loading |= 1;
@@ -9703,7 +9703,7 @@ Error generating stack: ` + n.message + `
     var a = ca;
     if (a && e) {
       var n = A1(a).hoistableScripts, i = oa(e), s = n.get(i);
-      s || (s = a.querySelector(p0(i)), s || (e = b({ src: e, async: !0 }, t), (t = C1.get(i)) && Cs(e, t), s = a.createElement("script"), rt(s), jt(s, "link", e), a.head.appendChild(s)), s = {
+      s || (s = a.querySelector(p0(i)), s || (e = b({ src: e, async: !0 }, t), (t = C1.get(i)) && Cs(e, t), s = a.createElement("script"), rt(s), Dt(s, "link", e), a.head.appendChild(s)), s = {
         type: "script",
         instance: s,
         count: 1,
@@ -9716,7 +9716,7 @@ Error generating stack: ` + n.message + `
     var a = ca;
     if (a && e) {
       var n = A1(a).hoistableScripts, i = oa(e), s = n.get(i);
-      s || (s = a.querySelector(p0(i)), s || (e = b({ src: e, async: !0, type: "module" }, t), (t = C1.get(i)) && Cs(e, t), s = a.createElement("script"), rt(s), jt(s, "link", e), a.head.appendChild(s)), s = {
+      s || (s = a.querySelector(p0(i)), s || (e = b({ src: e, async: !0, type: "module" }, t), (t = C1.get(i)) && Cs(e, t), s = a.createElement("script"), rt(s), Dt(s, "link", e), a.head.appendChild(s)), s = {
         type: "script",
         instance: s,
         count: 1,
@@ -9725,7 +9725,7 @@ Error generating stack: ` + n.message + `
     }
   }
   function L8(e, t, a, n) {
-    var i = (i = ye.current) ? Fn(i) : null;
+    var i = (i = ye.current) ? Yn(i) : null;
     if (!i) throw Error(o(446));
     switch (e) {
       case "meta":
@@ -9804,7 +9804,7 @@ Error generating stack: ` + n.message + `
       return n.loading |= 1;
     }), t.addEventListener("error", function() {
       return n.loading |= 2;
-    }), jt(t, "link", a), rt(t), e.head.appendChild(t));
+    }), Dt(t, "link", a), rt(t), e.head.appendChild(t));
   }
   function oa(e) {
     return '[src="' + $t(e) + '"]';
@@ -9829,7 +9829,7 @@ Error generating stack: ` + n.message + `
           });
           return n = (e.ownerDocument || e).createElement(
             "style"
-          ), rt(n), jt(n, "style", i), Vn(n, a.precedence, e), t.instance = n;
+          ), rt(n), Dt(n, "style", i), Vn(n, a.precedence, e), t.instance = n;
         case "stylesheet":
           i = ra(a.href);
           var s = e.querySelector(
@@ -9841,11 +9841,11 @@ Error generating stack: ` + n.message + `
           var d = s;
           return d._p = new Promise(function(m, x) {
             d.onload = m, d.onerror = x;
-          }), jt(s, "link", n), t.state.loading |= 4, Vn(s, a.precedence, e), t.instance = s;
+          }), Dt(s, "link", n), t.state.loading |= 4, Vn(s, a.precedence, e), t.instance = s;
         case "script":
           return s = oa(a.src), (i = e.querySelector(
             p0(s)
-          )) ? (t.instance = i, rt(i), i) : (n = a, (i = C1.get(s)) && (n = b({}, a), Cs(n, i)), e = e.ownerDocument || e, i = e.createElement("script"), rt(i), jt(i, "link", n), e.head.appendChild(i), t.instance = i);
+          )) ? (t.instance = i, rt(i), i) : (n = a, (i = C1.get(s)) && (n = b({}, a), Cs(n, i)), e = e.ownerDocument || e, i = e.createElement("script"), rt(i), Dt(i, "link", n), e.head.appendChild(i), t.instance = i);
         case "void":
           return null;
         default:
@@ -9938,13 +9938,13 @@ Error generating stack: ` + n.message + `
         var d = s;
         d._p = new Promise(function(m, x) {
           d.onload = m, d.onerror = x;
-        }), jt(s, "link", n), a.instance = s;
+        }), Dt(s, "link", n), a.instance = s;
       }
       e.stylesheets === null && (e.stylesheets = /* @__PURE__ */ new Map()), e.stylesheets.set(a, t), (t = a.state.preload) && (a.state.loading & 3) === 0 && (e.count++, a = $n.bind(e), t.addEventListener("load", a), t.addEventListener("error", a));
     }
   }
   var bs = 0;
-  function Yc(e, t) {
+  function Fc(e, t) {
     return e.stylesheets && e.count === 0 && Jn(e, e.stylesheets), 0 < e.count || 0 < e.imgCount ? function(a) {
       var n = setTimeout(function() {
         if (e.stylesheets && Jn(e, e.stylesheets), e.unsuspend) {
@@ -9978,9 +9978,9 @@ Error generating stack: ` + n.message + `
   }
   var Kn = null;
   function Jn(e, t) {
-    e.stylesheets = null, e.unsuspend !== null && (e.count++, Kn = /* @__PURE__ */ new Map(), t.forEach(Fc, e), Kn = null, $n.call(e));
+    e.stylesheets = null, e.unsuspend !== null && (e.count++, Kn = /* @__PURE__ */ new Map(), t.forEach(Yc, e), Kn = null, $n.call(e));
   }
-  function Fc(e, t) {
+  function Yc(e, t) {
     if (!(t.state.loading & 4)) {
       var a = Kn.get(e);
       if (a) var n = a.get(null);
@@ -10049,7 +10049,7 @@ Error generating stack: ` + n.message + `
   function N8(e) {
     if (e.tag === 13 || e.tag === 31) {
       var t = u1();
-      t = At(t);
+      t = Lt(t);
       var a = o3(e, t);
       a !== null && e1(a, e, t), xs(e, t);
     }
@@ -10105,7 +10105,7 @@ Error generating stack: ` + n.message + `
                   if (d !== 0) {
                     var m = s;
                     for (m.pendingLanes |= 2, m.entangledLanes |= 2; d; ) {
-                      var x = 1 << 31 - kt(d);
+                      var x = 1 << 31 - At(d);
                       m.entanglements[1] |= x, d &= ~x;
                     }
                     N1(s), (Ne & 6) === 0 && (zn = tt() + 500, u0(0));
@@ -10141,7 +10141,7 @@ Error generating stack: ` + n.message + `
   }
   var In = null;
   function Ls(e) {
-    if (In = null, e = Ft(e), e !== null) {
+    if (In = null, e = Yt(e), e !== null) {
       var t = h(e);
       if (t === null) e = null;
       else {
@@ -10254,7 +10254,7 @@ Error generating stack: ` + n.message + `
         return 32;
     }
   }
-  var Ss = !1, Q2 = null, G2 = null, Y2 = null, v0 = /* @__PURE__ */ new Map(), y0 = /* @__PURE__ */ new Map(), F2 = [], Kc = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(
+  var Ss = !1, Q2 = null, G2 = null, F2 = null, v0 = /* @__PURE__ */ new Map(), y0 = /* @__PURE__ */ new Map(), Y2 = [], Kc = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(
     " "
   );
   function O8(e, t) {
@@ -10269,7 +10269,7 @@ Error generating stack: ` + n.message + `
         break;
       case "mouseover":
       case "mouseout":
-        Y2 = null;
+        F2 = null;
         break;
       case "pointerover":
       case "pointerout":
@@ -10310,8 +10310,8 @@ Error generating stack: ` + n.message + `
           i
         ), !0;
       case "mouseover":
-        return Y2 = C0(
-          Y2,
+        return F2 = C0(
+          F2,
           e,
           t,
           a,
@@ -10347,7 +10347,7 @@ Error generating stack: ` + n.message + `
     return !1;
   }
   function U8(e) {
-    var t = Ft(e.target);
+    var t = Yt(e.target);
     if (t !== null) {
       var a = h(t);
       if (a !== null) {
@@ -10394,7 +10394,7 @@ Error generating stack: ` + n.message + `
     Pn(e) && a.delete(t);
   }
   function Wc() {
-    Ss = !1, Q2 !== null && Pn(Q2) && (Q2 = null), G2 !== null && Pn(G2) && (G2 = null), Y2 !== null && Pn(Y2) && (Y2 = null), v0.forEach(q8), y0.forEach(q8);
+    Ss = !1, Q2 !== null && Pn(Q2) && (Q2 = null), G2 !== null && Pn(G2) && (G2 = null), F2 !== null && Pn(F2) && (F2 = null), v0.forEach(q8), y0.forEach(q8);
   }
   function ei(e, t) {
     e.blockedOn === t && (e.blockedOn = null, Ss || (Ss = !0, c.unstable_scheduleCallback(
@@ -10435,13 +10435,13 @@ Error generating stack: ` + n.message + `
     function t(x) {
       return ei(x, e);
     }
-    Q2 !== null && ei(Q2, e), G2 !== null && ei(G2, e), Y2 !== null && ei(Y2, e), v0.forEach(t), y0.forEach(t);
-    for (var a = 0; a < F2.length; a++) {
-      var n = F2[a];
+    Q2 !== null && ei(Q2, e), G2 !== null && ei(G2, e), F2 !== null && ei(F2, e), v0.forEach(t), y0.forEach(t);
+    for (var a = 0; a < Y2.length; a++) {
+      var n = Y2[a];
       n.blockedOn === e && (n.blockedOn = null);
     }
-    for (; 0 < F2.length && (a = F2[0], a.blockedOn === null); )
-      U8(a), a.blockedOn === null && F2.shift();
+    for (; 0 < Y2.length && (a = Y2[0], a.blockedOn === null); )
+      U8(a), a.blockedOn === null && Y2.shift();
     if (a = (e.ownerDocument || e).$$reactFormReplay, a != null)
       for (n = 0; n < a.length; n += 3) {
         var i = a[n], s = a[n + 1], d = i[Bt] || null;
@@ -10513,8 +10513,8 @@ Error generating stack: ` + n.message + `
     if (e) {
       var t = T3();
       e = { blockedOn: null, target: e, priority: t };
-      for (var a = 0; a < F2.length && t !== 0 && t < F2[a].priority; a++) ;
-      F2.splice(a, 0, e), a === 0 && U8(e);
+      for (var a = 0; a < Y2.length && t !== 0 && t < Y2[a].priority; a++) ;
+      Y2.splice(a, 0, e), a === 0 && U8(e);
     }
   };
   var Q8 = r.version;
@@ -10582,7 +10582,7 @@ Error generating stack: ` + n.message + `
       d,
       m,
       Z8
-    ), t.context = B8(null), a = t.current, n = u1(), n = At(n), i = M2(n), i.callback = null, B2(a, i, n), a = n, t.current.lanes = a, e3(t, a), N1(t), e[ct] = t.current, cs(e), new ai(t);
+    ), t.context = B8(null), a = t.current, n = u1(), n = Lt(n), i = M2(n), i.callback = null, B2(a, i, n), a = n, t.current.lanes = a, e3(t, a), N1(t), e[ct] = t.current, cs(e), new ai(t);
   }, x0.version = "19.2.0", x0;
 }
 var I8;
@@ -10630,9 +10630,9 @@ function D9(c, r = "main") {
     v = u[0] === u[1] ? 2 : 1, y = o, g = [h + h + h, f + h + h, f + f + h, f + f + f];
   return { frames: g.map((b, T) => {
     const D = j9(b), G = Nt[D], W = { ...G.panes };
-    for (const F of y) {
-      if (b.includes(F)) continue;
-      const H = va[F], N = y.indexOf(F) < y.indexOf(b[0]);
+    for (const Y of y) {
+      if (b.includes(Y)) continue;
+      const H = va[Y], N = y.indexOf(Y) < y.indexOf(b[0]);
       W[H] = { ...W[H], x: N ? -646 : 1938 };
     }
     return { mode: D, position: $s[T], layout: { ...G, panes: W } };
@@ -10682,7 +10682,7 @@ function mr({
   k9(b, (U) => {
     T.push(U), D1(b, U, 0);
   });
-  let D = null, G = null, W = !1, F = !1, H = !0, N = !1, te = y(), ne = 0, J = null;
+  let D = null, G = null, W = !1, Y = !1, H = !0, N = !1, te = y(), ne = 0, J = null;
   function he() {
     const U = X2(w);
     for (const P of Object.values(U.panes))
@@ -10696,10 +10696,10 @@ function mr({
     return U.camera.topWeight = O * O * (3 - 2 * O), U.camera.homeWeight = 1 - U.camera.topWeight, { ...U, mode: g, settled: H, time: te, delta: ne, dragging: !!J, grab: J && { handle: J.handle, position: J.previous } };
   }
   function ee() {
-    !W && !F && D === null && (!H && !J || o || N) && (D = h(j));
+    !W && !Y && D === null && (!H && !J || o || N) && (D = h(j));
   }
   function j(U) {
-    if (D = null, W || F) return;
+    if (D = null, W || Y) return;
     if (N = !1, te = U, ne = G === null ? 0 : Math.max(0, Math.min(64, U - G)), G = U, J) {
       c(he()), ee();
       return;
@@ -10775,10 +10775,10 @@ function mr({
       o = !!U, ee();
     },
     pause() {
-      F = !0, D !== null && p(D), D = null, G = null;
+      Y = !0, D !== null && p(D), D = null, G = null;
     },
     resume() {
-      W || (F = !1, G = y(), ee());
+      W || (Y = !1, G = y(), ee());
     },
     dispose() {
       W = !0, J = null, D !== null && p(D), D = null;
@@ -10796,7 +10796,7 @@ function gr({
   now: f = () => performance.now(),
   initialOpen: h = !1
 } = {}) {
-  let p = h ? 1 : 0, y = p, g = 0, v = !1, w = !0, b = !1, T = !1, D = null, G = f(), W = 0, F = p, H = y, N = 0, te = 0;
+  let p = h ? 1 : 0, y = p, g = 0, v = !1, w = !0, b = !1, T = !1, D = null, G = f(), W = 0, Y = p, H = y, N = 0, te = 0;
   const ne = () => ({ progress: _s(p), target: y, dragging: v, settled: w }), J = () => c(ne()), he = () => {
     D !== null && o(D), D = null;
   }, ee = () => {
@@ -10816,11 +10816,11 @@ function gr({
       b || I(U ? 1 : 0, !0);
     },
     begin(U, k = f()) {
-      b || (he(), v = !0, w = !1, W = N = U, te = k, F = p, H = y, g = 0, J());
+      b || (he(), v = !0, w = !1, W = N = U, te = k, Y = p, H = y, g = 0, J());
     },
     move(U, k = f()) {
       if (!v || b) return;
-      const O = _s(F + (U - W) / pr);
+      const O = _s(Y + (U - W) / pr);
       if (O === p) return;
       const P = Math.max(1, k - te), K = (O - p) / (P / 1e3);
       g += (K - g) * (1 - Math.exp(-P / 40)), p = O, N = U, te = k, J();
@@ -11155,7 +11155,7 @@ const vr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M22.9634498,16.0167364 L21.3138288,17.6649161 C21.0382124,17.9402927 20.6645174,18.0949802 20.2748787,18.0949802 C19.4631106,18.0949802 18.8050426,17.4370036 18.8050426,16.6253488 C18.8050426,16.2353919 18.9600486,15.861422 19.235929,15.5857815 L23.3620067,11.4633075 C23.6398158,11.1676732 24.0274845,11 24.4331969,11 C24.8230484,11 25.1969318,11.1548574 25.4725847,11.4305011 L29.6294664,15.5872505 C29.9050818,15.8628553 30.0599162,16.2366375 30.0599162,16.6263805 C30.0599162,17.4380354 29.4018475,18.0960119 28.5900787,18.0960119 C28.2002284,18.0960119 27.8263449,17.9411546 27.550691,17.6655105 L25.9031237,16.0179957 L25.9031237,19.8219139 C25.9031237,20.6335687 25.245055,21.2915447 24.4332862,21.2915447 C23.6215185,21.2915447 22.9634498,20.6335687 22.9634498,19.8219139 L22.9634498,16.0167364 Z M12.3701793,22.1346463 L14.448842,24.2130185 C15.0228489,24.7869451 15.9534978,24.7869451 16.5275052,24.2130185 C17.1015121,23.639093 17.1015121,22.7085729 16.5275052,22.1346463 L14.448842,20.0562737 C13.8748351,19.4823475 12.944186,19.4823475 12.3701793,20.0562737 C11.796172,20.6302009 11.796172,21.560719 12.3701793,22.1346463 Z M33.6828118,24.2130185 L35.7614771,22.1346463 C36.335484,21.560719 36.335484,20.6302009 35.7614771,20.0562737 C35.187469,19.4823475 34.2568198,19.4823475 33.6828118,20.0562737 L31.6041488,22.1346463 C31.0301419,22.7085729 31.0301419,23.639093 31.6041488,24.2130185 C32.1781568,24.7869451 33.1088049,24.7869451 33.6828118,24.2130185 Z M31.4439623,32.8525133 C31.6683204,32.1391984 31.7824716,31.3958225 31.7824716,30.6480665 C31.7824716,26.5897902 28.4921303,23.2999091 24.4332862,23.2999091 C20.3744444,23.2999091 17.0841025,26.5897902 17.0841025,30.6480665 C17.0841025,31.3958225 17.1982536,32.1391984 17.4226115,32.8525133 L20.6145389,32.8525133 C20.2275239,32.1822755 20.0237759,31.4219882 20.0237759,30.6480665 C20.0237759,28.2130996 21.9979809,26.2391719 24.4332862,26.2391719 C26.8685938,26.2391719 28.8427966,28.2130996 28.8427966,30.6480665 C28.8427966,31.4219882 28.6390507,32.1822755 28.2520346,32.8525133 L31.4439623,32.8525133 Z M13.4095103,28.4436186 L10.4698369,28.4436186 C9.65806843,28.4436186 9,29.1015964 9,29.9132494 C9,30.7249058 9.65806843,31.3828813 10.4698369,31.3828813 L13.4095103,31.3828813 C14.2212787,31.3828813 14.8793473,30.7249058 14.8793473,29.9132494 C14.8793473,29.1015964 14.2212787,28.4436186 13.4095103,28.4436186 Z M38.3967371,28.4436186 L35.4570621,28.4436186 C34.6452955,28.4436186 33.9872268,29.1015964 33.9872268,29.9132494 C33.9872268,30.7249058 34.6452955,31.3828813 35.4570621,31.3828813 L38.3967371,31.3828813 C39.2085037,31.3828813 39.8665724,30.7249058 39.8665724,29.9132494 C39.8665724,29.1015964 39.2085037,28.4436186 38.3967371,28.4436186 Z M39.8665724,35.7917749 C39.8665724,34.9801196 39.2085037,34.322143 38.3967371,34.322143 L10.4698369,34.322143 C9.65806843,34.322143 9,34.9801196 9,35.7917749 C9,36.603429 9.65806843,37.2614068 10.4698369,37.2614068 L38.3967371,37.2614068 C39.2085037,37.2614068 39.8665724,36.603429 39.8665724,35.7917749 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Yr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Fr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>4DC70388-4A3B-5838-9246-6D2002F5C17E</title>
     <g id="weather-asset-sunset" stroke="none" fill="none" fill-rule="evenodd">
@@ -11163,7 +11163,7 @@ const vr = `<?xml version="1.0" encoding="UTF-8"?>
             <path d="M25.9031237,16.9842355 L27.5493461,15.3380662 C27.8249989,15.0624226 28.1988824,14.9075649 28.5887327,14.9075649 C29.4005015,14.9075649 30.0585702,15.5655414 30.0585702,16.3771962 C30.0585702,16.7669393 29.9037358,17.140722 29.6281204,17.4163262 L25.5388155,21.5055025 C25.259753,21.8230133 24.8574712,22.0050116 24.4347226,22.0050116 C24.2059958,22.0050116 23.980424,21.9516398 23.7759561,21.84914 C23.6176558,21.7702177 23.4749034,21.6633713 23.3545657,21.533742 L19.2386182,17.4179271 C18.9628388,17.1421563 18.808003,16.7683741 18.808003,16.3786316 C18.808003,15.5669767 19.466071,14.9090003 20.2778397,14.9090003 C20.6676923,14.9090003 21.0415757,15.0638575 21.3172264,15.3395011 L22.9634498,16.9856714 L22.9634498,12.4696313 C22.9634498,11.6579764 23.6215185,11 24.4332862,11 C25.245055,11 25.9031237,11.6579764 25.9031237,12.4696313 L25.9031237,16.9842355 Z M12.4962691,22.8653366 L14.5749318,24.9437078 C15.1489387,25.5176344 16.0795876,25.5176344 16.6535951,24.9437078 C17.227602,24.3697812 17.227602,23.4392621 16.6535951,22.8653366 L14.5749318,20.7869627 C14.0009249,20.2130367 13.0702757,20.2130367 12.4962691,20.7869627 C11.9222619,21.3608899 11.9222619,22.2914089 12.4962691,22.8653366 Z M36.3703048,22.8653366 L34.2916395,24.9437078 C33.7176337,25.5176344 32.7869845,25.5176344 32.2129787,24.9437078 C31.6389718,24.3697812 31.6389718,23.4392621 32.2129787,22.8653366 L34.2916395,20.7869627 C34.8656498,20.2130367 35.7962968,20.2130367 36.3703048,20.7869627 C36.9443117,21.3608899 36.9443117,22.2914089 36.3703048,22.8653366 Z M31.4439623,33.5832014 C31.6683204,32.8698865 31.7824716,32.1265129 31.7824716,31.3787546 C31.7824716,27.3204794 28.4921303,24.0305995 24.4332862,24.0305995 C20.3744444,24.0305995 17.0841025,27.3204794 17.0841025,31.3787546 C17.0841025,32.1265129 17.1982536,32.8698865 17.4226115,33.5832014 L20.6145389,33.5832014 C20.2275239,32.9129647 20.0237759,32.1526786 20.0237759,31.3787546 C20.0237759,28.94379 21.9979809,26.9698611 24.4332862,26.9698611 C26.8685938,26.9698611 28.8427966,28.94379 28.8427966,31.3787546 C28.8427966,32.1526786 28.6390507,32.9129647 28.2520346,33.5832014 L31.4439623,33.5832014 Z M10.4698369,29.1743078 L13.4095103,29.1743078 C14.2212787,29.1743078 14.8793473,29.8322845 14.8793473,30.6439398 C14.8793473,31.4555939 14.2212787,32.1135706 13.4095103,32.1135706 L10.4698369,32.1135706 C9.65806843,32.1135706 9,31.4555939 9,30.6439398 C9,29.8322845 9.65806843,29.1743078 10.4698369,29.1743078 Z M35.4570621,29.1743078 L38.3967371,29.1743078 C39.2085037,29.1743078 39.8665724,29.8322845 39.8665724,30.6439398 C39.8665724,31.4555939 39.2085037,32.1135706 38.3967371,32.1135706 L35.4570621,32.1135706 C34.6452955,32.1135706 33.9872268,31.4555939 33.9872268,30.6439398 C33.9872268,29.8322845 34.6452955,29.1743078 35.4570621,29.1743078 Z M38.3967371,35.0528333 C39.2085037,35.0528333 39.8665724,35.7108099 39.8665724,36.5224641 C39.8665724,37.3341172 39.2085037,37.9920949 38.3967371,37.9920949 L10.4698369,37.9920949 C9.65806843,37.9920949 9,37.3341172 9,36.5224641 C9,35.7108099 9.65806843,35.0528333 10.4698369,35.0528333 L38.3967371,35.0528333 Z" id="形状"></path>
         </g>
     </g>
-</svg>`, Fr = `<?xml version="1.0" encoding="UTF-8"?>
+</svg>`, Yr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="1733px" height="80px" viewBox="0 0 1733 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>76E8495A-9CFD-5B86-B2A4-BC511EE2832E</title>
     <g id="weather-asset-temperature-curve" stroke="none" fill="none" fill-opacity="0.159999996" fill-rule="evenodd">
@@ -11659,8 +11659,8 @@ const vr = `<?xml version="1.0" encoding="UTF-8"?>
   "../../public/hmi-assets/apps-20261112/weather/refresh.svg": Zr,
   "../../public/hmi-assets/apps-20261112/weather/search.svg": Qr,
   "../../public/hmi-assets/apps-20261112/weather/sunrise.svg": Gr,
-  "../../public/hmi-assets/apps-20261112/weather/sunset.svg": Yr,
-  "../../public/hmi-assets/apps-20261112/weather/temperature-curve.svg": Fr,
+  "../../public/hmi-assets/apps-20261112/weather/sunset.svg": Fr,
+  "../../public/hmi-assets/apps-20261112/weather/temperature-curve.svg": Yr,
   "../../public/hmi-assets/apps-20261112/weather/traffic.svg": Vr,
   "../../public/hmi-assets/apps-20261112/weather/uv.svg": Xr,
   "../../public/hmi-assets/apps-20261112/weather/visibility.svg": $r,
@@ -11929,13 +11929,13 @@ function xa(c, r = "low", u) {
     const b = new Image();
     b.fetchPriority = v;
     let T;
-    const D = new Promise((F) => {
-      T = F;
+    const D = new Promise((Y) => {
+      T = Y;
     }), G = () => {
       b.onload = b.onerror = null, u == null || u.removeEventListener("abort", W), ii.delete(g), T();
     }, W = () => {
-      var F;
-      (F = ii.get(g)) != null && F.keep || (G(), b.removeAttribute("srcset"), b.removeAttribute("src"));
+      var Y;
+      (Y = ii.get(g)) != null && Y.keep || (G(), b.removeAttribute("srcset"), b.removeAttribute("src"));
     };
     return b.onload = b.onerror = G, ii.set(g, { image: b, ready: D, keep: r !== "low" }), u == null || u.addEventListener("abort", W, { once: !0 }), y && (b.sizes = y), p && (b.srcset = p), b.src = h, D;
   }));
@@ -12230,10 +12230,10 @@ function Ro({ settings: c, onClimate: r, onFeedback: u }) {
 }
 const pa = "/hmi-assets/apps-20261112/climate/", s9 = [18, 109.5, 201, 292.25, 384], li = ({ name: c, className: r = "" }) => /* @__PURE__ */ l.jsx("img", { className: r, src: `${pa}${c}.svg`, alt: "", draggable: "false" });
 function Oo({ store: c, snapshot: r, onSeat: u, onFeedback: o }) {
-  const f = N0(`${pa}background.png`, `${pa}background-light.webp`), h = N0(`${pa}overlay.svg`, `${pa}overlay-light.webp`), [p, y] = R.useState(!0), [g, v] = R.useState(3), [w, b] = R.useState({ left: !1, right: !1 }), [T, D] = R.useState(!1), [G, W] = R.useState(!1), [F, H] = R.useState(null), { values: N, session: te } = r;
+  const f = N0(`${pa}background.png`, `${pa}background-light.webp`), h = N0(`${pa}overlay.svg`, `${pa}overlay-light.webp`), [p, y] = R.useState(!0), [g, v] = R.useState(3), [w, b] = R.useState({ left: !1, right: !1 }), [T, D] = R.useState(!1), [G, W] = R.useState(!1), [Y, H] = R.useState(null), { values: N, session: te } = r;
   R.useEffect(() => {
-    F && te.temperature !== (F === "cool" ? 16 : 30) && H(null);
-  }, [te.temperature, F]);
+    Y && te.temperature !== (Y === "cool" ? 16 : 30) && H(null);
+  }, [te.temperature, Y]);
   const ne = (O) => o == null ? void 0 : o(O), J = () => {
     y((O) => !O), ne(`空调${p ? "已关闭" : "已开启"}；温度保持 ${te.temperature.toFixed(1)}°。`);
   }, he = (O) => {
@@ -12248,7 +12248,7 @@ function Oo({ store: c, snapshot: r, onSeat: u, onFeedback: o }) {
   }, I = (O, P) => {
     c.toggle(O), ne(`${P}${N[O] ? "已关闭" : "已开启"}。`);
   }, U = (O) => {
-    const P = F === O ? null : O;
+    const P = Y === O ? null : O;
     H(P), P && (y(!0), v(5), b({ left: !1, right: !1 }), c.setSession("temperature", P === "cool" ? 16 : 30)), ne(P ? `最大制${P === "cool" ? "冷" : "热"}已开启，温度与底栏同步。` : "已退出最大制冷/制热。");
   }, k = (O, P, K, re, _) => /* @__PURE__ */ l.jsx(
     "button",
@@ -12298,8 +12298,8 @@ function Oo({ store: c, snapshot: r, onSeat: u, onFeedback: o }) {
         ] }),
         /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-climate-power hmi-climate-glass", "aria-label": "空调电源", "aria-pressed": p, "data-off": !p, onClick: J, children: /* @__PURE__ */ l.jsx(li, { name: "power" }) }),
         /* @__PURE__ */ l.jsxs("div", { className: "hmi-climate-icon-group hmi-climate-glass", style: { left: 914 }, role: "group", "aria-label": "制冷制热与香氛", children: [
-          k("maxcool", "最大制冷", F === "cool", () => U("cool"), 40),
-          k("maxheat", "最大制热", F === "heat", () => U("heat"), 138),
+          k("maxcool", "最大制冷", Y === "cool", () => U("cool"), 40),
+          k("maxheat", "最大制热", Y === "heat", () => U("heat"), 138),
           k("fragrance", "香氛开关", N.fragrancePower, () => I("fragrancePower", "香氛"), 236)
         ] }),
         /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-climate-text-button hmi-climate-glass", style: { left: 1288 }, "aria-label": "副驾自动空调", "aria-pressed": w.right, onClick: () => ee("right"), children: "自动" }),
@@ -12401,51 +12401,51 @@ const L0 = (c) => `/hmi-assets/control-center/${c}.svg`, r9 = /* @__PURE__ */ ne
   ["clean", "屏幕清洁", 896, 512],
   ["fragrance", "香氛", 200, 704],
   ["rear-screen", "后排娱乐屏", 432, 704]
-], Yo = [
+], Fo = [
   ["off", "关闭车外灯光", "OFF"],
   ["position", "位置灯", null, "position-light"],
   ["lowBeam", "近光灯", null, "low-beam"],
   ["auto", "自动灯光", "AUTO"]
 ];
-function Fo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: f, onOpenApp: h, progress: p = 1 }) {
+function Yo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: f, onOpenApp: h, progress: p = 1 }) {
   const { values: y } = R.useSyncExternalStore(c.subscribe, c.getSnapshot), [g, v] = R.useState(() => r9.get(c) || {
     "rear-screen": !1
-  }), w = (F) => o == null ? void 0 : o(F), b = (F, H) => {
-    const N = { ...g, [F]: !g[F] };
-    r9.set(c, N), v(N), w(`${H}：${N[F] ? "开启" : "关闭"}。当前为界面状态预览。`);
-  }, T = (F, H) => {
-    if (F === "lock")
+  }), w = (Y) => o == null ? void 0 : o(Y), b = (Y, H) => {
+    const N = { ...g, [Y]: !g[Y] };
+    r9.set(c, N), v(N), w(`${H}：${N[Y] ? "开启" : "关闭"}。当前为界面状态预览。`);
+  }, T = (Y, H) => {
+    if (Y === "lock")
       r.setState({ locked: !u.locked }), w(`车辆状态：${u.locked ? "已解锁" : "已锁定"}。`);
-    else if (F === "charge")
+    else if (Y === "charge")
       r.setState({ chargePort: !u.chargePort }), w(`充电口状态：${u.chargePort ? "关闭" : "打开"}。`);
-    else if (F === "windows" || F === "child-lock" || F === "trunk")
+    else if (Y === "windows" || Y === "child-lock" || Y === "trunk")
       f == null || f("doors");
-    else if (F === "seat")
+    else if (Y === "seat")
       h == null || h("seat");
-    else if (["wireless", "fragrance", "front-defog", "rear-defog"].includes(F)) {
-      const N = { wireless: "wirelessCharging", fragrance: "fragrancePower", "front-defog": "climateFrontDefog", "rear-defog": "climateRearDefog" }[F];
+    else if (["wireless", "fragrance", "front-defog", "rear-defog"].includes(Y)) {
+      const N = { wireless: "wirelessCharging", fragrance: "fragrancePower", "front-defog": "climateFrontDefog", "rear-defog": "climateRearDefog" }[Y];
       c.toggle(N), w(`${H}：${y[N] ? "关闭" : "开启"}。`);
-    } else F === "hud" ? f == null || f("display", "hud") : Object.prototype.hasOwnProperty.call(g, F) ? b(F, H) : w(`${H}：原稿未提供展开界面，待后续接入。`);
-  }, D = (F) => F === "lock" ? u.locked : F === "charge" ? u.chargePort : F === "wireless" ? y.wirelessCharging : F === "fragrance" ? y.fragrancePower : F === "front-defog" ? y.climateFrontDefog : F === "rear-defog" ? y.climateRearDefog : Object.prototype.hasOwnProperty.call(g, F) ? g[F] : void 0, G = y.centerBrightness, W = 48 + 254 * G / 100;
+    } else Y === "hud" ? f == null || f("display", "hud") : Object.prototype.hasOwnProperty.call(g, Y) ? b(Y, H) : w(`${H}：原稿未提供展开界面，待后续接入。`);
+  }, D = (Y) => Y === "lock" ? u.locked : Y === "charge" ? u.chargePort : Y === "wireless" ? y.wirelessCharging : Y === "fragrance" ? y.fragrancePower : Y === "front-defog" ? y.climateFrontDefog : Y === "rear-defog" ? y.climateRearDefog : Object.prototype.hasOwnProperty.call(g, Y) ? g[Y] : void 0, G = y.centerBrightness, W = 48 + 254 * G / 100;
   return /* @__PURE__ */ l.jsxs("section", { className: "hmi-control-center", "aria-label": "负一屏快捷控制", "data-progress": p, children: [
     /* @__PURE__ */ l.jsx("div", { className: "hmi-control-center-backdrop", "aria-hidden": "true", children: /* @__PURE__ */ l.jsx(Re, { src: "/hmi-assets/control-center/background.png", alt: "", draggable: "false" }) }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-control-center-content", children: [
-      Go.map(([F, H, N, te, ne]) => /* @__PURE__ */ l.jsxs(
+      Go.map(([Y, H, N, te, ne]) => /* @__PURE__ */ l.jsxs(
         "button",
         {
           type: "button",
           className: "hmi-control-tile",
           style: { left: N, top: te },
           "aria-label": H,
-          "aria-pressed": D(F),
-          onClick: () => T(F, H),
+          "aria-pressed": D(Y),
+          onClick: () => T(Y, H),
           children: [
             /* @__PURE__ */ l.jsx("span", { children: H }),
-            /* @__PURE__ */ l.jsx("img", { className: "hmi-control-tile-icon", src: L0(F), alt: "", draggable: "false" }),
+            /* @__PURE__ */ l.jsx("img", { className: "hmi-control-tile-icon", src: L0(Y), alt: "", draggable: "false" }),
             ne && /* @__PURE__ */ l.jsx("img", { className: "hmi-control-tile-corner", src: L0("corner"), alt: "", draggable: "false" })
           ]
         },
-        F
+        Y
       )),
       /* @__PURE__ */ l.jsxs(
         "button",
@@ -12462,17 +12462,17 @@ function Fo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: 
       ),
       /* @__PURE__ */ l.jsxs("div", { className: "hmi-control-wide hmi-control-lights", role: "group", "aria-label": "灯光调节", children: [
         /* @__PURE__ */ l.jsx("span", { children: "灯光调节" }),
-        /* @__PURE__ */ l.jsx("div", { className: "hmi-control-light-options", children: Yo.map(([F, H, N, te], ne) => /* @__PURE__ */ l.jsx(
+        /* @__PURE__ */ l.jsx("div", { className: "hmi-control-light-options", children: Fo.map(([Y, H, N, te], ne) => /* @__PURE__ */ l.jsx(
           "button",
           {
             type: "button",
             style: { left: 8 + 92 * ne },
             "aria-label": H,
-            "aria-pressed": u.lights.mode === F,
-            onClick: () => r.setState({ lights: { mode: F } }),
+            "aria-pressed": u.lights.mode === Y,
+            onClick: () => r.setState({ lights: { mode: Y } }),
             children: te ? /* @__PURE__ */ l.jsx("img", { src: L0(te), alt: "", draggable: "false" }) : N
           },
-          F
+          Y
         )) })
       ] }),
       /* @__PURE__ */ l.jsxs("div", { className: "hmi-control-wide hmi-control-brightness", children: [
@@ -12490,7 +12490,7 @@ function Fo({ settings: c, scene: r, vehicle: u, onFeedback: o, onOpenSettings: 
               max: "100",
               step: "1",
               value: G,
-              onChange: (F) => c.set("centerBrightness", Number(F.target.value))
+              onChange: (Y) => c.set("centerBrightness", Number(Y.target.value))
             }
           )
         ] })
@@ -12599,10 +12599,30 @@ async function Ko(c, r) {
   }
 }
 function Jo(c, r) {
+  if (!(!c || c.hidden || r.aborted || !matchMedia("(pointer: coarse)").matches))
+    return new Promise((u) => {
+      const o = c.parentElement;
+      let f = setTimeout(y, 1400);
+      function h() {
+        clearTimeout(f), f = setTimeout(y, 4e3);
+      }
+      function p() {
+        clearTimeout(f), f = setTimeout(y, 350);
+      }
+      function y() {
+        clearTimeout(f), o.removeEventListener("pointerdown", h), o.removeEventListener("pointermove", g), o.removeEventListener("lostpointercapture", p), r.removeEventListener("abort", y), u();
+      }
+      function g(v) {
+        v.buttons && h();
+      }
+      o.addEventListener("pointerdown", h), o.addEventListener("pointermove", g), o.addEventListener("lostpointercapture", p), r.addEventListener("abort", y, { once: !0 });
+    });
+}
+function Wo(c, r) {
   var k, O, P;
   const u = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Set();
   let p = 0, y = 1, g = 0, v = !1, w = !1, b = !1, T = !1, D = !1, G = !1, W = !0;
-  const F = ((k = navigator.connection) == null ? void 0 : k.saveData) || ((P = (O = navigator.connection) == null ? void 0 : O.effectiveType) == null ? void 0 : P.endsWith("2g")), H = innerWidth * Math.min(devicePixelRatio || 1, 1.5) > 1440 ? 2880 : 1440;
+  const Y = ((k = navigator.connection) == null ? void 0 : k.saveData) || ((P = (O = navigator.connection) == null ? void 0 : O.effectiveType) == null ? void 0 : P.endsWith("2g")), H = innerWidth * Math.min(devicePixelRatio || 1, 1.5) > 1440 ? 2880 : 1440;
   function N() {
     if (G || !T || !D) return;
     const K = Rs(p), re = o9(K, [0, ...o.keys()], g);
@@ -12625,7 +12645,7 @@ function Jo(c, r) {
   function J() {
     if (G || !T || document.hidden) return;
     const K = Rs(p), re = (ae) => hi(K + y * ae), _ = w ? [K, re(1), re(3), re(6), re(-1), re(2)] : [];
-    D && !F && !b && (b = !0, he("lead", !0));
+    D && !Y && !b && (b = !0, he("lead", !0));
     const $ = w ? [..._, ...Os, ...$o] : D ? Os : Js;
     if (v || (ne(1), ne(119)), w) {
       const ae = o9(K, u.keys(), g);
@@ -12635,7 +12655,7 @@ function Jo(c, r) {
     N();
     for (const ae of $) {
       if (f.size >= (w ? 5 : 4)) break;
-      if (!ae || u.has(ae) || f.has(ae) || h.has(ae) || f.has("lead") && s4.includes(ae) || F && (!D || !Js.includes(ae) && !_.includes(ae))) continue;
+      if (!ae || u.has(ae) || f.has(ae) || h.has(ae) || f.has("lead") && s4.includes(ae) || Y && (!D || !Js.includes(ae) && !_.includes(ae))) continue;
       const fe = _.includes(ae) || Os.includes(ae);
       if (!fe && f.size >= 2) break;
       he(ae, fe);
@@ -12701,8 +12721,8 @@ function Jo(c, r) {
     }
   };
 }
-let Wo = 1;
-const pt = (c) => JSON.parse(JSON.stringify(c)), oi = (c, r, u) => Math.max(r, Math.min(u, c)), Io = () => ({
+let Io = 1;
+const pt = (c) => JSON.parse(JSON.stringify(c)), oi = (c, r, u) => Math.max(r, Math.min(u, c)), Po = () => ({
   locked: !0,
   doors: { frontLeft: 0, frontRight: 0, rearLeft: 0, rearRight: 0, trunk: 0, hood: 0 },
   windows: { frontLeft: 0, frontRight: 0, rearLeft: 0, rearRight: 0 },
@@ -12751,7 +12771,7 @@ function u9(c, r) {
 }
 class d9 {
   constructor({ initialState: r, invalidate: u = null } = {}) {
-    this.id = `hmi-vehicle-scene-${Wo++}`, this.state = Io(), Ws(this.state, r), u9(this.state, r), this.environment = {
+    this.id = `hmi-vehicle-scene-${Io++}`, this.state = Po(), Ws(this.state, r), u9(this.state, r), this.environment = {
       sky: null,
       ground: null,
       reflections: null,
@@ -12860,7 +12880,7 @@ function pi({ name: c, className: r = "" }) {
 function U1({ name: c, label: r, x: u, y: o, size: f, onClick: h, children: p, ...y }) {
   return /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-chrome-button", style: { left: u, top: o, width: f, height: f }, "aria-label": r, onClick: h, ...y, children: p || /* @__PURE__ */ l.jsx(pi, { name: c }) });
 }
-function Po({ playing: c = !1, onTogglePlay: r, muted: u = !1, onVolume: o, track: f, progress: h = 55, onNext: p, temperature: y = 23, onTemperatureChange: g, onHome: v, onMap: w, onMedia: b, onSurround: T, onWeather: D, onVehicle: G, onSeat: W, onClimate: F, onApps: H, onArtworkIntent: N }) {
+function eu({ playing: c = !1, onTogglePlay: r, muted: u = !1, onVolume: o, track: f, progress: h = 55, onNext: p, temperature: y = 23, onTemperatureChange: g, onHome: v, onMap: w, onMedia: b, onSurround: T, onWeather: D, onVehicle: G, onSeat: W, onClimate: Y, onApps: H, onArtworkIntent: N }) {
   const te = Number.isFinite(Number(y)) ? Number(y) : 23, ne = (f == null ? void 0 : f.id) === 0 ? `${f.image}?size=dock` : (f == null ? void 0 : f.image) || `${ya}bitmaps/album-current.png`, J = (U) => g == null ? void 0 : g(Math.min(30, Math.max(16, te + U))), he = R.useRef(), ee = () => clearTimeout(he.current);
   R.useEffect(() => ee, []);
   const j = (U) => ({
@@ -12905,13 +12925,13 @@ function Po({ playing: c = !1, onTogglePlay: r, muted: u = !1, onVolume: o, trac
       U
     )),
     /* @__PURE__ */ l.jsx(U1, { label: "降低温度", x: 1348, y: 30, size: 40, onClick: () => J(-0.5), children: /* @__PURE__ */ l.jsx(pi, { name: "arrow", className: "hmi-arrow-left" }) }),
-    /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-dock-temperature", "aria-label": "空调", "aria-description": `当前温度${te.toFixed(1)}度，点击打开空调界面`, onClick: F, ...j("climate"), children: /* @__PURE__ */ l.jsx("output", { "aria-label": "空调温度", "aria-live": "polite", children: te.toFixed(1) }) }),
+    /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-dock-temperature", "aria-label": "空调", "aria-description": `当前温度${te.toFixed(1)}度，点击打开空调界面`, onClick: Y, ...j("climate"), children: /* @__PURE__ */ l.jsx("output", { "aria-label": "空调温度", "aria-live": "polite", children: te.toFixed(1) }) }),
     /* @__PURE__ */ l.jsx(U1, { name: "arrow", label: "升高温度", x: 1560, y: 30, size: 40, onClick: () => J(0.5) }),
     /* @__PURE__ */ l.jsx(U1, { name: "seat", label: "座椅", x: 1660, y: 10, size: 80, onClick: W, ...j("seat") }),
     /* @__PURE__ */ l.jsx(U1, { name: "volume", label: "音量调节", x: 1800, y: 10, size: 80, "aria-haspopup": "dialog", "data-muted": u, onClick: o })
   ] });
 }
-function eu({ singleWeight: c = 1, wirelessEnabled: r = !0, darkArtwork: u = !1, onSwitch: o, onFeedback: f }) {
+function tu({ singleWeight: c = 1, wirelessEnabled: r = !0, darkArtwork: u = !1, onSwitch: o, onFeedback: f }) {
   const h = Math.max(0, Math.min(1, c)), p = h < 0.01, y = h < 0.99, g = (v, w, b, T = 1) => /* @__PURE__ */ l.jsx("div", { className: "hmi-status-icon", style: { left: w, opacity: T }, role: "img", "aria-label": b, "aria-hidden": T < 0.01, children: /* @__PURE__ */ l.jsx(pi, { name: v }) }, v);
   return /* @__PURE__ */ l.jsxs("header", { className: "hmi-status-bar", "data-dark-artwork": u, "aria-label": "车辆状态", children: [
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-status-home", style: { opacity: h, pointerEvents: p ? "none" : "auto" }, inert: p, "aria-hidden": p, children: [
@@ -12943,12 +12963,12 @@ function eu({ singleWeight: c = 1, wirelessEnabled: r = !0, darkArtwork: u = !1,
     ) })
   ] });
 }
-const H9 = "/hmi-assets/", tu = {
+const H9 = "/hmi-assets/", au = {
   qq: "C42661EE-6C64-4E2D-A496-E1057D4C49D7",
   dropdown: "7E594BFB-2DD2-42D3-BE0B-4C42557FE070",
   play: "3A02D405-99C2-42DF-9CCA-B56804B457F3",
   next: "35ABACF6-B1E5-4057-9ED4-CC166C8D75DB"
-}, au = [
+}, nu = [
   { title: "华语佳作200首让听歌成为享受", image: "album-1.png", rect: [0, 0, 172, 172] },
   { title: `百首精选粤语歌
 经典仍依旧`, image: "album-2.png", rect: [0, 0, 172, 172] },
@@ -12960,9 +12980,9 @@ const H9 = "/hmi-assets/", tu = {
 ];
 function S0({ name: c, className: r = "" }) {
   const u = `hmi-media-icon ${r}`;
-  return c === "pause" ? /* @__PURE__ */ l.jsx("img", { className: u, src: "/hmi-assets/apps-20261112/music/icons/pause.svg", alt: "", draggable: "false" }) : c === "qq" ? /* @__PURE__ */ l.jsx(vi, { name: "media-qq-music", className: u }) : /* @__PURE__ */ l.jsx("img", { className: u, src: `${H9}icons/${tu[c]}.svg`, alt: "", draggable: "false" });
+  return c === "pause" ? /* @__PURE__ */ l.jsx("img", { className: u, src: "/hmi-assets/apps-20261112/music/icons/pause.svg", alt: "", draggable: "false" }) : c === "qq" ? /* @__PURE__ */ l.jsx(vi, { name: "media-qq-music", className: u }) : /* @__PURE__ */ l.jsx("img", { className: u, src: `${H9}icons/${au[c]}.svg`, alt: "", draggable: "false" });
 }
-function nu({ playing: c = !1, onTogglePlay: r, onSelectTrack: u, trackIndex: o = 0, onExpand: f, onFeedback: h }) {
+function iu({ playing: c = !1, onTogglePlay: r, onSelectTrack: u, trackIndex: o = 0, onExpand: f, onFeedback: h }) {
   const [p, y] = R.useState("推荐"), g = Math.max(0, Math.min(a1.length - 1, o)), v = a1[g], w = (D) => {
     u == null || u(D), h == null || h("已选择歌单；当前为界面原型，尚未连接音频资源。");
   }, b = (D) => {
@@ -13006,7 +13026,7 @@ function nu({ playing: c = !1, onTogglePlay: r, onSelectTrack: u, trackIndex: o 
         /* @__PURE__ */ l.jsx("span", { className: "hmi-media-card-play", children: /* @__PURE__ */ l.jsx(S0, { name: "play" }) })
       ] }),
       /* @__PURE__ */ l.jsx("h2", { className: "hmi-media-heading", children: "推荐歌单" }),
-      /* @__PURE__ */ l.jsx("div", { className: "hmi-media-albums", children: au.map((D, G) => /* @__PURE__ */ l.jsxs(
+      /* @__PURE__ */ l.jsx("div", { className: "hmi-media-albums", children: nu.map((D, G) => /* @__PURE__ */ l.jsxs(
         "button",
         {
           className: "hmi-media-album",
@@ -13040,12 +13060,12 @@ const Oe = (c = 408, r = 128, u, o) => ({
   top: `calc(${r}px - var(--hmi-settings-origin-y, 128px))`,
   width: u,
   height: o
-}), iu = (c, r) => c != null && c.startsWith("/") ? c : `/hmi-assets/settings/${r ? "common/" : ""}icons/${c}.svg`, c4 = R.createContext(!1);
+}), lu = (c, r) => c != null && c.startsWith("/") ? c : `/hmi-assets/settings/${r ? "common/" : ""}icons/${c}.svg`, c4 = R.createContext(!1);
 function wa(c, r) {
   return R.useContext(c4) && r ? r : c;
 }
 function Qt({ name: c, common: r = !1, ...u }) {
-  return /* @__PURE__ */ l.jsx("img", { "data-settings-icon": !0, src: iu(c, r), alt: "", draggable: "false", ...u });
+  return /* @__PURE__ */ l.jsx("img", { "data-settings-icon": !0, src: lu(c, r), alt: "", draggable: "false", ...u });
 }
 function Z9({ src: c, lightSrc: r, x: u, y: o, width: f, height: h, style: p, ...y }) {
   const g = wa(c, r);
@@ -13098,19 +13118,19 @@ function Je({ x: c = 440, y: r, width: u = 1384, value: o, onChange: f, children
     ] })
   ] });
 }
-function Dt({ x: c = 440, y: r, width: u = 1384, height: o = 80, items: f, value: h, onChange: p, label: y, disabled: g = !1, style: v }) {
+function kt({ x: c = 440, y: r, width: u = 1384, height: o = 80, items: f, value: h, onChange: p, label: y, disabled: g = !1, style: v }) {
   const w = f.map((b, T) => typeof b == "string" ? { value: T, label: b } : b);
   return /* @__PURE__ */ l.jsx("div", { className: "hmi-setting-segments hmi-detail-segments", role: "group", "aria-label": y, style: { ...Oe(c, r, u, o), ...v }, children: w.map((b) => /* @__PURE__ */ l.jsxs("button", { type: "button", "aria-label": b.ariaLabel || void 0, disabled: g || b.disabled, "aria-pressed": h === b.value, onClick: () => p(b.value), children: [
     b.icon && /* @__PURE__ */ l.jsx(Qt, { name: b.icon, common: b.common ?? !0 }),
     /* @__PURE__ */ l.jsx("span", { children: b.label })
   ] }, b.value)) });
 }
-function lu({ x: c = 440, y: r, width: u = 676, value: o, onChange: f, label: h, min: p = 0, max: y = 100, step: g = 1, minLabel: v = "小", maxLabel: w = "大", suffix: b = "", hideValue: T = !1, disabled: D = !1, style: G, thumbWidth: W = 145 }) {
+function su({ x: c = 440, y: r, width: u = 676, value: o, onChange: f, label: h, min: p = 0, max: y = 100, step: g = 1, minLabel: v = "小", maxLabel: w = "大", suffix: b = "", hideValue: T = !1, disabled: D = !1, style: G, thumbWidth: W = 145 }) {
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-setting-slider hmi-detail-slider", style: { ...Oe(c, r, u, 80), "--hmi-detail-thumb-width": `${W}px`, ...G }, children: [
     /* @__PURE__ */ l.jsx("span", { className: "hmi-slider-min", children: v }),
     /* @__PURE__ */ l.jsx("span", { className: "hmi-slider-max", children: w }),
     /* @__PURE__ */ l.jsx("output", { "aria-hidden": "true", style: { left: (u - W) / 2, width: W }, children: T ? "" : `${o}${b}` }),
-    /* @__PURE__ */ l.jsx("input", { type: "range", "aria-label": h, "aria-valuetext": T ? void 0 : `${o}${b}`, min: p, max: y, step: g, disabled: D, value: o, onChange: (F) => f(Number(F.target.value)) })
+    /* @__PURE__ */ l.jsx("input", { type: "range", "aria-label": h, "aria-valuetext": T ? void 0 : `${o}${b}`, min: p, max: y, step: g, disabled: D, value: o, onChange: (Y) => f(Number(Y.target.value)) })
   ] });
 }
 function W2({ x: c = 440, y: r, width: u = 320, height: o = 80, children: f, label: h, icon: p, common: y = !1, corner: g = !1, onClick: v, disabled: w = !1, style: b }) {
@@ -13120,13 +13140,13 @@ function W2({ x: c = 440, y: r, width: u = 320, height: o = 80, children: f, lab
     g && /* @__PURE__ */ l.jsx(Qt, { name: "dropdown-corner", className: "hmi-setting-corner" })
   ] });
 }
-const su = "/hmi-assets/settings/icons/info.svg", cu = { mediaVolume: "volume-media", callVolume: "volume-call", voiceVolume: "volume-voice", navigationVolume: "volume-navigation", headlightHeight: "headlight-height" };
-function ru(c, r) {
+const cu = "/hmi-assets/settings/icons/info.svg", ru = { mediaVolume: "volume-media", callVolume: "volume-call", voiceVolume: "volume-voice", navigationVolume: "volume-navigation", headlightHeight: "headlight-height" };
+function ou(c, r) {
   return c.enabledWhen ? (Array.isArray(c.enabledWhen) ? c.enabledWhen : [c.enabledWhen]).every((o) => r[o.key] === o.value) : !0;
 }
-function ou({ control: c, values: r, session: u, store: o, onFeedback: f }) {
-  var F, H;
-  const { type: h, key: p, label: y } = c, g = ru(c, r), v = c.sessionKey ? u[c.sessionKey] : r[p], w = ((F = c.descriptionLabels) == null ? void 0 : F[String(v)]) ?? c.description, b = c.icon || cu[p], T = ((H = c.valueLabels) == null ? void 0 : H[String(v)]) ?? c.value ?? (typeof v == "boolean" ? v ? "已开启" : "已关闭" : v) ?? "—", D = (N) => {
+function uu({ control: c, values: r, session: u, store: o, onFeedback: f }) {
+  var Y, H;
+  const { type: h, key: p, label: y } = c, g = ou(c, r), v = c.sessionKey ? u[c.sessionKey] : r[p], w = ((Y = c.descriptionLabels) == null ? void 0 : Y[String(v)]) ?? c.description, b = c.icon || ru[p], T = ((H = c.valueLabels) == null ? void 0 : H[String(v)]) ?? c.value ?? (typeof v == "boolean" ? v ? "已开启" : "已关闭" : v) ?? "—", D = (N) => {
     c.sessionKey ? o.setSession(c.sessionKey, N) : o.set(p, N), c.feedback && f(c.feedback);
   }, G = (c.options || []).map((N) => typeof N == "object" ? N : { value: N, label: String(N) }), W = () => {
     c.command && o.command(c.command), f(c.feedback || `${y}：相关服务待接入。`);
@@ -13153,7 +13173,7 @@ function ou({ control: c, values: r, session: u, store: o, onFeedback: f }) {
     (h !== "action" || c.buttonLabel && c.buttonLabel !== y) && /* @__PURE__ */ l.jsxs("div", { className: "hmi-framework-label", children: [
       b && /* @__PURE__ */ l.jsx("img", { className: "hmi-framework-control-icon", src: `/hmi-assets/settings/common/icons/${b}.svg`, alt: "" }),
       /* @__PURE__ */ l.jsx("h3", { children: y }),
-      c.info && /* @__PURE__ */ l.jsx("img", { src: su, alt: "" })
+      c.info && /* @__PURE__ */ l.jsx("img", { src: cu, alt: "" })
     ] }),
     w && /* @__PURE__ */ l.jsx("p", { className: "hmi-framework-description", children: w }),
     h === "segments" && /* @__PURE__ */ l.jsx("div", { className: "hmi-framework-segments", role: "group", "aria-label": y, children: G.map((N) => /* @__PURE__ */ l.jsx(
@@ -13202,7 +13222,7 @@ function ou({ control: c, values: r, session: u, store: o, onFeedback: f }) {
     h === "status" && /* @__PURE__ */ l.jsx("output", { className: "hmi-framework-value", children: T })
   ] }) });
 }
-function uu({ page: c, snapshot: r, store: u, onFeedback: o }) {
+function du({ page: c, snapshot: r, store: u, onFeedback: o }) {
   return c ? c.pending ? /* @__PURE__ */ l.jsx("div", { className: "hmi-settings-framework", children: /* @__PURE__ */ l.jsxs("section", { className: "hmi-framework-section", children: [
     /* @__PURE__ */ l.jsx("h2", { children: c.title }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-framework-card hmi-framework-empty", children: [
@@ -13213,7 +13233,7 @@ function uu({ page: c, snapshot: r, store: u, onFeedback: o }) {
     /* @__PURE__ */ l.jsx("h2", { children: f.title }),
     f.description && /* @__PURE__ */ l.jsx("p", { className: "hmi-framework-description", children: f.description }),
     /* @__PURE__ */ l.jsx("div", { className: "hmi-framework-card", children: f.controls.map((p, y) => /* @__PURE__ */ l.jsx(
-      ou,
+      uu,
       {
         control: p,
         values: r.values,
@@ -13354,7 +13374,7 @@ const S3 = [
       }
     ]
   }
-], du = {
+], fu = {
   "quick/main": {
     sourceId: "C04012A1-1D00-4C72-B9D8-F8CBFBDEC427",
     title: "快捷",
@@ -14718,7 +14738,7 @@ const S3 = [
       "隐私安全原稿复制两行完全相同的信息隐藏（同文案同初值），没有不同用途标识；框架暂合为一个语义状态，后续设计澄清后再拆分。"
     ]
   }
-}, fu = {
+}, hu = {
   exteriorLightMode: {
     type: "choice",
     choices: [
@@ -15238,22 +15258,22 @@ const S3 = [
     type: "boolean",
     default: !0
   }
-}, Is = "var(--hmi-text-secondary)", q1 = (c, r) => (u) => c.set(r, u), lt = (c, r, u) => ({ value: c, label: r, ...u ? { icon: u } : {} }), hu = /* @__PURE__ */ l.jsx(Qt, { name: "info", className: "hmi-le-row-info" });
+}, Is = "var(--hmi-text-secondary)", q1 = (c, r) => (u) => c.set(r, u), lt = (c, r, u) => ({ value: c, label: r, ...u ? { icon: u } : {} }), mu = /* @__PURE__ */ l.jsx(Qt, { name: "info", className: "hmi-le-row-info" });
 function Aa({ y: c, title: r, field: u, snapshot: o, store: f, withInfo: h = !1, ...p }) {
   return /* @__PURE__ */ l.jsxs(Je, { y: c - 8, value: o.values[u], onChange: q1(f, u), label: r, ...p, children: [
     r,
-    h && hu
+    h && mu
   ] });
 }
 function R0({ y: c, children: r, ...u }) {
   return /* @__PURE__ */ l.jsx(Rt, { y: c, size: 20, lineHeight: 30, color: Is, ...u, children: r });
 }
-function mu({ snapshot: c, store: r }) {
+function pu({ snapshot: c, store: r }) {
   const u = c.values;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-page", children: [
     /* @__PURE__ */ l.jsx(vt, { title: "车外灯光", y: 240, height: 874 }),
     /* @__PURE__ */ l.jsx(ze, { y: 332, children: "车外灯光" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 398, width: 1030, label: "车外灯光", value: u.exteriorLightMode, onChange: q1(r, "exteriorLightMode"), items: [
+    /* @__PURE__ */ l.jsx(kt, { y: 398, width: 1030, label: "车外灯光", value: u.exteriorLightMode, onChange: q1(r, "exteriorLightMode"), items: [
       lt("off", "关闭"),
       { ...lt("lowBeam", "", "low-beam"), ariaLabel: "近光灯" },
       { ...lt("position", "", "position-light"), ariaLabel: "位置灯" },
@@ -15266,7 +15286,7 @@ function mu({ snapshot: c, store: r }) {
     /* @__PURE__ */ l.jsx(et, { y: 534 }),
     /* @__PURE__ */ l.jsx(Qt, { common: !0, name: "headlight-height", style: Oe(440, 590, 48, 48) }),
     /* @__PURE__ */ l.jsx(ze, { x: 496, y: 593, children: "前照明灯高度调节" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 662, label: "前照明灯高度调节", value: u.headlightHeight, onChange: q1(r, "headlightHeight"), items: [
+    /* @__PURE__ */ l.jsx(kt, { y: 662, label: "前照明灯高度调节", value: u.headlightHeight, onChange: q1(r, "headlightHeight"), items: [
       lt("lowest", "最低"),
       lt("low", "低"),
       lt("middle", "中"),
@@ -15278,24 +15298,24 @@ function mu({ snapshot: c, store: r }) {
     /* @__PURE__ */ l.jsx(Je, { y: 1014, value: u.rearPositionWithDrl, onChange: q1(r, "rearPositionWithDrl"), label: "后位置灯随日行灯开启", description: "白天日行灯点亮时，后位置灯同步点亮", children: "后位置灯随日行灯开启" }),
     /* @__PURE__ */ l.jsx(vt, { title: "场景灯光", y: 1230, height: 882 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1322, children: "伴我回家" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 1388, label: "伴我回家", value: u.followMeHome, onChange: q1(r, "followMeHome"), items: [lt("off", "关闭"), lt("15", "15s"), lt("30", "30s"), lt("60", "60s")] }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1388, label: "伴我回家", value: u.followMeHome, onChange: q1(r, "followMeHome"), items: [lt("off", "关闭"), lt("15", "15s"), lt("30", "30s"), lt("60", "60s")] }),
     /* @__PURE__ */ l.jsx(R0, { y: 1484, children: "锁车后大灯开启，照亮回家的路" }),
     /* @__PURE__ */ l.jsx(et, { y: 1570 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1626, children: "迎送宾灯光" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 1692, label: "迎送宾灯光", value: u.welcomeLighting, onChange: q1(r, "welcomeLighting"), items: [lt("off", "关闭"), lt("cheerful", "欢快"), lt("comfort", "舒适"), lt("free", "自由")] }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1692, label: "迎送宾灯光", value: u.welcomeLighting, onChange: q1(r, "welcomeLighting"), items: [lt("off", "关闭"), lt("cheerful", "欢快"), lt("comfort", "舒适"), lt("free", "自由")] }),
     /* @__PURE__ */ l.jsx(et, { y: 1828 }),
     /* @__PURE__ */ l.jsx(Aa, { y: 1884, title: "充电光效", field: "chargingLightEffect", snapshot: c, store: r }),
     /* @__PURE__ */ l.jsx(Aa, { y: 2028, title: "顶灯自动开启", field: "automaticDomeLight", snapshot: c, store: r })
   ] });
 }
-function pu({ snapshot: c, store: r }) {
+function gu({ snapshot: c, store: r }) {
   const u = wa("/hmi-assets/settings/detail-light-energy/cabin.png", "/hmi-assets/settings/detail-light-energy/cabin-light.webp"), o = c.values;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-page", children: [
     /* @__PURE__ */ l.jsx("div", { className: "hmi-le-cabin-mask-x", style: Oe(408, 88, 1448, 614), "aria-hidden": "true", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-le-cabin-mask-y", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-le-cabin-inner-x", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-le-cabin-inner-y", children: /* @__PURE__ */ l.jsx(Re, { src: u, alt: "", draggable: "false", fetchPriority: "high" }) }) }) }) }),
     /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-setting-action hmi-le-ambient-power", style: Oe(971, 582, 322, 80), "aria-label": "氛围灯", "aria-pressed": o.ambientEnabled, onClick: () => r.set("ambientEnabled", !o.ambientEnabled), children: /* @__PURE__ */ l.jsx(Qt, { common: !0, name: "close" }) }),
     /* @__PURE__ */ l.jsx(La, { y: 702, height: 468 }),
     /* @__PURE__ */ l.jsx(ze, { y: 734, children: "模式设置" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 800, width: 676, label: "氛围灯模式", value: o.ambientMode, onChange: q1(r, "ambientMode"), disabled: !o.ambientEnabled, items: [lt("static", "静态"), lt("music", "音乐律动")] }),
+    /* @__PURE__ */ l.jsx(kt, { y: 800, width: 676, label: "氛围灯模式", value: o.ambientMode, onChange: q1(r, "ambientMode"), disabled: !o.ambientEnabled, items: [lt("static", "静态"), lt("music", "音乐律动")] }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-brightness", style: Oe(1148, 800, 676, 80), children: [
       /* @__PURE__ */ l.jsx("div", { className: "hmi-le-brightness-fill", style: { width: Math.max(24, 684 * o.ambientBrightness) } }),
       /* @__PURE__ */ l.jsx(Qt, { name: "nav-lights", className: "hmi-le-brightness-icon" }),
@@ -15303,7 +15323,7 @@ function pu({ snapshot: c, store: r }) {
     ] }),
     /* @__PURE__ */ l.jsx(et, { y: 936 }),
     /* @__PURE__ */ l.jsx(ze, { y: 992, children: "颜色选择" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 1058, width: 676, label: "氛围灯颜色模式", value: o.ambientColorMode, onChange: q1(r, "ambientColorMode"), disabled: !o.ambientEnabled, items: [lt("single", "单色"), lt("multiple", "多色")] }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1058, width: 676, label: "氛围灯颜色模式", value: o.ambientColorMode, onChange: q1(r, "ambientColorMode"), disabled: !o.ambientEnabled, items: [lt("single", "单色"), lt("multiple", "多色")] }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-hue", style: Oe(1148, 1058, 676, 80), children: [
       /* @__PURE__ */ l.jsx("div", { className: "hmi-le-hue-gradient" }),
       /* @__PURE__ */ l.jsx("span", { className: "hmi-le-hue-thumb", style: { left: 4 + 600 * o.ambientHuePosition } }),
@@ -15311,7 +15331,7 @@ function pu({ snapshot: c, store: r }) {
     ] })
   ] });
 }
-function gu({ snapshot: c, store: r, discharge: u }) {
+function vu({ snapshot: c, store: r, discharge: u }) {
   const o = u ? "dischargeLimit" : "chargeLimit", f = c.values[o], h = u ? 93 + (f - 15) * 6.68 : 627 + (f - 92) * 6.68;
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
     /* @__PURE__ */ l.jsx("div", { className: `hmi-le-energy-bar ${u ? "is-discharge" : ""}`, style: Oe(468, 900, 676, 80), children: /* @__PURE__ */ l.jsx("div", {}) }),
@@ -15345,10 +15365,10 @@ function Q9({ snapshot: c, store: r, onFeedback: u, discharge: o = !1 }) {
     /* @__PURE__ */ l.jsx(et, { x: 468, y: 658, width: 676 }),
     /* @__PURE__ */ l.jsx(ze, { x: 468, y: 714, info: !1, children: "充电限值" }),
     /* @__PURE__ */ l.jsx(Rt, { x: 468, y: 760, size: 28, lineHeight: 42, color: Is, children: o ? "设置放电电量过低，请关注电量并及时补能" : "充电至该电量将需要更长时间，建议长途出行时使用" }),
-    /* @__PURE__ */ l.jsx(gu, { snapshot: c, store: r, discharge: o })
+    /* @__PURE__ */ l.jsx(vu, { snapshot: c, store: r, discharge: o })
   ] });
 }
-function vu({ snapshot: c, store: r, onFeedback: u }) {
+function yu({ snapshot: c, store: r, onFeedback: u }) {
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-page", children: [
     /* @__PURE__ */ l.jsx(Q9, { snapshot: c, store: r, onFeedback: u }),
     /* @__PURE__ */ l.jsx(La, { y: 1154, height: 1024 }),
@@ -15364,11 +15384,11 @@ function vu({ snapshot: c, store: r, onFeedback: u }) {
     /* @__PURE__ */ l.jsx(Aa, { y: 1730, title: "导航在途预热/预冷", field: "navigationBatteryConditioning", snapshot: c, store: r, withInfo: !0 }),
     /* @__PURE__ */ l.jsx(et, { y: 1898 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1954, children: "充电电流限值" }),
-    /* @__PURE__ */ l.jsx(lu, { y: 2020, width: 676, min: 5, max: 32, step: 1, minLabel: "5A", maxLabel: "32A", suffix: "A", label: "充电电流限值", value: c.values.chargeCurrentLimit, onChange: q1(r, "chargeCurrentLimit"), thumbWidth: 152 }),
+    /* @__PURE__ */ l.jsx(su, { y: 2020, width: 676, min: 5, max: 32, step: 1, minLabel: "5A", maxLabel: "32A", suffix: "A", label: "充电电流限值", value: c.values.chargeCurrentLimit, onChange: q1(r, "chargeCurrentLimit"), thumbWidth: 152 }),
     /* @__PURE__ */ l.jsx(R0, { y: 2116, children: "请根据当前充电设备与环境选择合适电流，仅针对交流充电生效" })
   ] });
 }
-function yu({ snapshot: c, store: r, onFeedback: u }) {
+function Cu({ snapshot: c, store: r, onFeedback: u }) {
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-le-page", children: [
     /* @__PURE__ */ l.jsx(Q9, { snapshot: c, store: r, onFeedback: u, discharge: !0 }),
     /* @__PURE__ */ l.jsx(La, { y: 1120, height: 320 }),
@@ -15376,12 +15396,12 @@ function yu({ snapshot: c, store: r, onFeedback: u }) {
     /* @__PURE__ */ l.jsx(Aa, { y: 1296, title: "电源插座", field: "powerSocket", snapshot: c, store: r, withInfo: !0 })
   ] });
 }
-const Cu = {
-  "lights/exterior": { Component: mu, height: 2296, sourceId: "59E2842E-13E3-41B8-B6F8-53491694F82E" },
-  "lights/ambient": { Component: pu, height: 1298, originY: 88, sourceId: "DA5CF9B2-5E94-4020-B406-118E3FC4B908" },
-  "energy/charge": { Component: vu, height: 2302, sourceId: "AA0717BC-8326-48E0-A12C-5072240D17E0" },
-  "energy/discharge": { Component: yu, height: 1564, sourceId: "D5DAA1CD-5B5E-409F-8DAF-5B4775DCC14D" }
-}, bu = `// Coordinates are on the full driving-mode card, including its empty right side.
+const bu = {
+  "lights/exterior": { Component: pu, height: 2296, sourceId: "59E2842E-13E3-41B8-B6F8-53491694F82E" },
+  "lights/ambient": { Component: gu, height: 1298, originY: 88, sourceId: "DA5CF9B2-5E94-4020-B406-118E3FC4B908" },
+  "energy/charge": { Component: yu, height: 2302, sourceId: "AA0717BC-8326-48E0-A12C-5072240D17E0" },
+  "energy/discharge": { Component: Cu, height: 1564, sourceId: "D5DAA1CD-5B5E-409F-8DAF-5B4775DCC14D" }
+}, xu = `// Coordinates are on the full driving-mode card, including its empty right side.
 // These asymmetric packets have a small hot head and a longer, dimmer wake.
 float flowPacket(float cycles, float head, float tail) {
     float d = fract(cycles + 0.5) - 0.5;
@@ -15538,7 +15558,7 @@ vec4 flowLight(vec2 p, vec3 source, float t, int mode) {
     if (mode == 3) return flowPerformance(p, source, t);
     return vec4(0.0);
 }
-`, xu = `// UVs are registered to the entire Sketch card, including its empty right side.
+`, wu = `// UVs are registered to the entire Sketch card, including its empty right side.
 float atmoBand(float distanceToPath, float width) {
   return exp(-distanceToPath * distanceToPath / (width * width));
 }
@@ -15630,7 +15650,7 @@ vec4 atmosphereLight(vec2 p, vec3 source, float t, int mode) {
   if (mode == 2) return comfortLight(p, source, t);
   return snowLight(p, source, t);
 }
-`, wu = `precision highp float;
+`, Au = `precision highp float;
 varying vec2 uv;
 uniform sampler2D uArt;
 uniform sampler2D uMask;
@@ -15770,13 +15790,13 @@ void main() {
   vec3 premul=clamp(base*alpha+delta,vec3(0.),vec3(alpha));
   gl_FragColor=vec4(premul,alpha)*matte;
 }
-`, Au = ["sport", "eco", "comfort", "performance", "snow"], Lu = `attribute vec2 point;
+`, Lu = ["sport", "eco", "comfort", "performance", "snow"], Su = `attribute vec2 point;
 varying vec2 uv;
 void main() {
   uv = vec2((point.x+1.)*.36,(1.-point.y)*.5);
   gl_Position=vec4(point,0.,1.);
-}`, Su = wu.replace("#include FLOW", bu).replace("#include ATMOSPHERE", xu);
-function Eu(c) {
+}`, Eu = Au.replace("#include FLOW", xu).replace("#include ATMOSPHERE", wu);
+function ju(c) {
   const r = document.createElement("canvas");
   r.width = 1040, r.height = 500;
   const u = r.getContext("2d");
@@ -15800,7 +15820,7 @@ function Eu(c) {
   }
   return r;
 }
-function ju(c) {
+function Du(c) {
   const r = document.createElement("canvas");
   r.width = 128, r.height = 64;
   const u = r.getContext("2d");
@@ -15819,9 +15839,9 @@ function ju(c) {
   }
   return { width: r.width, height: r.height, values: f };
 }
-function Du(c, r) {
+function ku(c, r) {
   const u = r.createProgram(), o = [];
-  for (const [N, te] of [[r.VERTEX_SHADER, Lu], [r.FRAGMENT_SHADER, Su]]) {
+  for (const [N, te] of [[r.VERTEX_SHADER, Su], [r.FRAGMENT_SHADER, Eu]]) {
     const ne = r.createShader(N);
     r.shaderSource(ne, te), r.compileShader(ne), r.attachShader(u, ne), o.push(ne);
   }
@@ -15839,16 +15859,16 @@ function Du(c, r) {
     const ne = r.createTexture();
     return r.activeTexture(r.TEXTURE0 + te), r.bindTexture(r.TEXTURE_2D, ne), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_S, r.CLAMP_TO_EDGE), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_T, r.CLAMP_TO_EDGE), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_MIN_FILTER, r.LINEAR), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_MAG_FILTER, r.LINEAR), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA, 1, 1, 0, r.RGBA, r.UNSIGNED_BYTE, new Uint8Array(4)), r.uniform1i(r.getUniformLocation(u, N), te), ne;
   }), v = r.getUniformLocation(u, "uMode"), w = r.getUniformLocation(u, "uTime"), b = r.getUniformLocation(u, "uHandoff"), T = r.getUniformLocation(u, "uWheelPace"), D = r.getUniformLocation(u, "uCard"), G = r.getUniformLocation(u, "uLight");
-  let W = null, F = !1, H = !1;
+  let W = null, Y = !1, H = !1;
   return {
     use(N, te, ne, J, he) {
       if (N === W) return;
-      F = !!W, [g[0], g[2]] = [g[2], g[0]], r.activeTexture(r.TEXTURE2), r.bindTexture(r.TEXTURE_2D, g[2]), W = N;
-      const ee = Au.indexOf(te);
-      if ([N, Eu(ee)].forEach((j, I) => {
+      Y = !!W, [g[0], g[2]] = [g[2], g[0]], r.activeTexture(r.TEXTURE2), r.bindTexture(r.TEXTURE_2D, g[2]), W = N;
+      const ee = Lu.indexOf(te);
+      if ([N, ju(ee)].forEach((j, I) => {
         r.activeTexture(r.TEXTURE0 + I), r.bindTexture(r.TEXTURE_2D, g[I]), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA, r.RGBA, r.UNSIGNED_BYTE, j);
       }), ee === 0 && (r.uniform2f(T, ne, J), !H)) {
-        const j = ju(N);
+        const j = Du(N);
         r.activeTexture(r.TEXTURE3), r.bindTexture(r.TEXTURE_2D, g[3]), r.texImage2D(r.TEXTURE_2D, 0, r.LUMINANCE, j.width, j.height, 0, r.LUMINANCE, r.UNSIGNED_BYTE, j.values), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_S, r.MIRRORED_REPEAT), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_T, r.MIRRORED_REPEAT), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_MIN_FILTER, r.LINEAR_MIPMAP_LINEAR), r.generateMipmap(r.TEXTURE_2D), H = !0;
       }
       he ? r.uniform3f(D, 238 / 255, 242 / 255, 252 / 255) : r.uniform3f(D, 0.098, 0.094, 0.102), r.uniform1f(G, Number(he)), r.uniform1i(v, ee);
@@ -15859,21 +15879,21 @@ function Du(c, r) {
     },
     draw(N) {
       const te = Math.min(1, N / 0.32);
-      r.uniform1f(b, F ? 1 - te * te * (3 - 2 * te) : 0), r.uniform1f(w, N), r.drawArrays(r.TRIANGLES, 0, 3);
+      r.uniform1f(b, Y ? 1 - te * te * (3 - 2 * te) : 0), r.uniform1f(w, N), r.drawArrays(r.TRIANGLES, 0, 3);
     },
     dispose() {
       g.forEach((N) => r.deleteTexture(N)), r.deleteBuffer(p), r.deleteProgram(u);
     }
   };
 }
-function ku({ image: c, mode: r, visible: u, wheelPeriod: o, wheelRise: f, light: h }) {
+function Mu({ image: c, mode: r, visible: u, wheelPeriod: o, wheelRise: f, light: h }) {
   const p = R.useRef(null), y = R.useRef(null), g = R.useRef(null);
   return R.useLayoutEffect(() => {
     var v;
     y.current = { image: c, mode: r, visible: u, wheelPeriod: o, wheelRise: f, light: h }, (v = g.current) == null || v.call(g);
   }, [c, r, u, o, f, h]), R.useLayoutEffect(() => {
     const v = p.current, w = matchMedia("(prefers-reduced-motion:reduce)");
-    let b = null, T = null, D = 0, G = 0, W = 0, F = null, H = !1;
+    let b = null, T = null, D = 0, G = 0, W = 0, Y = null, H = !1;
     function N() {
       cancelAnimationFrame(D), D = 0, G = 0;
     }
@@ -15889,16 +15909,16 @@ function ku({ image: c, mode: r, visible: u, wheelPeriod: o, wheelRise: f, light
       if (!T) {
         if (b = v.getContext("webgl", { alpha: !0, antialias: !1, depth: !1, stencil: !1, premultipliedAlpha: !0 }), !b || b.isContextLost()) return;
         try {
-          T = Du(v, b);
+          T = ku(v, b);
         } catch (P) {
           console.error("Driving light shader", P), H = !0;
           return;
         }
       }
-      F !== ee && (T.use(ee, j, U, k, O), F = ee, W = 0, G = 0), T.resize(), T.draw(W), D || (D = requestAnimationFrame(te));
+      Y !== ee && (T.use(ee, j, U, k, O), Y = ee, W = 0, G = 0), T.resize(), T.draw(W), D || (D = requestAnimationFrame(te));
     }
     const J = (ee) => {
-      ee.preventDefault(), N(), T = null, F = null;
+      ee.preventDefault(), N(), T = null, Y = null;
     }, he = () => {
       H = !1, ne();
     };
@@ -15918,7 +15938,7 @@ const G9 = {
   snow: { period: 4.4, rise: 2.05, reflection: 0.08, axles: [[420, 675.5, 55.5, 54, 800], [1018.5, 676, 54.5, 54.5, 801]] }
 }, Us = "/hmi-assets/settings/cars";
 let si;
-function Mu(c) {
+function Bu(c) {
   if (si) return si;
   const r = c.naturalWidth / 4, u = 2 * Math.PI / (80 * G9.sport.period);
   return si = [0, 1].map((o) => {
@@ -15934,7 +15954,7 @@ function Mu(c) {
     return f;
   }), si;
 }
-function Bu({ surface: c }) {
+function Tu({ surface: c }) {
   const r = R.useRef(null);
   return R.useLayoutEffect(() => {
     r.current.getContext("2d").drawImage(c, 0, 0);
@@ -15953,37 +15973,37 @@ function h9({ axle: c, rear: r, reflected: u, shutter: o }) {
   };
   return /* @__PURE__ */ l.jsxs("div", { "aria-hidden": "true", className: "hmi-wheel" + (u ? " hmi-wheel-reflection" : ""), style: v, children: [
     (!u || !o) && /* @__PURE__ */ l.jsx("i", { className: "hmi-wheel-base" }),
-    /* @__PURE__ */ l.jsx("span", { className: "hmi-wheel-face", children: o ? /* @__PURE__ */ l.jsx(Bu, { surface: o }) : /* @__PURE__ */ l.jsx("i", { className: "hmi-wheel-spokes" }) }),
+    /* @__PURE__ */ l.jsx("span", { className: "hmi-wheel-face", children: o ? /* @__PURE__ */ l.jsx(Tu, { surface: o }) : /* @__PURE__ */ l.jsx("i", { className: "hmi-wheel-spokes" }) }),
     !u && /* @__PURE__ */ l.jsx("i", { className: "hmi-wheel-light" })
   ] });
 }
-function Tu({ mode: c }) {
+function _u({ mode: c }) {
   const r = R.useRef(null), u = R.useContext(c4), o = `${Us}/${c.key}${u ? "-light" : ""}.webp`, [f, h] = R.useState(!1), [p, y] = R.useState(() => ({ mode: c, light: u, src: o, moving: !1 }));
   R.useEffect(() => {
     let G = !0;
-    const W = t9(`${Us}/wheels/${c.key}.webp`, "auto").catch(() => null), F = { mode: c, light: u, src: o, moving: !1 };
+    const W = t9(`${Us}/wheels/${c.key}.webp`, "auto").catch(() => null), Y = { mode: c, light: u, src: o, moving: !1 };
     return t9(o).then(async (H) => {
       if (!G) return;
-      y({ ...F, image: H });
+      y({ ...Y, image: H });
       const N = await W;
       G && N && y({
-        ...F,
+        ...Y,
         image: H,
         moving: !0,
-        shutters: c.key === "sport" ? Mu(N) : null
+        shutters: c.key === "sport" ? Bu(N) : null
       });
     }).catch(() => {
-      G && y(F);
+      G && y(Y);
     }), () => {
       G = !1;
     };
   }, [c, u, o]), R.useEffect(() => {
     let G = !1;
-    const W = () => h(G && !document.hidden), F = new IntersectionObserver(([H]) => {
+    const W = () => h(G && !document.hidden), Y = new IntersectionObserver(([H]) => {
       G = H.isIntersecting, W();
     });
-    return F.observe(r.current), document.addEventListener("visibilitychange", W), () => {
-      F.disconnect(), document.removeEventListener("visibilitychange", W);
+    return Y.observe(r.current), document.addEventListener("visibilitychange", W), () => {
+      Y.disconnect(), document.removeEventListener("visibilitychange", W);
     };
   }, []);
   const { key: g, title: v } = p.mode, { axles: w, period: b, rise: T, reflection: D } = G9[g];
@@ -15995,17 +16015,17 @@ function Tu({ mode: c }) {
     "--reflection-strength": D
   }, children: [
     /* @__PURE__ */ l.jsx(r4, { name: g, src: p.src, label: `${v}模式车模` }),
-    /* @__PURE__ */ l.jsx(ku, { image: p.image, light: p.light, mode: g, visible: f, wheelPeriod: b, wheelRise: T }),
+    /* @__PURE__ */ l.jsx(Mu, { image: p.image, light: p.light, mode: g, visible: f, wheelPeriod: b, wheelRise: T }),
     p.moving && /* @__PURE__ */ l.jsx("div", { className: "hmi-wheel-layers", "aria-hidden": "true", children: w.map((G, W) => {
-      var F, H;
+      var Y, H;
       return /* @__PURE__ */ l.jsxs(E3.Fragment, { children: [
-        /* @__PURE__ */ l.jsx(h9, { axle: G, rear: W === 1, shutter: (F = p.shutters) == null ? void 0 : F[W] }),
+        /* @__PURE__ */ l.jsx(h9, { axle: G, rear: W === 1, shutter: (Y = p.shutters) == null ? void 0 : Y[W] }),
         /* @__PURE__ */ l.jsx(h9, { axle: G, rear: W === 1, shutter: (H = p.shutters) == null ? void 0 : H[W], reflected: !0 })
       ] }, W);
     }) }, g)
   ] });
 }
-const Y9 = (c) => `/hmi-assets/settings/detail-driving/${c}.png`, F9 = (c) => `/hmi-assets/settings/detail-driving/${c}-light.webp`, J2 = (c, r) => c.map((u, o) => ({ value: u, label: r[o] })), m9 = J2(["low", "middle", "high"], ["低", "中", "高"]), qs = [
+const F9 = (c) => `/hmi-assets/settings/detail-driving/${c}.png`, Y9 = (c) => `/hmi-assets/settings/detail-driving/${c}-light.webp`, J2 = (c, r) => c.map((u, o) => ({ value: u, label: r[o] })), m9 = J2(["low", "middle", "high"], ["低", "中", "高"]), qs = [
   { key: "sport", title: "运动", description: "动力响应更积极，转向反馈更直接", summary: "低趴姿态，迅捷响应", color: "color(display-p3 0.8941176471 0.2705882353 0.2352941176)", wordWidth: 135 },
   { key: "eco", title: "经济", description: "降低能耗，延长续航", summary: "节能续航，柔和平顺", color: "color(display-p3 0.0708705882 0.8802784314 0.4196039216)", wordWidth: 98 },
   { key: "comfort", title: "舒适", description: "轻松平顺，适合日常通勤", summary: "轻松驾控，静谧平稳", color: "var(--hmi-source-blue)", wordWidth: 165 },
@@ -16018,13 +16038,13 @@ function M0({ y: c, children: r }) {
 function ci(c) {
   return /* @__PURE__ */ l.jsx("div", { className: "hmi-dad-compact-toggle", children: /* @__PURE__ */ l.jsx(Je, { ...c, style: { height: 112 } }) });
 }
-function _u({ value: c, onChange: r }) {
+function zu({ value: c, onChange: r }) {
   const u = qs.find((o) => o.key === c) || qs[0];
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
-    /* @__PURE__ */ l.jsx(vt, { title: "驾驶模式", y: 144, height: 696, children: /* @__PURE__ */ l.jsx(Tu, { mode: u }) }),
+    /* @__PURE__ */ l.jsx(vt, { title: "驾驶模式", y: 144, height: 696, children: /* @__PURE__ */ l.jsx(_u, { mode: u }) }),
     /* @__PURE__ */ l.jsx(Rt, { x: 468, y: 264, size: 36, lineHeight: 54, weight: 600, children: u.title }),
     /* @__PURE__ */ l.jsx("span", { "aria-hidden": "true", className: "hmi-driving-mode-dot", style: { ...Oe(552, 287, 8, 8), background: u.color } }),
-    /* @__PURE__ */ l.jsx(Z9, { src: Y9(`word-${u.key}`), lightSrc: F9(`word-${u.key}`), x: 570, y: 268, width: u.wordWidth, height: 53 }),
+    /* @__PURE__ */ l.jsx(Z9, { src: F9(`word-${u.key}`), lightSrc: Y9(`word-${u.key}`), x: 570, y: 268, width: u.wordWidth, height: 53 }),
     /* @__PURE__ */ l.jsxs("div", { className: "hmi-driving-mode-enabled", style: { ...Oe(468, 342, 130, 48), "--mode-color": u.color }, children: [
       /* @__PURE__ */ l.jsx("span", { className: "hmi-driving-mode-check", children: /* @__PURE__ */ l.jsx(Qt, { name: "check", common: !0, style: u.key === "snow" ? { filter: "brightness(0)" } : void 0 }) }),
       /* @__PURE__ */ l.jsx("span", { className: "hmi-driving-mode-enabled-text", children: "已启用" })
@@ -16037,22 +16057,22 @@ function _u({ value: c, onChange: r }) {
     ] }, o.key)) })
   ] });
 }
-function zu({ snapshot: c, store: r }) {
+function Nu({ snapshot: c, store: r }) {
   const u = c.values, o = (f) => (h) => r.set(f, h);
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-driving-detail", children: [
-    /* @__PURE__ */ l.jsx(_u, { value: u.drivingMode, onChange: o("drivingMode") }),
+    /* @__PURE__ */ l.jsx(zu, { value: u.drivingMode, onChange: o("drivingMode") }),
     /* @__PURE__ */ l.jsx(vt, { title: "驾驶感受", y: 956, height: 704 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1048, children: "能量回收等级" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 1114, value: u.regenerationLevel, onChange: o("regenerationLevel"), label: "能量回收等级", items: [...m9, { value: "adaptive", label: "自适应" }] }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1114, value: u.regenerationLevel, onChange: o("regenerationLevel"), label: "能量回收等级", items: [...m9, { value: "adaptive", label: "自适应" }] }),
     /* @__PURE__ */ l.jsx(M0, { y: 1210, children: "根据前方路况自动调节能量回收强度，减少能量损耗并提升驾驶体验" }),
     /* @__PURE__ */ l.jsx(et, { y: 1296 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1352, children: "动力模式" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 1418, width: 1030, value: u.powerMode, onChange: o("powerMode"), label: "动力模式", items: J2(["electric", "hybrid", "preserve"], ["纯电优先", "油电混动", "保电模式"]) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1418, width: 1030, value: u.powerMode, onChange: o("powerMode"), label: "动力模式", items: J2(["electric", "hybrid", "preserve"], ["纯电优先", "油电混动", "保电模式"]) }),
     /* @__PURE__ */ l.jsx(M0, { y: 1514, children: "根据前方路况自动调节能量回收强度，减少能量损耗并提升驾驶体验" }),
     /* @__PURE__ */ l.jsx(ci, { y: 1576, value: u.forceElectric, onChange: o("forceElectric"), children: "强制纯电" }),
     /* @__PURE__ */ l.jsx(vt, { title: "悬架", y: 1776, height: 864 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1868, info: !1, children: "悬架高度" }),
-    /* @__PURE__ */ l.jsx("div", { className: "hmi-driving-suspension-height", children: /* @__PURE__ */ l.jsx(Dt, { y: 1934, width: 1030, value: u.suspensionHeight, onChange: o("suspensionHeight"), label: "悬架高度", items: m9, disabled: u.suspensionServiceMode }) }),
+    /* @__PURE__ */ l.jsx("div", { className: "hmi-driving-suspension-height", children: /* @__PURE__ */ l.jsx(kt, { y: 1934, width: 1030, value: u.suspensionHeight, onChange: o("suspensionHeight"), label: "悬架高度", items: m9, disabled: u.suspensionServiceMode }) }),
     /* @__PURE__ */ l.jsx(M0, { y: 2030, children: "根据前方路况自动调节悬架高度，提高驾驶员行驶体检" }),
     /* @__PURE__ */ l.jsx(ci, { y: 2092, value: u.speedAdaptiveSuspension, onChange: o("speedAdaptiveSuspension"), children: "悬架高度随车速自动调节" }),
     /* @__PURE__ */ l.jsx(Je, { y: 2236, value: u.easyLoading, onChange: o("easyLoading"), description: "开启后，开后备箱时后轴下降到便捷载物高度", children: "便捷载物" }),
@@ -16066,7 +16086,7 @@ function zu({ snapshot: c, store: r }) {
     /* @__PURE__ */ l.jsx(Je, { y: 3472, value: u.crabMode, onChange: o("crabMode"), description: "前后轮按照相同转角转动，车辆沿着车轮方向斜线行驶", children: "蟹行模式" }),
     /* @__PURE__ */ l.jsx(et, { y: 3656 }),
     /* @__PURE__ */ l.jsx(ze, { y: 3712, info: !1, children: "自动驻车" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 3778, width: 676, value: u.autoHoldActivation, onChange: o("autoHoldActivation"), label: "自动驻车", items: J2(["automatic", "deepPress"], ["自动激活", "深踩激活"]) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 3778, width: 676, value: u.autoHoldActivation, onChange: o("autoHoldActivation"), label: "自动驻车", items: J2(["automatic", "deepPress"], ["自动激活", "深踩激活"]) }),
     /* @__PURE__ */ l.jsx(M0, { y: 3874, children: "车辆刹停后，将自动激活驻车" })
   ] });
 }
@@ -16075,8 +16095,8 @@ function w3({ name: c, y: r }) {
   return /* @__PURE__ */ l.jsx(
     Z9,
     {
-      src: Y9(c),
-      lightSrc: F9(c),
+      src: F9(c),
+      lightSrc: Y9(c),
       x: 1348,
       y: r,
       width: 476,
@@ -16087,14 +16107,14 @@ function w3({ name: c, y: r }) {
     }
   );
 }
-function Nu({ snapshot: c, store: r }) {
+function Ru({ snapshot: c, store: r }) {
   const u = c.values, o = (f) => (h) => r.set(f, h);
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-active-safety-detail", children: [
     /* @__PURE__ */ l.jsx(vt, { title: "前向安全", y: 256, height: 850 }),
     /* @__PURE__ */ l.jsx(Je, { y: 348, value: u.forwardCollisionWarning, onChange: o("forwardCollisionWarning"), description: "车辆前方存在碰撞风险时，发出警报提醒", children: "前向碰撞预警" }),
     /* @__PURE__ */ l.jsx(w3, { name: "forward-collision", y: 340 }),
     /* @__PURE__ */ l.jsx(ze, { y: 508, info: !1, children: "灵敏度设置" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 574, width: 1030, value: u.forwardWarningSensitivity, onChange: o("forwardWarningSensitivity"), label: "前向碰撞预警灵敏度", disabled: !u.forwardCollisionWarning, items: J2(["low", "middle", "high"], ["低挡", "中挡", "高挡"]) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 574, width: 1030, value: u.forwardWarningSensitivity, onChange: o("forwardWarningSensitivity"), label: "前向碰撞预警灵敏度", disabled: !u.forwardCollisionWarning, items: J2(["low", "middle", "high"], ["低挡", "中挡", "高挡"]) }),
     /* @__PURE__ */ l.jsx(et, { y: 710 }),
     /* @__PURE__ */ l.jsx(Je, { y: 766, value: u.automaticEmergencyBraking, onChange: o("automaticEmergencyBraking"), description: "车辆前方存在碰撞风险时，进行自动紧急制动", children: "自动紧急制动" }),
     /* @__PURE__ */ l.jsx(w3, { name: "emergency-braking", y: 740 }),
@@ -16111,15 +16131,15 @@ function Nu({ snapshot: c, store: r }) {
     /* @__PURE__ */ l.jsx(Je, { y: 1862, value: u.laneDepartureAssist, onChange: o("laneDepartureAssist"), description: "检测到车辆偏离车道时，将报警提示或辅助转向", children: "车道偏离辅助" }),
     /* @__PURE__ */ l.jsx(w3, { name: "lane-departure", y: 1854 }),
     /* @__PURE__ */ l.jsx(ze, { y: 2022, info: !1, children: "辅助模式" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 2088, width: 676, value: u.laneAssistMode, onChange: o("laneAssistMode"), label: "车道偏离辅助模式", disabled: !u.laneDepartureAssist, items: J2(["warning", "warningAndAssist"], ["仅报警", "仅报警与辅助"]) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 2088, width: 676, value: u.laneAssistMode, onChange: o("laneAssistMode"), label: "车道偏离辅助模式", disabled: !u.laneDepartureAssist, items: J2(["warning", "warningAndAssist"], ["仅报警", "仅报警与辅助"]) }),
     /* @__PURE__ */ l.jsx(ze, { y: 2200, info: !1, children: "报警方式" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 2266, width: 676, value: u.laneWarningMode, onChange: o("laneWarningMode"), label: "车道偏离报警方式", disabled: !u.laneDepartureAssist, items: J2(["sound", "vibration"], ["声音", "振动"]) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 2266, width: 676, value: u.laneWarningMode, onChange: o("laneWarningMode"), label: "车道偏离报警方式", disabled: !u.laneDepartureAssist, items: J2(["sound", "vibration"], ["声音", "振动"]) }),
     /* @__PURE__ */ l.jsx(et, { y: 2402 }),
     /* @__PURE__ */ l.jsx(Je, { y: 2458, value: u.emergencyLaneKeeping, onChange: o("emergencyLaneKeeping"), description: "偏离车道存在碰撞风险，辅助车辆维持在自车道内", children: "紧急车道保持" }),
     /* @__PURE__ */ l.jsx(w3, { name: "lane-keeping", y: 2426 })
   ] });
 }
-function Ru({ value: c, onChange: r }) {
+function Ou({ value: c, onChange: r }) {
   const u = c <= 50 ? 342 * c / 50 : 342 + 326 * (c - 50) / 50;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-center-brightness", style: Oe(440, 330, 676, 80), children: [
     /* @__PURE__ */ l.jsx("span", { className: "hmi-center-brightness-fill", style: { width: u } }),
@@ -16128,29 +16148,29 @@ function Ru({ value: c, onChange: r }) {
     /* @__PURE__ */ l.jsx("input", { type: "range", min: "0", max: "100", step: "1", value: c, "aria-label": "中控屏亮度调节", onChange: (o) => r(Number(o.target.value)) })
   ] });
 }
-function Ou({ snapshot: c, store: r, onFeedback: u }) {
+function Uu({ snapshot: c, store: r, onFeedback: u }) {
   const o = c.values, f = (h) => (p) => r.set(h, p);
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-center-display-detail", children: [
     /* @__PURE__ */ l.jsx(La, { y: 232, height: 1030 }),
     /* @__PURE__ */ l.jsx(ze, { y: 264, info: !1, children: "中控屏亮度调节" }),
-    /* @__PURE__ */ l.jsx(Ru, { value: o.centerBrightness, onChange: f("centerBrightness") }),
+    /* @__PURE__ */ l.jsx(Ou, { value: o.centerBrightness, onChange: f("centerBrightness") }),
     /* @__PURE__ */ l.jsx(W2, { x: 1148, y: 330, width: 322, onClick: () => u == null ? void 0 : u("已记录自动亮度调节意图；自动调节规则待后续接入。"), children: "自动" }),
     /* @__PURE__ */ l.jsx(et, { y: 466 }),
     /* @__PURE__ */ l.jsx(ze, { y: 522, info: !1, children: "系统主题" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 588, width: 1030, value: o.systemTheme, onChange: f("systemTheme"), label: "系统主题", items: J2(["auto", "light", "dark"], ["自动", "浅色", "深色"]) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 588, width: 1030, value: o.systemTheme, onChange: f("systemTheme"), label: "系统主题", items: J2(["auto", "light", "dark"], ["自动", "浅色", "深色"]) }),
     /* @__PURE__ */ l.jsx(M0, { y: 684, children: "“自动”选项将根据日出日落时间自动切换深浅主题" }),
     /* @__PURE__ */ l.jsx(et, { y: 770 }),
     /* @__PURE__ */ l.jsx(ze, { y: 826, info: !1, children: "时间制式" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 892, width: 676, value: o.timeFormat, onChange: f("timeFormat"), label: "时间制式", items: J2(["12h", "24h"], ["12小时制", "24小时制"]) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 892, width: 676, value: o.timeFormat, onChange: f("timeFormat"), label: "时间制式", items: J2(["12h", "24h"], ["12小时制", "24小时制"]) }),
     /* @__PURE__ */ l.jsx(et, { y: 1028 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1084, info: !1, children: "清洁模式" }),
     /* @__PURE__ */ l.jsx(W2, { y: 1150, onClick: () => u == null ? void 0 : u("已记录屏幕清洁意图；原稿未提供后续面板。"), children: "屏幕清洁" })
   ] });
 }
-const Uu = {
-  "driving/main": { Component: zu, height: 4060, sourceId: "66576840-72FF-4E51-96E3-63092093DCD9" },
-  "assist/active": { Component: Nu, height: 2742, sourceId: "7F865A1B-FE21-4A36-9E84-3FAE1D34092A" },
-  "display/center": { Component: Ou, height: 1386, sourceId: "E774F988-391D-4062-868D-1BF6DF3384B8" }
+const qu = {
+  "driving/main": { Component: Nu, height: 4060, sourceId: "66576840-72FF-4E51-96E3-63092093DCD9" },
+  "assist/active": { Component: Ru, height: 2742, sourceId: "7F865A1B-FE21-4A36-9E84-3FAE1D34092A" },
+  "display/center": { Component: Uu, height: 1386, sourceId: "E774F988-391D-4062-868D-1BF6DF3384B8" }
 }, L3 = (c) => `/hmi-assets/settings/detail-sound/${c}.png`, Ps = (c) => `/hmi-assets/settings/detail-sound/${c}-light.webp`, o4 = "var(--hmi-text-secondary)", p9 = (c, r) => c.map((u, o) => ({ value: u, label: r[o] }));
 function V9() {
   const c = [
@@ -16172,7 +16192,7 @@ function V9() {
     r === "glow-soft" && /* @__PURE__ */ l.jsx("feGaussianBlur", { stdDeviation: "14.4814814814815" })
   ] }, r)) }) });
 }
-function qu({ x: c, y: r, label: u, field: o, icon: f, snapshot: h, store: p }) {
+function Hu({ x: c, y: r, label: u, field: o, icon: f, snapshot: h, store: p }) {
   const y = h.values[o], g = y <= 50 ? y / 50 * 342 : 342 + (y - 50) / 50 * 326;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-volume", style: Oe(c, r, 676, 80), children: [
     /* @__PURE__ */ l.jsx("span", { className: "hmi-sds-volume-fill", style: { width: g } }),
@@ -16193,7 +16213,7 @@ function qu({ x: c, y: r, label: u, field: o, icon: f, snapshot: h, store: p }) 
     )
   ] });
 }
-function Hu({ snapshot: c, store: r }) {
+function Zu({ snapshot: c, store: r }) {
   const { values: u } = c, o = (f, h, p, y) => /* @__PURE__ */ l.jsx(Je, { y: y ? p : p - 8, value: u[f], onChange: (g) => r.set(f, g), description: y, children: h }, f);
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-page hmi-sds-volume-page", children: [
     /* @__PURE__ */ l.jsx(vt, { title: "音源", y: 256, height: 388 }),
@@ -16204,7 +16224,7 @@ function Hu({ snapshot: c, store: r }) {
       [1148, 526, "导航", "navigationVolume", "volume-navigation"]
     ].map(([f, h, p, y, g]) => /* @__PURE__ */ l.jsxs(E3.Fragment, { children: [
       /* @__PURE__ */ l.jsx(ze, { x: f, y: h, info: !1, children: p }),
-      /* @__PURE__ */ l.jsx(qu, { x: f, y: h + 66, label: p, field: y, icon: g, snapshot: c, store: r })
+      /* @__PURE__ */ l.jsx(Hu, { x: f, y: h + 66, label: p, field: y, icon: g, snapshot: c, store: r })
     ] }, y)),
     /* @__PURE__ */ l.jsx(vt, { title: "舱内声音", y: 760, height: 1136 }),
     o("systemPromptSound", "系统提示音", 852, "屏幕按键反馈音、相机拍照提示音、通知提示音"),
@@ -16214,7 +16234,7 @@ function Hu({ snapshot: c, store: r }) {
     o("gearPromptSound", "换挡提示音", 1492, "功能关闭后，切换挡位时不会发出提示音"),
     /* @__PURE__ */ l.jsx(et, { y: 1676 }),
     /* @__PURE__ */ l.jsx(ze, { y: 1732, info: !1, children: "仪表提示音" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 1798, width: 1030, label: "仪表提示音", items: p9(["low", "middle", "high"], ["低", "中", "高"]), value: u.clusterPromptVolume, onChange: (f) => r.set("clusterPromptVolume", f) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 1798, width: 1030, label: "仪表提示音", items: p9(["low", "middle", "high"], ["低", "中", "高"]), value: u.clusterPromptVolume, onChange: (f) => r.set("clusterPromptVolume", f) }),
     /* @__PURE__ */ l.jsx(Rt, { y: 1894, size: 20, lineHeight: 30, color: o4, children: "可控制转向灯提示音、智驾报警提示音、智驾播报音等" }),
     /* @__PURE__ */ l.jsx(vt, { title: "媒体音量压低设置", y: 2012, height: 608 }),
     o("duckMediaForNavigation", "导航播报压低媒体音量", 2104),
@@ -16225,7 +16245,7 @@ function Hu({ snapshot: c, store: r }) {
     o("pedestrianWarning", "低速行人警示", 2828, "附近无行人时可临时关闭，根据法规，下次上电默认开启"),
     /* @__PURE__ */ l.jsx(vt, { title: "其他", y: 3044, height: 370 }),
     /* @__PURE__ */ l.jsx(ze, { y: 3136, children: "驾驶辅助播报" }),
-    /* @__PURE__ */ l.jsx(Dt, { y: 3202, width: 1030, label: "驾驶辅助播报", items: p9(["off", "simple", "detailed"], ["关闭", "简洁", "详细"]), value: u.assistAnnouncement, onChange: (f) => r.set("assistAnnouncement", f) }),
+    /* @__PURE__ */ l.jsx(kt, { y: 3202, width: 1030, label: "驾驶辅助播报", items: p9(["off", "simple", "detailed"], ["关闭", "简洁", "详细"]), value: u.assistAnnouncement, onChange: (f) => r.set("assistAnnouncement", f) }),
     o("smartKeyReminder", "智能钥匙状态提醒", 3314, "检测钥匙不在车内或电量低时将进行语音播报")
   ] });
 }
@@ -16249,7 +16269,7 @@ function Hs({ y: c, label: r, field: u, items: o, values: f, store: h, disabled:
     g
   )) });
 }
-function Zu() {
+function Qu() {
   const c = wa(L3("sound-interior"), Ps("sound-interior")), r = `url(${ba(L3("sound-wave"))})`;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-art-clip", style: Oe(408, 316, 1448, 1492), children: [
     /* @__PURE__ */ l.jsx("div", { className: "hmi-sds-art-mask", style: { position: "absolute", left: 536, top: -102, width: 1088, height: 1275 }, children: /* @__PURE__ */ l.jsx(Re, { src: c, alt: "", draggable: "false", className: "hmi-sds-interior", fetchPriority: "high" }) }),
@@ -16258,12 +16278,12 @@ function Zu() {
     /* @__PURE__ */ l.jsx(Re, { src: L3("sound-glow"), alt: "", draggable: "false", style: { position: "absolute", left: 891.975, top: 229.981481481483, width: 368.05, height: 435.185185185185, filter: "url(#hmi-sds-glow)" } })
   ] });
 }
-function Qu({ snapshot: c, store: r, onFeedback: u }) {
+function Gu({ snapshot: c, store: r, onFeedback: u }) {
   const { values: o } = c;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-page hmi-sds-effects-page", children: [
     /* @__PURE__ */ l.jsx(V9, {}),
     /* @__PURE__ */ l.jsx(vt, { title: "音效设置", y: 256, height: 1492 }),
-    /* @__PURE__ */ l.jsx(Zu, {}),
+    /* @__PURE__ */ l.jsx(Qu, {}),
     /* @__PURE__ */ l.jsx(ze, { y: 348, info: !1, children: "音效模式" }),
     /* @__PURE__ */ l.jsx(Hs, { y: 414, label: "音效模式", field: "soundEffectMode", items: [
       ["hifi", "HIFI原声"],
@@ -16299,7 +16319,7 @@ function Qu({ snapshot: c, store: r, onFeedback: u }) {
     ], values: o, store: r, disabled: o.aiMusicStyleAdaptation, onFeedback: u })
   ] });
 }
-const Gu = [
+const Fu = [
   ["refrigeratorPower", "车载冰箱", 302, "device-fridge", 90, 5, "fridge"],
   ["fragrancePower", "智能香氛机", 466, "device-fragrance", 90, 5, "device"],
   ["robotVacuumPower", "扫地机器人", 776, "device-vacuum", 82, 9, "device"],
@@ -16317,7 +16337,7 @@ function Yu({ snapshot: c, store: r, onFeedback: u }) {
     ] }) }),
     /* @__PURE__ */ l.jsx(ze, { y: 236, info: !1, children: "车载设备" }),
     /* @__PURE__ */ l.jsx(ze, { y: 710, info: !1, children: "智能家居" }),
-    Gu.map(([h, p, y, g, v, w, b]) => /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-device", style: Oe(440, y, 676, 132), children: [
+    Fu.map(([h, p, y, g, v, w, b]) => /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-device", style: Oe(440, y, 676, 132), children: [
       /* @__PURE__ */ l.jsx(Re, { src: L3(g), alt: "", draggable: "false", className: "hmi-sds-device-art", style: { left: 32 + w, top: 16 + w, width: v, height: v, filter: `url(#hmi-sds-${b})` } }),
       /* @__PURE__ */ l.jsx("span", { className: "hmi-sds-device-name", children: p }),
       /* @__PURE__ */ l.jsx("span", { className: "hmi-sds-device-state", children: c.values[h] ? "已开启" : "已关机" }),
@@ -16332,7 +16352,7 @@ function Yu({ snapshot: c, store: r, onFeedback: u }) {
     /* @__PURE__ */ l.jsx(W2, { x: 794, y: 1414, width: 322, onClick: () => u("原稿未提供「管理设备」展开内容；当前仅保留入口。"), children: "管理设备" })
   ] });
 }
-function Fu({ snapshot: c, store: r, onFeedback: u }) {
+function Vu({ snapshot: c, store: r, onFeedback: u }) {
   const { values: o } = c;
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-sds-page hmi-sds-system-page", children: [
     /* @__PURE__ */ l.jsx(vt, { title: "系统", y: 144, height: 604, children: /* @__PURE__ */ l.jsx(r4, { name: "system", label: "整车版本信息车模" }) }),
@@ -16350,14 +16370,14 @@ function Fu({ snapshot: c, store: r, onFeedback: u }) {
     /* @__PURE__ */ l.jsx(W2, { x: 468, y: 1556, width: 322, onClick: () => u("当前仅为原型入口，不会清除设备、车辆或用户数据。"), children: "恢复出厂设置" })
   ] });
 }
-const Vu = {
-  "sound/volume": { Component: Hu, height: 3598, sourceId: "0DC2A89D-51B6-4AC1-90C1-BCE0C4D2137B" },
-  "sound/effects": { Component: Qu, height: 1932, sourceId: "218E38E6-43A3-408A-AA1D-B8CD28350117" },
+const Xu = {
+  "sound/volume": { Component: Zu, height: 3598, sourceId: "0DC2A89D-51B6-4AC1-90C1-BCE0C4D2137B" },
+  "sound/effects": { Component: Gu, height: 1932, sourceId: "218E38E6-43A3-408A-AA1D-B8CD28350117" },
   "devices/main": { Component: Yu, height: 1650, sourceId: "4DA50D53-CA38-4FFC-BA56-D8E18D9DC221" },
-  "system/main": { Component: Fu, height: 1792, sourceId: "ECBC48EE-5E72-469A-A61A-809A8540F2F5" }
-}, Xu = (c) => `/hmi-assets/settings/icons/${c}.svg`, $u = { quick: 2698, doors: 3560 }, Ku = { ...Cu, ...Uu, ...Vu }, d2 = (c, r, u, o) => ({ left: c - 408, top: r - 128, width: u, height: o });
+  "system/main": { Component: Vu, height: 1792, sourceId: "ECBC48EE-5E72-469A-A61A-809A8540F2F5" }
+}, $u = (c) => `/hmi-assets/settings/icons/${c}.svg`, Ku = { quick: 2698, doors: 3560 }, Ju = { ...bu, ...qu, ...Xu }, d2 = (c, r, u, o) => ({ left: c - 408, top: r - 128, width: u, height: o });
 function O0({ name: c, ...r }) {
-  return /* @__PURE__ */ l.jsx("img", { "data-settings-icon": !0, src: Xu(c), draggable: "false", alt: "", ...r });
+  return /* @__PURE__ */ l.jsx("img", { "data-settings-icon": !0, src: $u(c), draggable: "false", alt: "", ...r });
 }
 function Ca({ title: c, y: r, height: u }) {
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
@@ -16410,7 +16430,7 @@ function Zs({ label: c, value: r, onChange: u, y: o, min: f = 0, max: h = 100, w
     /* @__PURE__ */ l.jsx("input", { type: "range", "aria-label": c, "aria-valuetext": `${r}%`, min: f, max: h, step: 1, value: r, onChange: (y) => u(Number(y.target.value)) })
   ] });
 }
-function Ju({ values: c, store: r, onFeedback: u }) {
+function Wu({ values: c, store: r, onFeedback: u }) {
   const o = (f, h, p, y = {}) => /* @__PURE__ */ l.jsx(X9, { y: p, value: c[f], onChange: (g) => r.set(f, g), ...y, children: h }, f);
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
     /* @__PURE__ */ l.jsx(Ca, { title: "后视镜与方向盘", y: 144, height: 514 }),
@@ -16440,7 +16460,7 @@ function Ju({ values: c, store: r, onFeedback: u }) {
     o("carWash", "洗车模式", 2414, { icon: !0, description: "可选择常规洗车或传送带洗车" })
   ] });
 }
-function Wu({ values: c, vehicle: r, store: u, onFeedback: o }) {
+function Iu({ values: c, vehicle: r, store: u, onFeedback: o }) {
   const f = (p, y, g, v) => /* @__PURE__ */ l.jsx(X9, { y: g, label: v, value: c[p], onChange: (w) => u.set(p, w), children: y }, p), h = (p, y) => {
     u.command(p), o(y);
   };
@@ -16484,8 +16504,8 @@ function Wu({ values: c, vehicle: r, store: u, onFeedback: o }) {
     f("bluetoothLeaveLock", "离车自动上锁", 3284, "蓝牙钥匙：离车自动上锁")
   ] });
 }
-function Iu({ open: c, page: r, onPageChange: u, store: o, snapshot: f, onFeedback: h }) {
-  const p = R.useRef(null), y = R.useRef(null), g = R.useRef(null), v = f.values.systemTheme === "light", w = S3.find((j) => j.key === r) || S3[0], b = f.navigation.subpages[w.key] || w.tabs[0].key, T = f.values.drivingMode, D = w.tabs, G = R.useRef(null), W = D.length > 1, F = r === "quick" || r === "doors", H = du[`${w.key}/${b}`], N = Ku[`${w.key}/${b}`], te = N == null ? void 0 : N.Component, ne = (N == null ? void 0 : N.originY) ?? (W ? 220 : 128);
+function Pu({ open: c, page: r, onPageChange: u, store: o, snapshot: f, onFeedback: h }) {
+  const p = R.useRef(null), y = R.useRef(null), g = R.useRef(null), v = f.values.systemTheme === "light", w = S3.find((j) => j.key === r) || S3[0], b = f.navigation.subpages[w.key] || w.tabs[0].key, T = f.values.drivingMode, D = w.tabs, G = R.useRef(null), W = D.length > 1, Y = r === "quick" || r === "doors", H = fu[`${w.key}/${b}`], N = Ju[`${w.key}/${b}`], te = N == null ? void 0 : N.Component, ne = (N == null ? void 0 : N.originY) ?? (W ? 220 : 128);
   R.useEffect(() => () => clearTimeout(g.current), [c]), R.useEffect(() => {
     if (c)
       return ha(
@@ -16575,7 +16595,7 @@ function Iu({ open: c, page: r, onPageChange: u, store: o, snapshot: f, onFeedba
         onScroll: (j) => {
           c && o.setScroll(w.key, b, j.currentTarget.scrollTop);
         },
-        children: F ? /* @__PURE__ */ l.jsx("div", { className: "hmi-settings-long-content", style: { height: $u[r] - 228 }, children: r === "quick" ? /* @__PURE__ */ l.jsx(Ju, { ...f, store: o, onFeedback: h }) : /* @__PURE__ */ l.jsx(Wu, { ...f, store: o, onFeedback: h }) }) : te ? /* @__PURE__ */ l.jsx(
+        children: Y ? /* @__PURE__ */ l.jsx("div", { className: "hmi-settings-long-content", style: { height: Ku[r] - 228 }, children: r === "quick" ? /* @__PURE__ */ l.jsx(Wu, { ...f, store: o, onFeedback: h }) : /* @__PURE__ */ l.jsx(Iu, { ...f, store: o, onFeedback: h }) }) : te ? /* @__PURE__ */ l.jsx(
           "div",
           {
             className: "hmi-detail-content",
@@ -16583,7 +16603,7 @@ function Iu({ open: c, page: r, onPageChange: u, store: o, snapshot: f, onFeedba
             style: { height: N.height - ne - 100, "--hmi-settings-origin-y": `${ne}px` },
             children: /* @__PURE__ */ l.jsx(te, { snapshot: f, store: o, onFeedback: h })
           }
-        ) : /* @__PURE__ */ l.jsx(uu, { page: H, snapshot: f, store: o, onFeedback: h })
+        ) : /* @__PURE__ */ l.jsx(du, { page: H, snapshot: f, store: o, onFeedback: h })
       },
       w.key + "/" + b
     )
@@ -16596,7 +16616,7 @@ const r2 = [
   { key: "rankings", label: "排行榜", x: 1076, width: 84 },
   { key: "high-quality", label: "高品质", x: 1240, width: 84 },
   { key: "search", label: "搜索", x: 1404, width: 56 }
-], Pu = [
+], ed = [
   { name: "猜你喜欢", description: "尽享私人音乐珍藏", x: 0, index: 1, className: "cyan" },
   { name: "每日30首", description: "你爱的歌值得反复聆听", x: 424, index: 2, className: "blue" },
   { name: "我的收藏", description: "从你喜欢的音乐开始", x: 848, index: 3, className: "purple", play: !0 }
@@ -16625,8 +16645,8 @@ function $2({ name: c, label: r, x: u, y: o = 884, size: f = 48, iconSize: h = f
     }
   );
 }
-function ed({ snapshot: c, store: r, onClose: u, onFeedback: o, onOpenImmersive: f, splitLibrary: h = !1 }) {
-  const p = E3.useId(), { session: y, values: g } = c, v = Math.max(0, Math.min(a1.length - 1, y.trackIndex)), w = a1[v], b = r2.some((k) => k.key === y.musicTab) ? y.musicTab : "recommend", T = Math.max(0, Math.min(299, y.musicProgress ?? 103)), D = T <= 103 ? T / 103 * 180 : 180 + (T - 103) / 196 * 340, G = R.useRef(null), W = R.useRef(null), F = R.useRef(null), [H, N] = R.useState(0), te = (k) => o == null ? void 0 : o(k);
+function td({ snapshot: c, store: r, onClose: u, onFeedback: o, onOpenImmersive: f, splitLibrary: h = !1 }) {
+  const p = E3.useId(), { session: y, values: g } = c, v = Math.max(0, Math.min(a1.length - 1, y.trackIndex)), w = a1[v], b = r2.some((k) => k.key === y.musicTab) ? y.musicTab : "recommend", T = Math.max(0, Math.min(299, y.musicProgress ?? 103)), D = T <= 103 ? T / 103 * 180 : 180 + (T - 103) / 196 * 340, G = R.useRef(null), W = R.useRef(null), Y = R.useRef(null), [H, N] = R.useState(0), te = (k) => o == null ? void 0 : o(k);
   R.useLayoutEffect(() => {
     const k = G.current;
     k.scrollTop = Qs.get(r) || 0;
@@ -16649,8 +16669,8 @@ function ed({ snapshot: c, store: r, onClose: u, onFeedback: o, onOpenImmersive:
     const O = k.currentTarget, P = O.scrollHeight - O.clientHeight;
     Qs.set(r, O.scrollTop), N(P > 0 ? O.scrollTop / P : 0);
   }, U = (k) => {
-    if (!F.current) return;
-    const O = G.current, P = O.getBoundingClientRect().height / O.clientHeight, K = O.clientHeight - 120, re = Math.max(0, Math.min(1, F.current.fraction + (k.clientY - F.current.y) / P / K));
+    if (!Y.current) return;
+    const O = G.current, P = O.getBoundingClientRect().height / O.clientHeight, K = O.clientHeight - 120, re = Math.max(0, Math.min(1, Y.current.fraction + (k.clientY - Y.current.y) / P / K));
     O.scrollTop = re * (O.scrollHeight - O.clientHeight);
   };
   return /* @__PURE__ */ l.jsxs("section", { className: "hmi-music-app", "aria-label": "QQ音乐", onKeyDown: (k) => {
@@ -16730,7 +16750,7 @@ function ed({ snapshot: c, store: r, onClose: u, onFeedback: o, onOpenImmersive:
       k.key
     )) }),
     /* @__PURE__ */ l.jsx("div", { className: "hmi-music-scroll", id: p, role: "tabpanel", "aria-labelledby": `${p}-tab-${b}`, ref: G, tabIndex: 0, onScroll: I, children: /* @__PURE__ */ l.jsxs("div", { className: "hmi-music-scroll-content", children: [
-      Pu.map((k) => /* @__PURE__ */ l.jsxs("button", { type: "button", className: `hmi-music-shortcut hmi-music-shortcut-${k.className}`, style: { left: k.x }, onClick: () => te(`「${k.name}」后续页面及音乐服务待接入；可选择下方原稿推荐歌单预览。`), children: [
+      ed.map((k) => /* @__PURE__ */ l.jsxs("button", { type: "button", className: `hmi-music-shortcut hmi-music-shortcut-${k.className}`, style: { left: k.x }, onClick: () => te(`「${k.name}」后续页面及音乐服务待接入；可选择下方原稿推荐歌单预览。`), children: [
         /* @__PURE__ */ l.jsx("strong", { children: k.name }),
         /* @__PURE__ */ l.jsx("span", { children: k.description }),
         k.play && /* @__PURE__ */ l.jsx("span", { className: "hmi-music-shortcut-play", children: /* @__PURE__ */ l.jsx(t4, { name: "card-play" }) })
@@ -16743,15 +16763,15 @@ function ed({ snapshot: c, store: r, onClose: u, onFeedback: o, onOpenImmersive:
       ] }, k.id)) })
     ] }) }),
     /* @__PURE__ */ l.jsx("div", { className: "hmi-music-scrollbar", "aria-hidden": "true", style: { top: 120 + H * 652 }, onPointerDown: (k) => {
-      F.current = { y: k.clientY, fraction: H }, k.currentTarget.setPointerCapture(k.pointerId), k.preventDefault();
+      Y.current = { y: k.clientY, fraction: H }, k.currentTarget.setPointerCapture(k.pointerId), k.preventDefault();
     }, onPointerMove: U, onPointerUp: () => {
-      F.current = null;
+      Y.current = null;
     }, onPointerCancel: () => {
-      F.current = null;
+      Y.current = null;
     } })
   ] });
 }
-const td = E3.memo(ed), A3 = "/hmi-assets/apps-20261112/music/immersive/", _0 = [0, 2.5, 6.5], ad = [
+const ad = E3.memo(td), A3 = "/hmi-assets/apps-20261112/music/immersive/", _0 = [0, 2.5, 6.5], nd = [
   "Said I never would for you",
   "Walking the dog in my neighborhood",
   "Said I never would for you"
@@ -16759,7 +16779,7 @@ const td = E3.memo(ed), A3 = "/hmi-assets/apps-20261112/music/immersive/", _0 = 
 function E0({ src: c }) {
   return /* @__PURE__ */ l.jsx("img", { src: c, alt: "", draggable: "false" });
 }
-function nd({ liked: c, onToggleFavorite: r, onClose: u }) {
+function id({ liked: c, onToggleFavorite: r, onClose: u }) {
   const o = R.useRef(null), f = R.useRef(null), h = R.useRef(null), p = R.useRef(), [y, g] = R.useState(!0), [v, w] = R.useState(!0), [b, T] = R.useState(0);
   function D(N = v) {
     window.clearTimeout(p.current), g(!0), N && (p.current = window.setTimeout(() => g(!1), 2e3));
@@ -16782,7 +16802,7 @@ function nd({ liked: c, onToggleFavorite: r, onClose: u }) {
     const ne = (v9(te.currentTime) + N + _0.length) % _0.length;
     te.currentTime = _0[ne], T(ne), D();
   }
-  function F(N) {
+  function Y(N) {
     if (N.stopPropagation(), N.key === "Escape") {
       N.preventDefault(), u();
       return;
@@ -16803,7 +16823,7 @@ function nd({ liked: c, onToggleFavorite: r, onClose: u }) {
       onPointerMove: () => D(),
       onPointerDown: () => D(),
       onFocus: () => D(),
-      onKeyDown: F,
+      onKeyDown: Y,
       children: [
         /* @__PURE__ */ l.jsx(
           "video",
@@ -16828,7 +16848,7 @@ function nd({ liked: c, onToggleFavorite: r, onClose: u }) {
             }
           }
         ),
-        /* @__PURE__ */ l.jsx("span", { className: "hmi-immersive-lyric-text", children: ad[b] }),
+        /* @__PURE__ */ l.jsx("span", { className: "hmi-immersive-lyric-text", children: nd[b] }),
         /* @__PURE__ */ l.jsxs("div", { className: "hmi-immersive-chrome", children: [
           /* @__PURE__ */ l.jsx("button", { ref: f, type: "button", className: "hmi-immersive-close", "aria-label": "退出全屏播放器", onClick: u, children: /* @__PURE__ */ l.jsx(E0, { src: A3 + "close.svg" }) }),
           /* @__PURE__ */ l.jsx(Re, { className: "hmi-immersive-cover", src: A3 + "stupid-love.webp", alt: "", draggable: "false" }),
@@ -16847,7 +16867,7 @@ function nd({ liked: c, onToggleFavorite: r, onClose: u }) {
     }
   );
 }
-const u4 = "/hmi-assets/apps-20261112/weather/", gt = (c, r, u, o) => ({ position: "absolute", left: c, top: r, width: u, height: o }), id = [
+const u4 = "/hmi-assets/apps-20261112/weather/", gt = (c, r, u, o) => ({ position: "absolute", left: c, top: r, width: u, height: o }), ld = [
   ["20:00", "sunny", 22, 100, 890, 906],
   ["21:00", "sunny", 21, 329, 877, 893],
   ["22:00", "cloudy", 16, 557, 903, 919],
@@ -16856,7 +16876,7 @@ const u4 = "/hmi-assets/apps-20261112/weather/", gt = (c, r, u, o) => ({ positio
   ["01:00", "night-heavy-rain", 12, 1243, 948, 964],
   ["02:00", "night-rain", 16, 1471, 918, 934],
   ["03:00", "night-cloudy", 18, 1700, 913, 929]
-], ld = [
+], sd = [
   ["昨天", "08/19", "cloudy", "多云"],
   ["今天", "08/20", "sunny", "晴"],
   ["明天", "08/21", "rain", "小雨"],
@@ -16865,7 +16885,7 @@ const u4 = "/hmi-assets/apps-20261112/weather/", gt = (c, r, u, o) => ({ positio
   ["周四", "08/24", "thunder-hail", "雷阵雨"],
   ["周五", "08/25", "sunny", "晴"],
   ["周六", "08/26", "hurricane", "飓风"]
-], sd = [
+], cd = [
   ["car-wash", "不宜洗车", "洗车指数"],
   ["cold", "少发感冒", "感冒指数"],
   ["exercise", "建议运动", "运动指数"],
@@ -16895,7 +16915,7 @@ function t1({ name: c, x: r, y: u, size: o = 48, dim: f = !1 }) {
 function C9({ name: c, x: r, y: u }) {
   return /* @__PURE__ */ l.jsx(Re, { className: "hmi-weather-image", src: `${u4}${c}.png`, alt: "", draggable: "false", style: gt(r, u, 74, 74) });
 }
-function Ys({ y: c, height: r, icon: u, title: o, divider: f = !0 }) {
+function Fs({ y: c, height: r, icon: u, title: o, divider: f = !0 }) {
   return /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
     /* @__PURE__ */ l.jsx("div", { className: "hmi-weather-panel", style: gt(40, c, 1840, r) }),
     /* @__PURE__ */ l.jsx(t1, { name: u, x: 72, y: c + 16, dim: !0 }),
@@ -16903,7 +16923,7 @@ function Ys({ y: c, height: r, icon: u, title: o, divider: f = !0 }) {
     f && /* @__PURE__ */ l.jsx("div", { className: "hmi-weather-divider", style: gt(41, c + 79, 1838, 1) })
   ] });
 }
-function cd({ onClose: c, onFeedback: r }) {
+function rd({ onClose: c, onFeedback: r }) {
   const [u, o] = R.useState(!1), f = (h) => r == null ? void 0 : r(h);
   return /* @__PURE__ */ l.jsxs(
     "section",
@@ -16955,13 +16975,13 @@ function cd({ onClose: c, onFeedback: r }) {
           /* @__PURE__ */ l.jsx(Be, { x: 1576, y: 359, width: 56, children: "气压" }),
           /* @__PURE__ */ l.jsx(Be, { x: 1754, y: 359, width: 126, children: "1,004 hPa" }),
           [1038, 1479].map((h) => /* @__PURE__ */ l.jsx("div", { className: "hmi-weather-divider", style: gt(h, 268, 1, 136) }, h)),
-          /* @__PURE__ */ l.jsx(Ys, { y: 476, height: 574, icon: "hourly", title: "24小时天气" }),
+          /* @__PURE__ */ l.jsx(Fs, { y: 476, height: 574, icon: "hourly", title: "24小时天气" }),
           /* @__PURE__ */ l.jsx(t1, { name: "sunrise", x: 1546, y: 492, dim: !0 }),
           /* @__PURE__ */ l.jsx(Be, { x: 1602, y: 495, width: 80, dim: !0, children: "5:30" }),
           /* @__PURE__ */ l.jsx(t1, { name: "sunset", x: 1721, y: 492, dim: !0 }),
           /* @__PURE__ */ l.jsx(Be, { x: 1777, y: 495, width: 80, dim: !0, children: "18:30" }),
           /* @__PURE__ */ l.jsx("div", { className: "hmi-weather-chart", style: gt(40, 870, 1840, 160), children: /* @__PURE__ */ l.jsx("img", { src: j3(`${u4}temperature-curve.svg`), alt: "", draggable: "false", style: gt(120, 8, 1733, 80) }) }),
-          id.map(([h, p, y, g, v, w]) => /* @__PURE__ */ l.jsxs(E3.Fragment, { children: [
+          ld.map(([h, p, y, g, v, w]) => /* @__PURE__ */ l.jsxs(E3.Fragment, { children: [
             /* @__PURE__ */ l.jsx(Be, { x: g, y: 628, width: 120, size: 32, line: 48, weight: 600, center: !0, children: h }),
             /* @__PURE__ */ l.jsx(C9, { name: p, x: g + 23, y: 692 }),
             /* @__PURE__ */ l.jsx(Be, { x: g, y: 782, width: 120, size: 32, line: 48, center: !0, dim: !0, children: "3级" }),
@@ -16971,8 +16991,8 @@ function cd({ onClose: c, onFeedback: r }) {
               "°"
             ] })
           ] }, h)),
-          /* @__PURE__ */ l.jsx(Ys, { y: 1090, height: 740, icon: "daily", title: "15天天气" }),
-          ld.map(([h, p, y, g], v) => /* @__PURE__ */ l.jsxs("div", { className: `hmi-weather-day${v === 0 ? " is-past" : ""}`, style: gt(100 + v * 1600 / 7, 1202, 120, 628), children: [
+          /* @__PURE__ */ l.jsx(Fs, { y: 1090, height: 740, icon: "daily", title: "15天天气" }),
+          sd.map(([h, p, y, g], v) => /* @__PURE__ */ l.jsxs("div", { className: `hmi-weather-day${v === 0 ? " is-past" : ""}`, style: gt(100 + v * 1600 / 7, 1202, 120, 628), children: [
             /* @__PURE__ */ l.jsx(Be, { x: 0, y: 40, width: 120, size: 32, line: 48, weight: 600, center: !0, children: h }),
             /* @__PURE__ */ l.jsx(Be, { x: 0, y: 96, width: 120, size: 32, line: 48, dim: !0, center: !0, children: p }),
             /* @__PURE__ */ l.jsx(C9, { name: y, x: 23, y: 160 }),
@@ -16982,8 +17002,8 @@ function cd({ onClose: c, onFeedback: r }) {
             /* @__PURE__ */ l.jsx(Be, { x: 0, y: 492, width: 120, weight: 600, center: !0, children: "12°" }),
             /* @__PURE__ */ l.jsx("span", { className: "hmi-weather-aqi", style: gt(30, 550, 60, 38), children: /* @__PURE__ */ l.jsx(Be, { x: 0, y: 4, width: 60, size: 20, line: 30, center: !0, children: "优" }) })
           ] }, p)),
-          /* @__PURE__ */ l.jsx(Ys, { y: 1870, height: 284, icon: "lifestyle", title: "生活指数", divider: !1 }),
-          sd.map(([h, p, y], g) => /* @__PURE__ */ l.jsxs("button", { className: "hmi-weather-index", style: gt(80 + g * 360, 1966, 320, 148), onClick: () => f(`${y}原稿示例：${p}。详细服务尚未接入。`), children: [
+          /* @__PURE__ */ l.jsx(Fs, { y: 1870, height: 284, icon: "lifestyle", title: "生活指数", divider: !1 }),
+          cd.map(([h, p, y], g) => /* @__PURE__ */ l.jsxs("button", { className: "hmi-weather-index", style: gt(80 + g * 360, 1966, 320, 148), onClick: () => f(`${y}原稿示例：${p}。详细服务尚未接入。`), children: [
             /* @__PURE__ */ l.jsx(t1, { name: h, x: 24, y: 34, size: 80, dim: !0 }),
             /* @__PURE__ */ l.jsx(Be, { x: 112, y: 33, width: 196, weight: 600, children: p }),
             /* @__PURE__ */ l.jsx(Be, { x: 112, y: 79, width: 196, size: 24, line: 36, dim: !0, children: y })
@@ -17001,7 +17021,7 @@ function x9({ value: c, onChange: r, kind: u, label: o }) {
   const f = u === "camera" ? ["前视", "后视"] : ["前轮视角", "后轮视角"];
   return /* @__PURE__ */ l.jsx("div", { className: `hmi-surround-choices hmi-surround-choices-${u}`, role: "group", "aria-label": o, children: ["front", "rear"].map((h, p) => /* @__PURE__ */ l.jsx("button", { type: "button", className: "hmi-surround-choice", "aria-label": f[p], "aria-pressed": c === h, onClick: () => r(h), children: /* @__PURE__ */ l.jsx(ga, { name: `${u}-${h}`, selected: c === h }) }, h)) });
 }
-function rd({ scene: c, vehicleSnapshot: r, onClose: u, onOverhead: o, onFeedback: f }) {
+function od({ scene: c, vehicleSnapshot: r, onClose: u, onOverhead: o, onFeedback: f }) {
   const [h, p] = R.useState(() => b9.get(c) || { camera: "front", wheel: "rear" }), y = (v, w) => {
     p((b) => {
       const T = { ...b, [v]: w };
@@ -17043,14 +17063,14 @@ function rd({ scene: c, vehicleSnapshot: r, onClose: u, onOverhead: o, onFeedbac
     }
   );
 }
-const od = [
+const ud = [
   ["mediaVolume", "媒体", "media"],
   ["navigationVolume", "导航", "navigation"],
   ["voiceVolume", "语音", "voice"],
   ["callVolume", "通话", "call"],
   ["messageVolume", "消息", "message"]
 ];
-function ud({ open: c, snapshot: r, store: u, onClose: o }) {
+function dd({ open: c, snapshot: r, store: u, onClose: o }) {
   const f = R.useRef(null);
   R.useEffect(() => {
     var y;
@@ -17068,7 +17088,7 @@ function ud({ open: c, snapshot: r, store: u, onClose: o }) {
   };
   return /* @__PURE__ */ l.jsx("div", { className: "hmi-volume-backdrop", inert: !c, hidden: !c, onPointerDown: (p) => {
     p.target === p.currentTarget && o();
-  }, children: /* @__PURE__ */ l.jsx("section", { className: "hmi-volume-popup", role: "dialog", "aria-modal": "true", "aria-label": "音量调节", ref: f, onKeyDown: h, children: od.map(([p, y, g], v) => {
+  }, children: /* @__PURE__ */ l.jsx("section", { className: "hmi-volume-popup", role: "dialog", "aria-modal": "true", "aria-label": "音量调节", ref: f, onKeyDown: h, children: ud.map(([p, y, g], v) => {
     const w = p === "mediaVolume" && r.session.muted ? 0 : r.values[p];
     return /* @__PURE__ */ l.jsxs("label", { className: "hmi-volume-channel", style: { top: 40 + v * 112 }, children: [
       /* @__PURE__ */ l.jsx("span", { className: "hmi-volume-channel-fill", style: { width: 16 + 652 * w / 100 } }),
@@ -17105,7 +17125,7 @@ const K2 = U0({
   remoteLeaveLock: { type: "boolean", default: !0 },
   bluetoothApproachUnlock: { type: "boolean", default: !0 },
   bluetoothLeaveLock: { type: "boolean", default: !0 },
-  ...fu
+  ...hu
 }), j0 = U0({
   playing: { type: "boolean", default: !1 },
   trackIndex: { type: "range", min: 0, max: 12, step: 1, default: 0 },
@@ -17120,19 +17140,19 @@ const K2 = U0({
 U0(Object.fromEntries(
   Object.entries(K2).map(([c, r]) => [c, r.default])
 ));
-const a4 = ["frontLeft", "frontRight", "rearLeft", "rearRight"], Fs = (c, r) => Math.abs(c - r) < 1e-4;
+const a4 = ["frontLeft", "frontRight", "rearLeft", "rearRight"], Ys = (c, r) => Math.abs(c - r) < 1e-4;
 function A9(c) {
   return c.scene ? typeof c.scene == "string" ? { path: c.scene.split("."), scale: c.type === "range" ? 100 : 1 } : { path: c.scene.path.split("."), scale: c.scene.scale ?? 1 } : null;
 }
-function dd(c, r) {
+function fd(c, r) {
   return r.reduce((u, o) => u == null ? void 0 : u[o], c);
 }
-function fd(c, r) {
+function hd(c, r) {
   return c.reduceRight((u, o) => ({ [o]: u }), r);
 }
-function hd(c, r = 0.1) {
+function md(c, r = 0.1) {
   const u = a4.map((o) => c[o]);
-  return u.every((o) => Fs(o, 0)) ? "closed" : u.every((o) => Fs(o, 1)) ? "open" : u.every((o) => Fs(o, r)) ? "vent" : "mixed";
+  return u.every((o) => Ys(o, 0)) ? "closed" : u.every((o) => Ys(o, 1)) ? "open" : u.every((o) => Ys(o, r)) ? "vent" : "mixed";
 }
 function da(c, r, u = K2) {
   const o = Object.prototype.hasOwnProperty.call(u, c) ? u[c] : null;
@@ -17150,7 +17170,7 @@ function da(c, r, u = K2) {
   const h = Math.max(o.min, Math.min(o.max, f));
   return o.min + Math.round((h - o.min) / o.step) * o.step;
 }
-function md({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNavigation: o = {}, ventPosition: f = 0.1 } = {}) {
+function pd({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNavigation: o = {}, ventPosition: f = 0.1 } = {}) {
   if (!(c != null && c.getSnapshot) || !(c != null && c.setState) || !(c != null && c.subscribe))
     throw new TypeError("createSettingsStore requires the existing VehicleScene");
   if (!Number.isFinite(f) || f <= 0 || f >= 1)
@@ -17183,23 +17203,23 @@ function md({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNa
     return `${j}/${k}`;
   }
   const D = /* @__PURE__ */ new Set();
-  let G = !1, W = c.getSnapshot(), F, H;
+  let G = !1, W = c.getSnapshot(), Y, H;
   function N() {
     if (G) return;
     const j = JSON.stringify([h, p, w, W.id, W.state]);
-    if (j === F) return;
-    F = j;
+    if (j === Y) return;
+    Y = j;
     const I = w9(W.state), U = { ...h };
     for (const [k, O] of Object.entries(K2)) {
       const P = A9(O);
       if (!P) continue;
-      const K = dd(I, P.path);
+      const K = fd(I, P.path);
       U[k] = da(k, O.type === "range" ? Number((K * P.scale).toFixed(6)) : K);
     }
     H = U0({
       values: U,
       vehicle: I,
-      windowMode: hd(I.windows, f),
+      windowMode: md(I.windows, f),
       sceneId: W.id,
       session: { ...p },
       navigation: w9(w)
@@ -17214,7 +17234,7 @@ function md({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNa
     if (G) return H;
     const U = da(j, I), k = K2[j];
     if (k.scene) {
-      const O = A9(k), P = fd(O.path, k.type === "range" ? U / O.scale : U);
+      const O = A9(k), P = hd(O.path, k.type === "range" ? U / O.scale : U);
       j === "sunroof" && (P.sunroofVent = !1), c.setState(P);
     } else
       h[j] = U, j === "mediaVolume" && (U > y.min ? (g = U, p.muted = !1) : p.muted = !0), N();
@@ -17287,7 +17307,7 @@ function md({ scene: c, initialValues: r = {}, initialSession: u = {}, initialNa
     }
   };
 }
-const K9 = (c) => `/hmi-assets/bitmaps/${c}.png`, J9 = "/hmi-assets/bitmaps/purple-vehicle-preview", pd = "/hmi-assets/bitmaps/approved-vehicle-home";
+const K9 = (c) => `/hmi-assets/bitmaps/${c}.png`, J9 = "/hmi-assets/bitmaps/purple-vehicle-preview", gd = "/hmi-assets/bitmaps/approved-vehicle-home";
 function Vs({ source: c = J9, fallbackSource: r = K9("purple-vehicle-reference"), fetchPriority: u = "low", ...o }) {
   const [f, h] = R.useState(0);
   return /* @__PURE__ */ l.jsxs("picture", { children: [
@@ -17304,11 +17324,11 @@ function Vs({ source: c = J9, fallbackSource: r = K9("purple-vehicle-reference")
     )
   ] });
 }
-const ui = (c) => j3(`/hmi-assets/icons/${c}.svg`), D0 = ["single", "dual", "triple", "map"], ri = To, L9 = new Set(S3.map((c) => c.key)), gd = ["车模首页", "双分屏", "三分屏首页", "导航全屏"], vd = "AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A", k1 = E3.memo(function({ active: r, children: u }) {
+const ui = (c) => j3(`/hmi-assets/icons/${c}.svg`), D0 = ["single", "dual", "triple", "map"], ri = To, L9 = new Set(S3.map((c) => c.key)), vd = ["车模首页", "双分屏", "三分屏首页", "导航全屏"], yd = "AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A", k1 = E3.memo(function({ active: r, children: u }) {
   const o = R.useRef(!1);
   return r && (o.current = !0), o.current ? u : null;
-}, (c, r) => !c.active && !r.active), yd = E3.memo(nu);
-function Cd({ weights: c }) {
+}, (c, r) => !c.active && !r.active), Cd = E3.memo(iu);
+function bd({ weights: c }) {
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-clock", "aria-label": "14:22，周三，6月8日", "aria-hidden": c.triple > 0.99, style: { top: 128 + c.single * 20, opacity: 1 - c.triple }, children: [
     /* @__PURE__ */ l.jsx("span", { className: "hmi-clock-time", children: "14:22" }),
     /* @__PURE__ */ l.jsx("span", { className: "hmi-clock-week", children: "WED" }),
@@ -17318,13 +17338,13 @@ function Cd({ weights: c }) {
     /* @__PURE__ */ l.jsx("span", { className: "hmi-clock-date", children: "8" })
   ] });
 }
-const bd = [
+const xd = [
   ["frontLeft", "左前门", 56, 304],
   ["frontRight", "右前门", 452, 304],
   ["rearLeft", "左后门", 56, 654],
   ["rearRight", "右后门", 452, 654]
 ];
-function xd({ scene: c, snapshot: r, opacity: u, active: o, onFeedback: f }) {
+function wd({ scene: c, snapshot: r, opacity: u, active: o, onFeedback: f }) {
   const h = r.state, p = (y, g) => {
     const v = h.doors[y] ? 0 : 1;
     if (v && h.locked) {
@@ -17334,7 +17354,7 @@ function xd({ scene: c, snapshot: r, opacity: u, active: o, onFeedback: f }) {
     c.setState({ doors: { [y]: v } }), f(`${g}状态：${v ? "打开" : "关闭"}。`);
   };
   return /* @__PURE__ */ l.jsxs("div", { className: "hmi-vehicle-controls", inert: !o, style: { opacity: u }, children: [
-    bd.map(([y, g, v, w]) => /* @__PURE__ */ l.jsx(
+    xd.map(([y, g, v, w]) => /* @__PURE__ */ l.jsx(
       "button",
       {
         className: "hmi-hotspot",
@@ -17383,8 +17403,8 @@ function xd({ scene: c, snapshot: r, opacity: u, active: o, onFeedback: f }) {
 function Xs(c, r = c.opacity) {
   return { transform: `translate3d(${c.x}px,${c.y}px,0)`, width: c.width, height: c.height, opacity: r, visibility: r <= 0 || c.x >= 1920 || c.x + c.width <= 0 ? "hidden" : void 0, borderRadius: c.radius };
 }
-function wd() {
-  const c = new URLSearchParams(location.search), r = c.get("app") === "music" ? "music" : Object.prototype.hasOwnProperty.call(Nt, c.get("mode")) ? c.get("mode") : "triple", u = c.has("capture"), [o, f] = R.useState(r), [h, p] = R.useState(() => ({ ...Nt[r], mode: r, settled: !0 })), [y, g] = R.useState(1), [v, w] = R.useState(() => window.devicePixelRatio || 1), [b, T] = R.useState("拖动分屏边界调整窗口；从上向下拖动打开快捷控制。拖动车辆可环绕查看。"), [D] = R.useState(() => new d9({ initialState: { locked: !1 } })), [G, W] = R.useState(() => D.getSnapshot()), [F] = R.useState(() => new d9({ initialState: { locked: !1 } })), [H] = R.useState(() => md({ scene: F, initialNavigation: {
+function Ad() {
+  const c = new URLSearchParams(location.search), r = c.get("app") === "music" ? "music" : Object.prototype.hasOwnProperty.call(Nt, c.get("mode")) ? c.get("mode") : "triple", u = c.has("capture"), [o, f] = R.useState(r), [h, p] = R.useState(() => ({ ...Nt[r], mode: r, settled: !0 })), [y, g] = R.useState(1), [v, w] = R.useState(() => window.devicePixelRatio || 1), [b, T] = R.useState("拖动分屏边界调整窗口；从上向下拖动打开快捷控制。拖动车辆可环绕查看。"), [D] = R.useState(() => new d9({ initialState: { locked: !1 } })), [G, W] = R.useState(() => D.getSnapshot()), [Y] = R.useState(() => new d9({ initialState: { locked: !1 } })), [H] = R.useState(() => pd({ scene: Y, initialNavigation: {
     category: c.get("settings"),
     subpages: { [c.get("settings")]: c.get("tab") }
   } })), N = R.useSyncExternalStore(H.subscribe, H.getSnapshot), { playing: te, temperature: ne, trackIndex: J, muted: he } = N.session, ee = N.navigation.category, j = N.values.systemTheme === "light" ? "light" : "dark", I = j === "light" ? "/hmi-assets/bitmaps/map-light.webp" : K9("map"), [U, k] = R.useState(L9.has(c.get("settings")) && !ri.includes(c.get("app"))), [O, P] = R.useState(c.get("app") !== "music" && ri.includes(c.get("app")) ? c.get("app") : null), [K, re] = R.useState(c.get("volume") === "1"), [_, $] = R.useState(!1), ae = R.useRef(null), fe = R.useCallback((C) => {
@@ -17425,10 +17445,10 @@ function wd() {
       }
     }
   }, [xt.settled, xt.progress]);
-  const [tt, H0] = R.useState(!1), [G1, k3] = R.useState(null), [h2, Z0] = R.useState(!1), [Ea, ja] = R.useState(0), [yi, m2] = R.useState("正在加载 3D 车模…"), wt = u && c.has("preview") && window.parent !== window, Yt = R.useRef(null), kt = R.useRef(null), P2 = R.useRef(null), [Q0, Ci] = R.useState(!1), [w1, M3] = R.useState(!wt), Mt = h2 && !G1 && G.status === "connected", Ut = !Mt && o === "single" && h.weights.single > 0.999 && !U && !O;
+  const [tt, H0] = R.useState(!1), [G1, k3] = R.useState(null), [h2, Z0] = R.useState(!1), [Ea, ja] = R.useState(0), [yi, m2] = R.useState("正在加载 3D 车模…"), wt = u && c.has("preview") && window.parent !== window, Ft = R.useRef(null), At = R.useRef(null), P2 = R.useRef(null), [Q0, Ci] = R.useState(!1), [w1, M3] = R.useState(!wt), Mt = h2 && !G1 && G.status === "connected", Ut = !Mt && o === "single" && h.weights.single > 0.999 && !U && !O;
   R.useLayoutEffect(() => {
     if (Mt) return;
-    const C = Jo(kt.current, () => Ci(!0));
+    const C = Wo(At.current, () => Ci(!0));
     return P2.current = C, () => {
       C.dispose(), P2.current = null;
     };
@@ -17451,10 +17471,10 @@ function wd() {
     const Ce = () => {
       se || (se = !0, window.parent.postMessage("hmi:interface-ready", C));
     };
-    Yt.current = Ce;
+    Ft.current = Ce;
     const ge = window.setTimeout(Ce, 1200);
     return !X || X.complete && X.naturalWidth ? Ce() : X.addEventListener("load", Ce, { once: !0 }), () => {
-      window.clearTimeout(ge), X == null || X.removeEventListener("load", Ce), window.removeEventListener("message", S), Yt.current = null;
+      window.clearTimeout(ge), X == null || X.removeEventListener("load", Ce), window.removeEventListener("message", S), Ft.current = null;
     };
   }, [wt]), R.useEffect(() => {
     w1 && !U && !O && Nt[o].panes.vehicle.opacity > 0 && h.panes.vehicle.opacity > 0.01 ? H0(!0) : tt && !h2 && (window.dispatchEvent(new Event("hmi:cancel-vehicle-preload")), H0(!1), ja((S) => S + 1));
@@ -17470,10 +17490,13 @@ function wd() {
     X.addEventListener("webglcontextlost", se);
     async function Ce() {
       var qt;
-      const ge = document.querySelector('meta[name="hmi-vehicle-renderer"]').content, { createVehicleRenderer: oe } = await import(
-        /* @vite-ignore */
-        ge
-      );
+      const ge = document.querySelector('meta[name="hmi-vehicle-renderer"]').content, [{ createVehicleRenderer: oe }] = await Promise.all([
+        import(
+          /* @vite-ignore */
+          ge
+        ),
+        Jo(At.current, C.signal)
+      ]);
       if (C.signal.aborted) return;
       const qe = await oe({
         createAccessMotion: Xo,
@@ -17484,7 +17507,7 @@ function wd() {
         },
         onFirstFrame: () => {
           var Ve;
-          C.signal.aborted || (performance.mark("hmi-vehicle-first-frame"), Z0(!0), (Ve = Yt.current) == null || Ve.call(Yt));
+          C.signal.aborted || (performance.mark("hmi-vehicle-first-frame"), Z0(!0), (Ve = Ft.current) == null || Ve.call(Ft));
         },
         invalidate: () => {
           var Ve;
@@ -17513,7 +17536,7 @@ function wd() {
   }, []), B3 = R.useCallback(() => {
     const { category: C, subpages: S } = H.getSnapshot().navigation, X = new URL(location.href);
     X.searchParams.delete("app"), X.searchParams.delete("volume"), X.searchParams.set("settings", C), S[C] !== "main" ? X.searchParams.set("tab", S[C]) : X.searchParams.delete("tab"), history.replaceState(null, "", X);
-  }, [H]), Y1 = R.useCallback((C, S, X) => {
+  }, [H]), F1 = R.useCallback((C, S, X) => {
     const { navigation: se, values: Ce } = H.getSnapshot();
     xa(b1(C, S ?? se.subpages[C], Ce.systemTheme === "light", Ce.drivingMode), X);
   }, [H]), B1 = R.useCallback((C, S) => {
@@ -17545,12 +17568,12 @@ function wd() {
     }
   }, [U, O, _, o, j, w1]);
   const e3 = R.useCallback((C, S) => {
-    C === "vehicle" ? Y1(H.getSnapshot().navigation.category, void 0, S) : B1(C, S);
-  }, [H, Y1, B1]), t3 = R.useCallback((C = H.getSnapshot().navigation.category, S) => {
-    Q1(), $(!1), ie.current = document.activeElement, H.navigate(L9.has(C) ? C : "quick", S), Y1(C, S, "high"), k(!0), P(null), re(!1), B3(), T("设置更改会在本次会话中保留。");
-  }, [H, B3, Y1]), G0 = R.useCallback((C, S) => {
-    Y1(C, S, "high"), H.navigate(C, S), B3();
-  }, [H, B3, Y1]), n1 = R.useCallback((C) => {
+    C === "vehicle" ? F1(H.getSnapshot().navigation.category, void 0, S) : B1(C, S);
+  }, [H, F1, B1]), t3 = R.useCallback((C = H.getSnapshot().navigation.category, S) => {
+    Q1(), $(!1), ie.current = document.activeElement, H.navigate(L9.has(C) ? C : "quick", S), F1(C, S, "high"), k(!0), P(null), re(!1), B3(), T("设置更改会在本次会话中保留。");
+  }, [H, B3, F1]), G0 = R.useCallback((C, S) => {
+    F1(C, S, "high"), H.navigate(C, S), B3();
+  }, [H, B3, F1]), n1 = R.useCallback((C) => {
     var X, se, Ce, ge;
     if (!Object.prototype.hasOwnProperty.call(Nt, C)) return;
     C !== "single" && B1("map", "high"), Q1(), $(!1), (se = (X = document.activeElement) == null ? void 0 : X.closest) != null && se.call(X, ".hmi-settings, .hmi-fullscreen-app") && ((Ce = document.querySelector('.hmi-dock button[aria-label="返回首页"]')) == null || Ce.focus({ preventScroll: !0 })), k(!1), P(null), re(!1), f(C), (ge = le.current) == null || ge.setMode(C);
@@ -17569,7 +17592,7 @@ function wd() {
     }
     const se = S === "music" ? "music" : Object.prototype.hasOwnProperty.call(Nt, C.get("mode")) ? C.get("mode") : "triple";
     f(se), (oe = le.current) == null || oe.setMode(se);
-  }, [H]), At = R.useCallback((C) => {
+  }, [H]), Lt = R.useCallback((C) => {
     var se, Ce, ge;
     if (!ri.includes(C)) return;
     B1(C, "high");
@@ -17634,7 +17657,7 @@ function wd() {
       setMode: n1,
       openSettings: t3,
       closeSettings: p2,
-      openApp: At,
+      openApp: Lt,
       closeApp: v2,
       openVolume: Da,
       closeVolume: T3,
@@ -17651,7 +17674,7 @@ function wd() {
         };
       }
     }, () => {
-      C.removeEventListener("change", se), document.removeEventListener("visibilitychange", Ce), window.removeEventListener("keydown", ge), X(), H.dispose(), F.dispose(), S.dispose(), D.dispose(), delete window.hmi;
+      C.removeEventListener("change", se), document.removeEventListener("visibilitychange", Ce), window.removeEventListener("keydown", ge), X(), H.dispose(), Y.dispose(), S.dispose(), D.dispose(), delete window.hmi;
     };
   }, []), R.useLayoutEffect(() => {
     const C = pe.current, S = (se, Ce) => {
@@ -17669,7 +17692,7 @@ function wd() {
       C.removeEventListener("change", S), window.removeEventListener("resize", S);
     };
   }, [v]);
-  const { weights: Ue, panes: xe } = h, Bt = Me === "home" && h.camera.topWeight < 0.5 && xe.vehicle.opacity > 0.5 && xe.vehicle.x + xe.vehicle.width > 1440, ct = Nt[o], a3 = Object.keys(ct.panes).filter((C) => ct.panes[C].opacity).sort((C, S) => ct.panes[C].x - ct.panes[S].x), n3 = a3.length, Y0 = xe[a3[0]], ka = n3 === 1 ? h.split.position : Y0.x + Y0.width + 9, y2 = n3 === 3 ? xe[a3[2]].x - 9 : 1920, C2 = ct.camera.topWeight === 1, Ft = Math.max(0, Math.min(1, (xe.media.width - 628) / 646)), b2 = xe.map.opacity > 0 || ct.panes.map.opacity > 0, i3 = xe.media.opacity > 0 || ct.panes.media.opacity > 0, A1 = Math.max(0, Math.min(1, (xe.media.width - 1274) / 646)), rt = Math.max(0, Math.min(xe.map.x + xe.map.width, xe.vehicle.x + xe.vehicle.width) - Math.max(xe.map.x, xe.vehicle.x)), F0 = xe.map.opacity * (1 - Math.min(1, rt / Math.min(xe.map.width, xe.vehicle.width)) * 0.88), at = U || !!O, L1 = tt || !at && xe.vehicle.opacity > 0.01, x2 = R.useRef({ entered: !1, restore: null });
+  const { weights: Ue, panes: xe } = h, Bt = Me === "home" && h.camera.topWeight < 0.5 && xe.vehicle.opacity > 0.5 && xe.vehicle.x + xe.vehicle.width > 1440, ct = Nt[o], a3 = Object.keys(ct.panes).filter((C) => ct.panes[C].opacity).sort((C, S) => ct.panes[C].x - ct.panes[S].x), n3 = a3.length, F0 = xe[a3[0]], ka = n3 === 1 ? h.split.position : F0.x + F0.width + 9, y2 = n3 === 3 ? xe[a3[2]].x - 9 : 1920, C2 = ct.camera.topWeight === 1, Yt = Math.max(0, Math.min(1, (xe.media.width - 628) / 646)), b2 = xe.map.opacity > 0 || ct.panes.map.opacity > 0, i3 = xe.media.opacity > 0 || ct.panes.media.opacity > 0, A1 = Math.max(0, Math.min(1, (xe.media.width - 1274) / 646)), rt = Math.max(0, Math.min(xe.map.x + xe.map.width, xe.vehicle.x + xe.vehicle.width) - Math.max(xe.map.x, xe.vehicle.x)), Y0 = xe.map.opacity * (1 - Math.min(1, rt / Math.min(xe.map.width, xe.vehicle.width)) * 0.88), at = U || !!O, L1 = tt || !at && xe.vehicle.opacity > 0.01, x2 = R.useRef({ entered: !1, restore: null });
   R.useEffect(() => {
     const C = x2.current, S = G.state.lights.mode, X = h.camera.topWeight;
     if (C.restore !== null && S !== "lowBeam" && (C.restore = null), !C.entered && Mt && !at && C2 && X >= 0.54)
@@ -17686,7 +17709,7 @@ function wd() {
     width: 1496.03125 + (1954 - 1496.03125) * Ue.single,
     height: 980 + 300 * Ue.single,
     opacity: 1 - Ue.triple
-  }, F1 = (C, S) => {
+  }, Y1 = (C, S) => {
     var Ce, ge, oe, qe;
     if (C.target.closest("button") || (Ce = ht.current) != null && Ce.active) return;
     const X = ke.current.getBoundingClientRect();
@@ -17700,7 +17723,7 @@ function wd() {
     f(C);
     const S = new URL(location.href);
     S.searchParams.set("mode", C), C !== "music" && S.searchParams.delete("app"), history.replaceState(null, "", S);
-  }, Xt = R.useCallback(() => H.setSession("playing", !H.getSnapshot().session.playing), [H]), Ma = H.selectMusicTrack, wi = R.useCallback(() => At("music"), [At]), A2 = (C) => {
+  }, Xt = R.useCallback(() => H.setSession("playing", !H.getSnapshot().session.playing), [H]), Ma = H.selectMusicTrack, wi = R.useCallback(() => Lt("music"), [Lt]), A2 = (C) => {
     const S = Gt.current;
     !S || C && C.pointerId !== S.id || (Gt.current = null, Vt(le.current.endSplitDrag({ cancel: !0 })), S.owner.hasPointerCapture(S.id) && S.owner.releasePointerCapture(S.id));
   }, X0 = (C) => {
@@ -17806,10 +17829,10 @@ function wd() {
               "aria-hidden": at || !ct.panes.vehicle.opacity,
               ref: ke,
               style: Xs(xe.vehicle),
-              onPointerDown: (C) => F1(C, "start"),
-              onPointerMove: (C) => F1(C, "move"),
-              onPointerUp: (C) => F1(C, "end"),
-              onPointerCancel: (C) => F1(C, "cancel"),
+              onPointerDown: (C) => Y1(C, "start"),
+              onPointerMove: (C) => Y1(C, "move"),
+              onPointerUp: (C) => Y1(C, "end"),
+              onPointerCancel: (C) => Y1(C, "cancel"),
               children: [
                 L1 && !Mt && Ue.triple > 0 && /* @__PURE__ */ l.jsx(
                   Vs,
@@ -17828,7 +17851,7 @@ function wd() {
                   Vs,
                   {
                     className: "hmi-purple-reference",
-                    source: _3 ? pd : J9,
+                    source: _3 ? gd : J9,
                     style: _3 ? { inset: 0, width: "100%", height: "100%" } : xi,
                     fetchPriority: "high",
                     alt: "紫色车模静态预览",
@@ -17837,21 +17860,21 @@ function wd() {
                   },
                   _3
                 ),
-                !Mt && /* @__PURE__ */ l.jsx("div", { ref: kt, hidden: !Ut, className: "hmi-vehicle-orbit", "aria-hidden": "true" }),
+                !Mt && /* @__PURE__ */ l.jsx("div", { ref: At, hidden: !Ut, className: "hmi-vehicle-orbit", "aria-hidden": "true" }),
                 /* @__PURE__ */ l.jsx("canvas", { className: "hmi-vehicle-canvas", ref: ye, width: "1920", height: "1080", "data-vehicle-canvas": "persistent", "aria-label": "紫色车辆实时三维场景", style: { visibility: Mt ? "visible" : "hidden" } }, Ea),
                 !Mt && (G1 || !Ut || !Q0) && /* @__PURE__ */ l.jsx("div", { className: "hmi-car-status", role: "status", children: G1 === "unavailable" ? Ut && Q0 ? "当前设备可横向拖动查看车模" : "当前设备显示车模图片，座舱功能仍可使用" : G1 ? /* @__PURE__ */ l.jsxs(l.Fragment, { children: [
                   "实时车模暂未就绪 ",
                   /* @__PURE__ */ l.jsx("button", { onClick: () => ja((C) => C + 1), children: "继续加载" })
                 ] }) : yi }),
-                /* @__PURE__ */ l.jsx(Cd, { weights: Ue }),
-                /* @__PURE__ */ l.jsx(xd, { scene: D, snapshot: G, opacity: Ue.triple, active: C2 && Mt, onFeedback: yt })
+                /* @__PURE__ */ l.jsx(bd, { weights: Ue }),
+                /* @__PURE__ */ l.jsx(wd, { scene: D, snapshot: G, opacity: Ue.triple, active: C2 && Mt, onFeedback: yt })
               ]
             }
           ),
-          /* @__PURE__ */ l.jsx("section", { className: "hmi-pane hmi-map-pane", "aria-label": "地图", inert: at || !ct.panes.map.opacity, "aria-hidden": at, style: Xs(xe.map, F0), children: /* @__PURE__ */ l.jsx(k1, { active: b2, children: /* @__PURE__ */ l.jsx(ko, { pane: xe.map, weights: Ue, onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx("section", { className: "hmi-pane hmi-map-pane", "aria-label": "地图", inert: at || !ct.panes.map.opacity, "aria-hidden": at, style: Xs(xe.map, Y0), children: /* @__PURE__ */ l.jsx(k1, { active: b2, children: /* @__PURE__ */ l.jsx(ko, { pane: xe.map, weights: Ue, onFeedback: yt }) }) }),
           /* @__PURE__ */ l.jsxs("section", { className: "hmi-pane hmi-media-pane", "aria-label": "多媒体", inert: at || !ct.panes.media.opacity, "aria-hidden": at, style: Xs(xe.media), children: [
-            /* @__PURE__ */ l.jsx("div", { className: "hmi-compact-music", style: { opacity: 1 - Ft, visibility: Ft === 1 ? "hidden" : void 0 }, inert: Ft > 0.5, children: /* @__PURE__ */ l.jsx(k1, { active: i3, children: /* @__PURE__ */ l.jsx(
-              yd,
+            /* @__PURE__ */ l.jsx("div", { className: "hmi-compact-music", style: { opacity: 1 - Yt, visibility: Yt === 1 ? "hidden" : void 0 }, inert: Yt > 0.5, children: /* @__PURE__ */ l.jsx(k1, { active: i3, children: /* @__PURE__ */ l.jsx(
+              Cd,
               {
                 playing: te,
                 onTogglePlay: Xt,
@@ -17861,8 +17884,8 @@ function wd() {
                 onFeedback: yt
               }
             ) }) }),
-            /* @__PURE__ */ l.jsx("div", { className: "hmi-wide-music", inert: Ft <= 0.5, style: { opacity: Ft, visibility: Ft === 0 ? "hidden" : void 0, transform: `translate3d(${-600 * (1 - A1)}px,0,0)` }, children: /* @__PURE__ */ l.jsx(k1, { active: Ft > 0 || o === "music", children: /* @__PURE__ */ l.jsx(
-              td,
+            /* @__PURE__ */ l.jsx("div", { className: "hmi-wide-music", inert: Yt <= 0.5, style: { opacity: Yt, visibility: Yt === 0 ? "hidden" : void 0, transform: `translate3d(${-600 * (1 - A1)}px,0,0)` }, children: /* @__PURE__ */ l.jsx(k1, { active: Yt > 0 || o === "music", children: /* @__PURE__ */ l.jsx(
+              ad,
               {
                 snapshot: N,
                 store: H,
@@ -17872,12 +17895,12 @@ function wd() {
               }
             ) }) })
           ] }),
-          /* @__PURE__ */ l.jsx(k1, { active: U, children: /* @__PURE__ */ l.jsx(Iu, { open: U, page: ee, onPageChange: G0, store: H, snapshot: N, onFeedback: yt }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "weather", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", "data-dark-artwork": !0, inert: O !== "weather", hidden: O !== "weather", children: /* @__PURE__ */ l.jsx(cd, { onClose: v2, onFeedback: yt }) }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "surround", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "surround", hidden: O !== "surround", children: /* @__PURE__ */ l.jsx(rd, { onOverhead: () => n1("triple"), scene: D, vehicleSnapshot: G, onClose: v2, onFeedback: yt }) }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "seat", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "seat", hidden: O !== "seat", children: /* @__PURE__ */ l.jsx(Ro, { settings: H, onClimate: () => At("climate"), onFeedback: yt }) }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "climate", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "climate", hidden: O !== "climate", children: /* @__PURE__ */ l.jsx(Oo, { store: H, snapshot: N, onSeat: () => At("seat"), onFeedback: yt }) }) }),
-          /* @__PURE__ */ l.jsx(k1, { active: O === "apps", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "apps", hidden: O !== "apps", children: /* @__PURE__ */ l.jsx(Qo, { onOpenApp: At, onOpenSettings: t3, onMap: () => n1("dual"), onFeedback: yt }) }) })
+          /* @__PURE__ */ l.jsx(k1, { active: U, children: /* @__PURE__ */ l.jsx(Pu, { open: U, page: ee, onPageChange: G0, store: H, snapshot: N, onFeedback: yt }) }),
+          /* @__PURE__ */ l.jsx(k1, { active: O === "weather", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", "data-dark-artwork": !0, inert: O !== "weather", hidden: O !== "weather", children: /* @__PURE__ */ l.jsx(rd, { onClose: v2, onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx(k1, { active: O === "surround", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "surround", hidden: O !== "surround", children: /* @__PURE__ */ l.jsx(od, { onOverhead: () => n1("triple"), scene: D, vehicleSnapshot: G, onClose: v2, onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx(k1, { active: O === "seat", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "seat", hidden: O !== "seat", children: /* @__PURE__ */ l.jsx(Ro, { settings: H, onClimate: () => Lt("climate"), onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx(k1, { active: O === "climate", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "climate", hidden: O !== "climate", children: /* @__PURE__ */ l.jsx(Oo, { store: H, snapshot: N, onSeat: () => Lt("seat"), onFeedback: yt }) }) }),
+          /* @__PURE__ */ l.jsx(k1, { active: O === "apps", children: /* @__PURE__ */ l.jsx("div", { className: "hmi-fullscreen-app", inert: O !== "apps", hidden: O !== "apps", children: /* @__PURE__ */ l.jsx(Qo, { onOpenApp: Lt, onOpenSettings: t3, onMap: () => n1("dual"), onFeedback: yt }) }) })
         ] }),
         /* @__PURE__ */ l.jsx("div", { className: "hmi-pull-backdrop", "aria-hidden": "true", style: { opacity: xt.progress, pointerEvents: We ? "auto" : "none" } }),
         /* @__PURE__ */ l.jsxs(
@@ -17893,13 +17916,13 @@ function wd() {
             "data-progress": xt.progress.toFixed(4),
             style: { transform: `translate3d(0,${(xt.progress - 1) * 1080}px,0)`, visibility: We ? "visible" : "hidden" },
             children: [
-              /* @__PURE__ */ l.jsx(k1, { active: We, children: /* @__PURE__ */ l.jsx(Fo, { settings: H, scene: D, vehicle: G.state, onFeedback: yt, onOpenSettings: t3, onOpenApp: At, onClose: Q1, progress: xt.progress }) }),
+              /* @__PURE__ */ l.jsx(k1, { active: We, children: /* @__PURE__ */ l.jsx(Yo, { settings: H, scene: D, vehicle: G.state, onFeedback: yt, onOpenSettings: t3, onOpenApp: Lt, onClose: Q1, progress: xt.progress }) }),
               /* @__PURE__ */ l.jsx("button", { className: "hmi-pull-dismiss", "aria-label": "收起快捷控制", onClick: Q1 })
             ]
           }
         ),
         /* @__PURE__ */ l.jsx(
-          eu,
+          tu,
           {
             darkArtwork: D3 || Bt,
             singleWeight: at ? 1 : (Ue.single + (Ue.map || 0) + A1 * xe.media.opacity) * (1 - xt.progress) + xt.progress,
@@ -17930,13 +17953,13 @@ function wd() {
               onLostPointerCapture: A2,
               onKeyDown: $t,
               onDoubleClick: () => n1("triple"),
-              children: /* @__PURE__ */ l.jsx("img", { src: ui(vd), alt: "" })
+              children: /* @__PURE__ */ l.jsx("img", { src: ui(yd), alt: "" })
             },
             C
           );
         }),
         /* @__PURE__ */ l.jsx("div", { className: "hmi-dock-wrap", "data-dark-artwork": D3 || Sa, style: !at && !We ? { "--hmi-dock-underlay-opacity": Ue.triple } : void 0, children: /* @__PURE__ */ l.jsx(
-          Po,
+          eu,
           {
             playing: te,
             onTogglePlay: () => H.setSession("playing", !te),
@@ -17946,24 +17969,24 @@ function wd() {
             onNext: () => Ma((J + 1) % a1.length),
             muted: he,
             onVolume: Da,
-            onClimate: () => At("climate"),
-            onApps: () => At("apps"),
+            onClimate: () => Lt("climate"),
+            onApps: () => Lt("apps"),
             onArtworkIntent: e3,
             onTemperatureChange: (C) => H.setSession("temperature", C),
             onHome: () => n1("triple"),
-            onSeat: () => At("seat"),
+            onSeat: () => Lt("seat"),
             onMap: () => n1("dual"),
-            onMedia: () => At("music"),
-            onSurround: () => At("surround"),
-            onWeather: () => At("weather"),
+            onMedia: () => Lt("music"),
+            onSurround: () => Lt("surround"),
+            onWeather: () => Lt("weather"),
             onVehicle: () => t3(ee),
             onFeedback: yt
           }
         ) })
       ] }),
-      /* @__PURE__ */ l.jsx(k1, { active: K, children: /* @__PURE__ */ l.jsx(ud, { open: K, snapshot: N, store: H, onClose: T3 }) }),
+      /* @__PURE__ */ l.jsx(k1, { active: K, children: /* @__PURE__ */ l.jsx(dd, { open: K, snapshot: N, store: H, onClose: T3 }) }),
       _ && /* @__PURE__ */ l.jsx(
-        nd,
+        id,
         {
           liked: N.session.musicLiked,
           onClose: ve,
@@ -17976,7 +17999,7 @@ function wd() {
         /* @__PURE__ */ l.jsx("a", { className: "hmi-project-return", href: "/insights/#cockpit-desktop", children: "返回项目经历" }),
         /* @__PURE__ */ l.jsx("span", { className: "hmi-dev-label", children: "分屏测试" }),
         D0.map((C, S) => /* @__PURE__ */ l.jsxs("button", { "aria-pressed": !at && o === C, onClick: () => n1(C), children: [
-          gd[S],
+          vd[S],
           /* @__PURE__ */ l.jsx("kbd", { children: S + 1 })
         ] }, C)),
         /* @__PURE__ */ l.jsx("button", { "aria-pressed": U, onClick: () => t3(ee), children: "车辆设置" }),
@@ -17991,5 +18014,5 @@ window.parent !== window && window.addEventListener("message", ({ origin: c, sou
   c !== location.origin || r !== window.parent || u !== "hmi:dispose" || (W9 = !0, window.dispatchEvent(new Event("hmi:cancel-vehicle-preload")), z0 == null || z0.unmount());
 });
 jo().then(() => {
-  W9 || (z0 = ur.createRoot(document.getElementById("hmi-root")), z0.render(/* @__PURE__ */ l.jsx(wd, {})));
+  W9 || (z0 = ur.createRoot(document.getElementById("hmi-root")), z0.render(/* @__PURE__ */ l.jsx(Ad, {})));
 });
