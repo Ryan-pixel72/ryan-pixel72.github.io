@@ -130,7 +130,7 @@
         headLink({rel: "preload", as: "image", type: "image/avif", href: `/hmi-assets/bitmaps/${reference}.avif`, fetchPriority: "high"});
       }
     </script>
-<meta name="hmi-screens" content="/hmi/secondary-screens-Bo2fJQTs.js">
+<meta name="hmi-screens" content="/hmi/secondary-screens-Qgr705Mt.js">
 <script>
   (() => {
     const avif = window.hmiAvifSupport = (function probeAvif(sample) {
@@ -161,9 +161,12 @@
     const settings = {"quick":{"main":[]},"doors":{"main":[]},"lights":{"exterior":[],"ambient":[{"src":"/hmi-assets/screen-images/settings-detail-light-energy-cabin-66243af083.avif","fallback":{"src":"/hmi-assets/settings/detail-light-energy/cabin.png"}}]},"energy":{"charge":[{"src":"/hmi-assets/screen-images/settings-cars-charge-5b153f0bb4.avif","srcset":"/hmi-assets/screen-images/settings-cars-charge-ee70d90250.avif 1200w, /hmi-assets/screen-images/settings-cars-charge-5b153f0bb4.avif 2172w","sizes":"min(75.41666666666667vw, 134.07407407407408vh)","fallback":{"src":"/hmi-assets/settings/cars/charge.webp"}}],"discharge":[{"src":"/hmi-assets/screen-images/settings-cars-discharge-2a08bc1b2b.avif","srcset":"/hmi-assets/screen-images/settings-cars-discharge-cf69434902.avif 1200w, /hmi-assets/screen-images/settings-cars-discharge-2a08bc1b2b.avif 2172w","sizes":"min(75.41666666666667vw, 134.07407407407408vh)","fallback":{"src":"/hmi-assets/settings/cars/discharge.webp"}}]},"driving":{"main":[{"src":"/hmi-assets/settings/cars/sport-r6.webp"}]},"assist":{"active":[{"src":"/hmi-assets/screen-images/settings-detail-driving-forward-collision-2b2a33d52e.avif","fallback":{"src":"/hmi-assets/settings/detail-driving/forward-collision.png"}},{"src":"/hmi-assets/screen-images/settings-detail-driving-emergency-braking-feb73be81c.avif","fallback":{"src":"/hmi-assets/settings/detail-driving/emergency-braking.png"}},{"src":"/hmi-assets/screen-images/settings-detail-driving-emergency-steering-095eb92035.avif","fallback":{"src":"/hmi-assets/settings/detail-driving/emergency-steering.png"}}],"blindSpot":[],"intelligent":[]},"display":{"center":[],"cluster":[],"hud":[]},"sound":{"volume":[],"effects":[{"src":"/hmi-assets/screen-images/settings-detail-sound-sound-interior-4d9c0fea49.avif","fallback":{"src":"/hmi-assets/settings/detail-sound/sound-interior.png"}},{"src":"/hmi-assets/screen-images/settings-detail-sound-sound-wave-5675ad8f79.webp"},{"src":"/hmi-assets/screen-images/settings-detail-sound-sound-glow-a2d3467dd0.avif","fallback":{"src":"/hmi-assets/settings/detail-sound/sound-glow.png"}}]},"devices":{"main":[{"src":"/hmi-assets/screen-images/settings-detail-sound-devices-interior-d1b16df22b.avif","fallback":{"src":"/hmi-assets/settings/detail-sound/devices-interior.png"}},{"src":"/hmi-assets/screen-images/settings-detail-sound-devices-shadow-a3160965cb.avif","fallback":{"src":"/hmi-assets/settings/detail-sound/devices-shadow.png"}}]},"system":{"main":[{"src":"/hmi-assets/screen-images/settings-cars-system-0d7c6ab864.avif","fallback":{"src":"/hmi-assets/settings/cars/system.webp"}}]}};
     const tabs = Object.prototype.hasOwnProperty.call(settings, setting) ? settings[setting] : {};
     const tab = Object.prototype.hasOwnProperty.call(tabs, query.get('tab')) ? query.get('tab') : Object.keys(tabs)[0];
-    const films = {"sport":[{"src":"/hmi-assets/settings/cars/sport-r6.webp"}],"eco":[{"src":"/hmi-assets/settings/cars/eco-047-v16.webp"}],"comfort":[{"src":"/hmi-assets/settings/cars/comfort-047-v9.webp"}],"performance":[{"src":"/hmi-assets/settings/cars/performance-047-v16.webp"}],"snow":[{"src":"/hmi-assets/settings/cars/snow-047-v10.webp"}]};
-    const drive = query.get('drive');
-    if (setting === 'driving' && Object.hasOwn(films, drive)) tabs.main = films[drive];
+    if (setting === 'driving') {
+      const films = query.get('theme') === 'light'
+        ? {"sport":[{"src":"/hmi-assets/settings/cars/sport-047-day-v3.webp"}],"eco":[{"src":"/hmi-assets/settings/cars/eco-047-day-v3.webp"}],"comfort":[{"src":"/hmi-assets/settings/cars/comfort-047-day-v4.webp"}],"performance":[{"src":"/hmi-assets/settings/cars/performance-047-day-v4.webp"}],"snow":[{"src":"/hmi-assets/settings/cars/snow-047-day-v4.webp"}]} : {"sport":[{"src":"/hmi-assets/settings/cars/sport-r6.webp"}],"eco":[{"src":"/hmi-assets/settings/cars/eco-047-v16.webp"}],"comfort":[{"src":"/hmi-assets/settings/cars/comfort-047-v9.webp"}],"performance":[{"src":"/hmi-assets/settings/cars/performance-047-v16.webp"}],"snow":[{"src":"/hmi-assets/settings/cars/snow-047-v10.webp"}]};
+      const drive = query.get('drive');
+      tabs.main = Object.hasOwn(films, drive) ? films[drive] : films.sport;
+    }
     const images = Object.prototype.hasOwnProperty.call(apps, app) ? apps[app] : tabs[tab] ?? [];
     avif.then(supported => {
       for (const [index, image] of images.entries()) {
@@ -181,8 +184,8 @@
     });
   })();
 </script>
-    <link rel="stylesheet" href="/hmi/app.css?v=driving-047-27" />
-    <script type="module" src="/hmi/app.js?v=driving-047-27"></script>
+    <link rel="stylesheet" href="/hmi/app.css?v=driving-047-31" />
+    <script type="module" src="/hmi/app.js?v=driving-047-31"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>
